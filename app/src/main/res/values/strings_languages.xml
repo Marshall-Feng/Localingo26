@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  strings_languages.xml: the words of the pages that add a language and the question before a language is removed
+  (asked in Settings and in My data). The languages' names come from the platform (LanguageNames.kt) and are not here.
+  There are no dialects in this version.
+-->
+<resources>
+    <!-- The tile and the pages that add a language. -->
+    <string name="language_add">Add a language</string>
+
+    <!-- The question before a language is removed. %1$s is the language, %2$s the list of what goes. -->
+    <string name="language_ask_remove">Remove %1$s? This deletes %2$s, and what only %1$s added to your profile. You keep who you are, your places and your settings. You cannot undo it.</string>
+    <string name="language_counts_list">%1$s, %2$s and %3$s</string>
+    <plurals name="language_counts_phrases">
+        <item quantity="one">%d phrase</item>
+        <item quantity="other">%d phrases</item>
+    </plurals>
+    <plurals name="language_counts_checkins">
+        <item quantity="one">%d check-in</item>
+        <item quantity="other">%d check-ins</item>
+    </plurals>
+    <plurals name="language_counts_uses">
+        <item quantity="one">%d real use</item>
+        <item quantity="other">%d real uses</item>
+    </plurals>
+    <string name="language_remove_yes">Yes, remove</string>
+</resources>

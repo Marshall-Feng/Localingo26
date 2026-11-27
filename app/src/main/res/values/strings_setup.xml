@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  strings_setup.xml: the words of the setup ("How should Gallito think?"): the two models to download, the question
+  about the internet, the key of the online writer and the sentence that says what is sent to it, the downloads and the
+  end. SetupScreen.kt and its pages use them. The Spanish and Chinese texts were drafted and have not been
+  reviewed by a native speaker.
+-->
+<resources>
+    <string name="setup_title">How should Gallito think?</string>
+    <string name="setup_intro">Gallito needs at least one model on this phone to run. Choose the small model, Gemma, or both. You can add the other one later in Settings.</string>
+    <string name="setup_recommended">Recommended</string>
+    <string name="setup_skip">Skip for now</string>
+    <string name="setup_small_title">Small model</string>
+    <string name="setup_small_text">Understands what you write, so Gallito can pick the situation and what was hard. It cannot write practice conversations. Small and fast.</string>
+    <string name="setup_installed">Already on this phone.</string>
+    <string name="setup_memory_needed">Needs about %1$s of memory.</string>
+    <string name="setup_models_total">Gallito downloads what you chose now: %1$s in all.</string>
+    <string name="setup_models_hint">Choose at least one model to go on: the app needs a model on this phone.</string>
+    <string name="setup_internet_title">Use the internet?</string>
+    <string name="setup_internet_text">The internet is optional. It is used for two things only: a free online writer, with your own free key, and the downloads you ask for later. Nothing is sent to anyone but the online writer you choose.</string>
+    <string name="setup_internet_switch">Use the internet</string>
+    <string name="setup_internet_switch_text">Allows a free online writer and later downloads. You can change it any time in Settings.</string>
+    <string name="setup_internet_models">The model you chose is downloaded either way: you asked for it on the previous page, so it does not need this switch.</string>
+    <string name="setup_internet_needed">Without the internet and without Gemma, Gallito cannot write your practice: the writing steps need a free online writer (the internet) or Gemma. You can go on and set it up later in Settings.</string>
+    <string name="setup_key_off">Connecting a key needs the internet. Turn on Use the internet first: Gallito then sends only your key, once, to the provider to check it.</string>
+    <string name="setup_key_allow">Turn on Use the internet</string>
+    <string name="setup_key_later">Not now</string>
+    <string name="setup_downloads_text">Gallito downloads the models you chose now. You asked for them on the first page, so this works even while the internet is off. Afterwards they run on this phone without the internet.</string>
+    <string name="setup_done_no_writer">Gallito is set up, but it cannot write your practice yet. In Settings, turn on the internet and connect a free key, or download Gemma.</string>
+    <string name="setup_phone_title">Gemma</string>
+    <string name="setup_phone_text">Writes your practice conversations and phrases on this phone, with no internet and nothing leaving it. Large, and it needs a phone with plenty of memory.</string>
+    <string name="setup_downloads_size">Downloads about %1$s, once.</string>
+    <string name="setup_too_little_memory">This phone does not have enough memory for Gemma.</string>
+    <string name="setup_key_title">Your free key</string>
+    <string name="setup_get_key">Get a free key</string>
+    <string name="setup_privacy">When Gallito writes with this provider, each step sends what you write and a short summary of your profile (not all of it) to the provider you chose. Your key stays encrypted on this phone. Pressing Connect sends it once to this provider, to check it. Nothing is sent anywhere else.</string>
+    <string name="setup_key_hint">Paste your key here</string>
+    <string name="setup_key_empty">Paste your key into the box first.</string>
+    <string name="setup_key_malformed">That does not look like a key. Paste only the key, with no spaces.</string>
+    <string name="setup_key_rejected">The provider did not accept this key. Check that you copied all of it, or make a new one.</string>
+    <string name="setup_key_no_connection">No connection. Check your internet and press <annotation mark="key">Connect</annotation> again.</string>
+    <string name="setup_key_rate_limit">The provider is busy right now. Try again in a moment.</string>
+    <string name="setup_key_other">The key could not be checked right now. Try again in a moment.</string>
+    <string name="setup_key_checking">Checking the key...</string>
+    <string name="setup_connect">Connect</string>
+    <string name="setup_back">Back</string>
+    <string name="setup_provider_connected">%1$s (connected)</string>
+    <string name="setup_downloads_title">Downloads</string>
+    <string name="setup_download">Download</string>
+    <string name="setup_continue">Continue</string>
+    <string name="setup_done_title">All set</string>
+    <string name="setup_done_text">Gallito is ready. You can change this any time in Settings.</string>
+    <string name="setup_finish">Done</string>
+</resources>

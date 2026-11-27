@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  tab_talk.xml: an icon of two speech bubbles: soft lines. Drawn for Localingo (24 grid, round lines 1.8 wide). Today's
+  practice shortcut shows it (TodayScreen.kt); the colors are tokens, so the icon is not tinted.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:pathData="M15,7.6V6.5A2.5,2.5 0,0 0,12.5 4h-7A2.5,2.5 0,0 0,3 6.5v4A2.5,2.5 0,0 0,5.5 13H6v2.6l2,-1.8"
+        android:strokeColor="@color/tab_icon"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M10.5,9h8a2.5,2.5 0,0 1,2.5 2.5v4a2.5,2.5 0,0 1,-2.5 2.5H18v2.6L15.1,18h-4.6A2.5,2.5 0,0 1,8 15.5v-4A2.5,2.5 0,0 1,10.5 9z"
+        android:fillColor="@color/tab_bar"
+        android:strokeColor="@color/tab_icon"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M10.9,13.5a1,1 0,1 0,2 0a1,1 0,1 0,-2 0zM13.5,13.5a1,1 0,1 0,2 0a1,1 0,1 0,-2 0zM16.1,13.5a1,1 0,1 0,2 0a1,1 0,1 0,-2 0z"
+        android:fillColor="@color/tab_icon" />
+</vector>

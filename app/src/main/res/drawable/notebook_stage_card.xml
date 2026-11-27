@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  notebook_stage_card.xml: Notebook's the screen's card on the living stage: the usual drawable (bg_stage_card, in Notebook's colors) sketched over by hand
+  (SketchedDrawable.kt: a wobbly ink outline drawn twice and pencil hatching where the ledge was). The Notebook theme
+  names it for its style.
+-->
+<com.localingo.view.ui.SketchedDrawable xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:drawable="@drawable/bg_stage_card"
+    app:sketch="outline"
+    app:sketchCorner="@dimen/radius_stage_notebook"
+    app:sketchBand="@dimen/stage_card_ledge" />

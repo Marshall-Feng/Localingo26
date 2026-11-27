@@ -1,0 +1,60 @@
+[
+  {
+    "match": "快递",
+    "output": {
+      "title": "请邻居帮忙收快递",
+      "setting": "周二傍晚，公寓楼的走廊里。",
+      "partner_role": "隔壁的邻居",
+      "turns": [
+        {
+          "speaker": "user",
+          "text": "晚上好！打扰一下，我想请你帮个小忙。"
+        },
+        {
+          "speaker": "partner",
+          "text": "晚上好！当然，什么事？"
+        },
+        {
+          "speaker": "user",
+          "text": "明天我要上班，有一个快递会送过来。你能帮我收一下吗？"
+        },
+        {
+          "speaker": "partner",
+          "text": "没问题，我明天都在家。"
+        },
+        {
+          "speaker": "user",
+          "text": "太感谢了！我下午四点左右过来拿。"
+        },
+        {
+          "speaker": "partner",
+          "text": "好的，到时候敲门就行。"
+        }
+      ],
+      "practice_points": [
+        "礼貌地开口请人帮忙",
+        "说明为什么需要帮忙",
+        "约好什么时候去拿"
+      ],
+      "safety_note": ""
+    }
+  },
+  {
+    "match": "convenience store",
+    "output": {
+      "title": "Heating lunch at the convenience store",
+      "setting": "At a convenience store near the office, at lunchtime.",
+      "partner_role": "convenience store clerk",
+      "turns": [
+        { "speaker": "user", "text": "Excuse me. Could you heat this, please?" },
+        { "speaker": "partner", "text": "Yes. Would you like chopsticks or a fork?" },
+        { "speaker": "user", "text": "Sorry, one more time, please." },
+        { "speaker": "partner", "text": "Chopsticks or a fork?" },
+        { "speaker": "user", "text": "Chopsticks, please." },
+        { "speaker": "partner", "text": "Certainly. Thank you very much. It will be hot, so please be careful." }
+      ],
+      "practice_points": ["asking for food to be heated", "choosing chopsticks", "asking someone to repeat"],
+      "safety_note": ""
+    }
+  }
+]

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ui_switch_row.xml: the inside of the SwitchRow component (Figma "Interface 2.2": a switch row of a white card): a
+  title, the line under it and the green switch at the end.
+  Figma: "Interface 2.2" (node 58:290).
+-->
+<merge xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:orientation="horizontal"
+    tools:parentTag="android.widget.LinearLayout">
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="@dimen/gap_m"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:paddingVertical="@dimen/gap_s">
+
+        <TextView
+            android:id="@+id/switch_title"
+            style="@style/Text.Body"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textStyle="bold"
+            tools:text="Save places" />
+
+        <TextView
+            android:id="@+id/switch_description"
+            style="@style/Text.Small.Soft"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            tools:text="Remember where you practice so cards fit the place." />
+    </LinearLayout>
+
+    <Switch
+        android:id="@+id/switch_toggle"
+        style="@style/Switch"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        tools:ignore="UseSwitchCompatOrMaterialXml" />
+</merge>

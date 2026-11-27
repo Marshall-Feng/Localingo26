@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ic_check_circle_filled.xml: a check in a filled circle in the theme's own hand: the clean Material icon in four themes, a hand-drawn one in Notebook (the
+  theme's iconCheckCircle). Layouts and code keep naming this file; it shows the theme's drawable, tinted as they ask.
+-->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:drawable="?attr/iconCheckCircle" />

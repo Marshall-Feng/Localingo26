@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  practice_turn.xml: the part of the practice where the learner is told what to say: the line to say ("Try
+  saying") with "Use it", and the other suggestions. The answer itself is pinned under it (practice_answer.xml).
+  "Skip practice" is at the top right of the header. PracticeScreen.kt fills it.
+-->
+<merge xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- What the learner is asked to say -->
+    <LinearLayout
+        android:id="@+id/practice_turn"
+        style="@style/Box"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/gap_m">
+
+        <TextView
+            style="@style/Text.Caption"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/practice_try_saying"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/practice_say"
+            style="@style/Text.Phrase"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/gap_s"
+            tools:text="Todav&#237;a no es seguro, pero se ve bien." />
+
+        <TextView
+            android:id="@+id/practice_wanted"
+            style="@style/Text.Small.Soft"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            tools:text="It's not certain yet, but it looks good." />
+
+        <!-- "Use it": a card choice that puts the line to say in the answer box (it was a chip repeating the line) -->
+        <Button
+            android:id="@+id/practice_use"
+            style="@style/Button.Soft"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/gap_s"
+            android:text="@string/practice_use_it" />
+    </LinearLayout>
+
+    <com.localingo.view.ui.ChipRow
+        android:id="@+id/practice_chips"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/gap_s" />
+
+</merge>

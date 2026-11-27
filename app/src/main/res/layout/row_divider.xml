@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  row_divider.xml: a thin line between two rows of a card (the style Divider). A screen adds one between two rows it
+  makes.
+  Figma: derived (the lists of the design).
+-->
+<View xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/Divider"
+    android:layout_width="match_parent"
+    android:layout_height="@dimen/border"
+    android:importantForAccessibility="no" />

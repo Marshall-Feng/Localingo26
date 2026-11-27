@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ui_setup_card.xml: the calm card that offers the setup before the learner speaks or chooses, while no model can run
+  the first step (the check-in's question, a place): "Set up Gallito first", one line on why and what it
+  takes, and the button "Set up Gallito". Nothing failed, so nothing here is red and Gallito stays at rest. A page
+  includes it with its own id and connects the button (setup_card_button). There is no Figma frame: it is derived from
+  Today's card "Set up Gallito" ("Primary Interface", node 58:77).
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    style="@style/Card"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="@dimen/gap_m"
+    android:visibility="gone"
+    tools:visibility="visible">
+
+    <TextView
+        style="@style/Text.CardTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/ui_setup_title" />
+
+    <TextView
+        style="@style/Text.Small.Soft"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/gap_xs"
+        android:text="@string/ui_setup_text" />
+
+    <Button
+        android:id="@+id/setup_card_button"
+        style="@style/Button.Main"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/gap_m"
+        android:text="@string/checkin_open_setup" />
+</LinearLayout>

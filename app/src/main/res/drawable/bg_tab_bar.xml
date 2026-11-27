@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  bg_tab_bar.xml: the background of the bottom bars (the tabs, and the buttons pinned under a page): white with a thin
+  line along its top edge.
+-->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/line" />
+        </shape>
+    </item>
+    <item android:top="@dimen/border">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/card" />
+        </shape>
+    </item>
+</layer-list>

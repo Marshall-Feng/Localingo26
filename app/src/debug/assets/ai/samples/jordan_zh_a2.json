@@ -1,0 +1,202 @@
+{
+  "meta": {
+    "schema_version": 2,
+    "created_at": "2026-10-05",
+    "updated_at": "2026-11-20",
+    "data_sources": {
+      "check_ins": true,
+      "location_profile": true,
+      "voice_notes": false,
+      "app_activity": true
+    }
+  },
+  "identity": {
+    "display_name": "Jordan",
+    "preferred_address": "Jordan",
+    "age_range": "23-29",
+    "pronouns": "they/them",
+    "life_stage": "graduate student",
+    "occupation": "graduate student in public health",
+    "field_of_study_or_work": "public health",
+    "roles": [],
+    "home_region": "Seattle, Washington, USA",
+    "timezone": "America/Los_Angeles",
+    "living_situation": "apartment with their partner",
+    "personality_traits": [
+      "warm",
+      "careful",
+      "a little anxious about family events"
+    ],
+    "communication_style": "friendly; likes to prepare what to say for important calls",
+    "interests": [
+      "running",
+      "board games",
+      "bubble tea"
+    ]
+  },
+  "languages": {
+    "preferred_language": "English",
+    "native_languages": [
+      {
+        "language": "English",
+        "variety": "American English",
+        "notes": ""
+      }
+    ],
+    "other_languages": [],
+    "scripts_read": [
+      "Latin"
+    ]
+  },
+  "target_language": {
+    "language": "Mandarin Chinese",
+    "variety": "Mainland Mandarin (China)",
+    "variety_reason": "their partner's parents live in Chengdu and speak Mandarin with them",
+    "level": {
+      "overall": "A2",
+      "listening": "A2",
+      "speaking": "A2",
+      "reading": "A1",
+      "writing": "A1",
+      "source": "self-assessed after a year of evening classes",
+      "assessed_at": "2026-10-01"
+    },
+    "goals": [
+      {
+        "goal": "talk with their partner's parents on Sunday video calls without switching to English",
+        "timeframe": "by Spring Festival",
+        "priority": "high"
+      },
+      {
+        "goal": "order and chat a little in Mandarin at the bubble tea shop",
+        "timeframe": "this term",
+        "priority": "low"
+      }
+    ],
+    "motivation": {
+      "types": [
+        "integrative"
+      ],
+      "summary": "wants to feel close to their partner's family"
+    },
+    "register": {
+      "preferred": "polite",
+      "formal_situations": [
+        "talking to their partner's parents"
+      ]
+    },
+    "grammar": {
+      "struggles": [
+        "measure words",
+        "where to put time words"
+      ]
+    },
+    "vocabulary": {
+      "gap_domains": [
+        "family occasions"
+      ],
+      "phrases_practicing": []
+    },
+    "pronunciation": {
+      "strengths": [
+        "clear consonants"
+      ],
+      "difficulties": [
+        "the third tone",
+        "zh, ch and sh"
+      ]
+    },
+    "listening": {
+      "difficulties": [
+        "fast speech on a video call"
+      ]
+    },
+    "confidence": {
+      "triggers": [
+        "sounding too sure of themself with family"
+      ]
+    },
+    "culture": {
+      "etiquette_questions": [
+        "how polite to be with a partner's parents"
+      ]
+    },
+    "recurring_mistakes": []
+  },
+  "daily_life": {
+    "routine_summary": "Classes and lab work on weekdays, runs in the evening, a video call with their partner's parents every Sunday.",
+    "weekly_schedule": [
+      {
+        "days": "Mon-Fri",
+        "time": "09:00-17:00",
+        "activity": "classes and lab work",
+        "place_type": "university"
+      },
+      {
+        "days": "Tue, Fri",
+        "time": "16:00-16:30",
+        "activity": "bubble tea after class",
+        "place_type": "bubble tea shop"
+      },
+      {
+        "days": "Sun",
+        "time": "19:00-20:00",
+        "activity": "video call with their partner's parents",
+        "place_type": "home"
+      }
+    ],
+    "recurring_places": [
+      {
+        "type": "bubble tea shop",
+        "visits_per_week": 2,
+        "avg_minutes": 15,
+        "typical_times": "weekday afternoons",
+        "activities": [
+          "ordering a drink"
+        ],
+        "target_language_use": "sometimes",
+        "typical_interactions": [
+          "ordering from the staff, who speak Mandarin"
+        ],
+        "notes": ""
+      },
+      {
+        "type": "home",
+        "visits_per_week": 7,
+        "avg_minutes": 600,
+        "typical_times": "evenings",
+        "activities": [
+          "the Sunday video call"
+        ],
+        "target_language_use": "often",
+        "typical_interactions": [
+          "talking with their partner's parents on video"
+        ],
+        "notes": ""
+      }
+    ]
+  },
+  "social": {
+    "people": [
+      {
+        "role": "partner's parents",
+        "speaks_target_language": true,
+        "notes": "live in Chengdu; speak Mandarin and a little English"
+      }
+    ]
+  },
+  "learning_preferences": {
+    "explanations_in": "English",
+    "likes": [
+      "short dialogues",
+      "phrases for family calls"
+    ],
+    "dislikes": [
+      "long character lists"
+    ],
+    "session_length_minutes": 10
+  },
+  "history": {
+    "sessions": []
+  }
+}

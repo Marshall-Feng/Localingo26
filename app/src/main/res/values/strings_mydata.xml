@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  strings_mydata.xml: the words of My data: what is saved on this phone in plain words, the switches, "see why", the
+  questions
+  before anything is deleted, and Gallito's message about what a delete removed. There is one "mydata_path_..." string
+  for each list
+  of the profile that a check-in may add to (the APPENDABLE paths of the LLM module, dots written as underscores): a
+  check fails when
+  a path has no string, so "see why" can always say in words where something went.
+-->
+<resources>
+    <string name="mydata_title">My data</string>
+    <string name="mydata_on_phone">On this phone</string>
+
+    <!-- The switches. -->
+    <string name="mydata_switch_checkins">Check-ins</string>
+    <string name="mydata_switch_checkins_description">Use what I say in check-ins to make practice. Off: no reminder either.</string>
+    <string name="mydata_switch_places">Place profile</string>
+    <string name="mydata_switch_places_description">Saves place types only, like gym. No addresses.</string>
+    <string name="mydata_switch_voice">Voice notes I record</string>
+    <string name="mydata_switch_voice_description">Only your own voice, turned into text on this phone. No audio is kept. Off: no microphone anywhere.</string>
+    <string name="mydata_switch_exact">Exact location</string>
+    <string name="mydata_switch_exact_description">Not used by this version.</string>
+
+    <!-- The list. %1$s is the saved text. -->
+    <string name="mydata_saved_title">Saved on this phone</string>
+    <string name="mydata_saved_empty">Nothing is saved yet.</string>
+    <string name="mydata_item_place">Place: %1$s</string>
+    <string name="mydata_item_place_visits">Place: %1$s - %2$d a week</string>
+    <string name="mydata_item_note">Note: %1$s</string>
+    <string name="mydata_item_checkin">Check-in: %1$s</string>
+    <string name="mydata_item_phrase">Phrase: %1$s</string>
+    <string name="mydata_item_reported">Reported phrase: %1$s</string>
+    <string name="mydata_item_reported_reason">Reported phrase: %1$s\nYour reason: %2$s</string>
+    <string name="mydata_item_use">Real use: %1$s, %2$s</string>
+    <string name="mydata_item_model">Offline model, %1$s</string>
+    <!--
+      A rating: %1$d is the answer, %2$d the highest answer, %3$s what it is about (the title of a conversation, or the
+      kind of place).
+    -->
+    <string name="mydata_item_rating">Rating: %1$d of %2$d for %3$s</string>
+    <string name="mydata_size_gb">%1$.1f GB</string>
+    <string name="mydata_size_mb">%1$d MB</string>
+    <!-- A language the learner learns. What it holds is the line under it. -->
+    <string name="mydata_item_language">Language: %1$s</string>
+    <!-- What an item was used for: the line under it. -->
+    <plurals name="mydata_used_made">
+        <item quantity="one">Made %1$d phrase</item>
+        <item quantity="other">Made %1$d phrases</item>
+    </plurals>
+    <string name="mydata_used_title">%1$s - %2$s</string>
+    <string name="mydata_used_from_checkin">From the conversation: %1$s</string>
+    <string name="mydata_used_from_place">For the place: %1$s</string>
+    <plurals name="mydata_used_kept_for_place">
+        <item quantity="one">%1$d phrase kept for it</item>
+        <item quantity="other">%1$d phrases kept for it</item>
+    </plurals>
+    <string name="mydata_used_context">Used in: %1$s</string>
+    <string name="mydata_used_model">The AI model on this phone</string>
+    <string name="mydata_used_rating_conversation">About a conversation. Only counted in the summary of your export file.</string>
+    <string name="mydata_used_rating_set">About a set of phrases for a place. Only counted in the summary of your export file.</string>
+    <!-- An item with the short code of its language, when the learner learns more than one: "Phrase: Hola (ES)". -->
+    <string name="mydata_item_in_language">%1$s (%2$s)</string>
+    <string name="mydata_see_why">See why</string>
+    <string name="mydata_hide">Hide</string>
+    <string name="mydata_fix">Fix</string>
+    <string name="mydata_delete">Delete</string>
+
+    <!-- "See why". -->
+    <string name="mydata_why_phrases">Phrases it made</string>
+    <string name="mydata_why_added">What it added to your profile</string>
+    <string name="mydata_why_added_none">Nothing was added to your profile.</string>
+    <string name="mydata_why_from">It came from: %1$s</string>
+    <string name="mydata_why_you">You added this yourself.</string>
+    <string name="mydata_why_rating">You gave this rating yourself. It does not change your practice. It is only counted in the summary of your export file, and it never leaves the phone.</string>
+    <string name="mydata_why_model">This file is the language model that runs on your phone. It never leaves the phone, and nothing you write or say is sent to it or anywhere.</string>
+    <string name="mydata_addition">%1$s: %2$s</string>
+
+    <!-- Where a check-in's addition went: one string for each list of the profile it may add to. -->
+    <string name="mydata_path_target_language_grammar_struggles">Grammar you find hard</string>
+    <string name="mydata_path_target_language_vocabulary_gap_domains">Words you are missing</string>
+    <string name="mydata_path_target_language_vocabulary_phrases_practicing">Phrases you are practicing</string>
+    <string name="mydata_path_target_language_recurring_mistakes">Mistakes that come back</string>
+    <string name="mydata_path_target_language_pronunciation_difficulties">Sounds you find hard</string>
+    <string name="mydata_path_target_language_listening_difficulties">Listening you find hard</string>
+    <string name="mydata_path_target_language_confidence_triggers">What makes you nervous</string>
+    <string name="mydata_path_target_language_culture_etiquette_questions">Questions about customs</string>
+    <string name="mydata_path_daily_life_recurring_places">Your places</string>
+    <string name="mydata_path_social_people">People in your life</string>
+    <string name="mydata_path_identity_interests">Your interests</string>
+
+    <!-- The questions. -->
+    <string name="mydata_ask_delete_model">Delete the offline model from this phone? The app uses the demo until the file is put back. You cannot undo it.</string>
+    <string name="mydata_ask_delete_item">Delete this? You cannot undo it.</string>
+    <string name="mydata_ask_delete_checkin">Delete this check-in, its phrases, and what only it added to your profile? You cannot undo it.</string>
+    <!--
+      Deleting a check-in whose phrases the learner marked as used in real life. "Yes" removes those real uses too.
+    -->
+    <plurals name="mydata_ask_uses">
+        <item quantity="one">Also remove the %d real use you marked for its phrases?</item>
+        <item quantity="other">Also remove the %d real uses you marked for its phrases?</item>
+    </plurals>
+    <string name="mydata_ask_uses_yes">Yes, remove</string>
+    <string name="mydata_ask_uses_no">No, keep</string>
+    <plurals name="mydata_removed_uses">
+        <item quantity="one">It also removed %d real use.</item>
+        <item quantity="other">It also removed %d real uses.</item>
+    </plurals>
+    <string name="mydata_ask_places">Also delete your saved places?</string>
+    <string name="mydata_ask_places_yes">Yes, delete them</string>
+    <string name="mydata_ask_places_no">No, keep them</string>
+    <string name="mydata_ask_everything_first">Delete everything Localingo saved on this phone?</string>
+    <string name="mydata_ask_everything_sure">This deletes your profile, check-ins, phrases and settings on this phone. You cannot undo it. Delete everything?</string>
+    <string name="mydata_ask_everything_yes">Delete everything</string>
+
+    <!-- Gallito's message after a delete. -->
+    <string name="mydata_removed">Removed the check-in, %1$s and %2$s from your profile.</string>
+    <plurals name="mydata_removed_phrases">
+        <item quantity="one">%d phrase</item>
+        <item quantity="other">%d phrases</item>
+    </plurals>
+    <plurals name="mydata_removed_things">
+        <item quantity="one">%d thing</item>
+        <item quantity="other">%d things</item>
+    </plurals>
+    <string name="mydata_removed_ok">OK</string>
+    <!-- Export my data: one file of everything this phone holds, saved where the learner chooses. -->
+    <string name="mydata_export">Export my data</string>
+    <string name="mydata_export_saving">Saving...</string>
+    <string name="mydata_export_note">Saves one file with everything Localingo holds, in a place you choose on this phone. Nothing is sent anywhere.</string>
+    <string name="mydata_export_saved">Saved. The file is where you chose.</string>
+    <string name="mydata_export_failed_place">This phone has no app that can save a file. Nothing was saved.</string>
+    <string name="mydata_export_failed_write">The file could not be saved there. Nothing was saved. Try another place.</string>
+    <string name="mydata_delete_everything">Delete everything</string>
+    <!-- The tiles of My data: the switches' tile and its line when every switch is
+         off, how many things are saved, and the line of the export's tile. -->
+    <string name="mydata_group_use">What Localingo may use</string>
+    <string name="mydata_group_use_none">All off</string>
+    <plurals name="mydata_group_saved_count">
+        <item quantity="one">%d item</item>
+        <item quantity="other">%d items</item>
+    </plurals>
+    <string name="mydata_group_export_line">A file with everything saved</string>
+</resources>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  bg_window.xml: the page behind every screen (the window background of Theme.Localingo): the cream page with a warm
+  wash at its top that fades into the cream by about a third of the way down.
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:dither="true"
+    android:shape="rectangle">
+    <gradient
+        android:angle="270"
+        android:centerColor="@color/screen"
+        android:centerY="0.36"
+        android:endColor="@color/screen"
+        android:startColor="@color/wash" />
+</shape>

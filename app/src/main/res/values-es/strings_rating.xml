@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  strings_rating.xml (Spanish): the translation of values/strings_rating.xml. The same names and the same placeholders
+  as the English file;
+  plurals have the quantities of the language. Names such as Localingo and Gallito are not translated. Written by the
+  build session; a native speaker's review is still to come.
+-->
+<resources>
+    <string name="rating_question">¿Qué tanto se ajusta esto a tu vida?</string>
+    <string name="rating_1">1 - Nada</string>
+    <string name="rating_2">2 - Un poco</string>
+    <string name="rating_3">3 - En su mayoría</string>
+    <string name="rating_4">4 - Muy bien</string>
+    <string name="rating_skip">Omitir</string>
+</resources>

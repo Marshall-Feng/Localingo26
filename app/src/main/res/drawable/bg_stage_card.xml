@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  bg_stage_card.xml: the card that holds one screen on the living stage (CardZoom): today's cream page as a tile, with a
+  hairline, on a sand ledge, with 28 dp corners. It adds no padding, so nothing inside it is zoomed by mistake. The soft
+  warm shadow under it comes from the view's elevation (card_elevation, tinted shadow_warm).
+-->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- The sand ledge under the tile. -->
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/key_sand" />
+            <corners android:radius="?attr/cornerStage" />
+        </shape>
+    </item>
+    <!-- The cream face with its hairline. -->
+    <item android:bottom="@dimen/stage_card_ledge">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/screen" />
+            <stroke android:width="?attr/cardOutline" android:color="@color/card_edge" />
+            <corners android:radius="?attr/cornerStage" />
+        </shape>
+    </item>
+</layer-list>

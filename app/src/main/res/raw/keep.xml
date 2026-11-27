@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  keep.xml: tells the resource shrinker of the release build what to keep. The shrinker removes every resource that no
+  code and no layout names. One group is looked up with a name that the code builds at run time
+  (Resources.getIdentifier), which the shrinker cannot see: the words for the lists a check-in added to the profile
+  (mydata_path_ and the path: MyDataList.kt). Without this file they would be removed and My data would show raw
+  names. A new resource that is looked up by a built name is
+  listed here too.
+-->
+<resources
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@string/mydata_path_*" />

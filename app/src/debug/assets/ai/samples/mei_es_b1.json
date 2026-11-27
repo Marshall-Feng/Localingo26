@@ -1,0 +1,268 @@
+{
+  "meta": {
+    "schema_version": 2,
+    "created_at": "2026-09-08",
+    "updated_at": "2026-10-01",
+    "data_sources": {
+      "check_ins": true,
+      "location_profile": true,
+      "voice_notes": false,
+      "app_activity": true
+    }
+  },
+
+  "identity": {
+    "display_name": "Mei",
+    "preferred_address": "Mei",
+    "age_range": "23-29",
+    "pronouns": "she/her",
+    "grammatical_gender_for_self": "feminine",
+    "life_stage": "研究生交换生",
+    "occupation": "交换一年的硕士生",
+    "field_of_study_or_work": "建筑",
+    "education_level": "硕士一年级",
+    "roles": [],
+    "home_region": "西班牙瓦伦西亚",
+    "timezone": "Europe/Madrid",
+    "living_situation": "和两位室友合租公寓",
+    "personality_traits": ["勤奋", "刚认识时比较拘谨", "观察力强"],
+    "communication_style": "礼貌、谨慎；想好了再开口",
+    "humor_style": "冷幽默，很温和",
+    "interests": ["建筑", "徒步", "摄影", "烘焙"]
+  },
+
+  "languages": {
+    "preferred_language": "Mandarin Chinese (Simplified)",
+    "native_languages": [
+      { "language": "Mandarin Chinese", "variety": "Standard Mandarin", "notes": "" }
+    ],
+    "other_languages": [
+      { "language": "English", "level": "B2", "notes": "用于大学的学习；有助于记拉丁字母的词" }
+    ],
+    "scripts_read": ["Han (Simplified)", "Latin"]
+  },
+
+  "target_language": {
+    "language": "Spanish",
+    "variety": "Spain",
+    "variety_reason": "在西班牙学习一年",
+    "level": {
+      "overall": "B1",
+      "listening": "B1",
+      "speaking": "A2",
+      "reading": "B2",
+      "writing": "B1",
+      "source": "大学的分级考试",
+      "assessed_at": "2026-09-05"
+    },
+    "learning_history": {
+      "years_studied": 3,
+      "started_age": 22,
+      "current_course": "交换生西班牙语强化课",
+      "methods": ["大学课程", "语伴", "给学习者的播客"],
+      "weekly_practice": { "days": 5, "minutes_per_day": 30 },
+      "media": ["一档西班牙的建筑播客", "带西班牙语字幕的剧集"]
+    },
+    "heritage": {
+      "is_heritage_speaker": false,
+      "family_speakers": "无",
+      "notes": ""
+    },
+    "goals": [
+      { "goal": "办日常事务、去学校办公室时不再换成英语", "timeframe": "本学期", "priority": "high" },
+      { "goal": "晚饭时加入室友们的聊天", "timeframe": "今年", "priority": "medium" }
+    ],
+    "motivation": {
+      "types": ["instrumental", "integrative"],
+      "summary": "希望今年在西班牙学习、生活得自在，并交到当地的朋友"
+    },
+    "use": {
+      "frequency": "每天",
+      "contexts": ["学校办公室", "商店", "合租的公寓"],
+      "interlocutors": ["室友们", "店员", "学校工作人员"]
+    },
+    "register": {
+      "preferred": "mixed",
+      "comfortable_with_usted": true,
+      "formal_situations": ["学校办公室", "和教授谈话"]
+    },
+    "pronunciation": {
+      "strengths": ["辅音清楚"],
+      "difficulties": ["大舌音 rr", "z 和 c 拼出的 th 音"],
+      "accent_goal": "让人容易听懂"
+    },
+    "listening": {
+      "comfortable_with": ["慢而清楚的话", "课堂上的西班牙语"],
+      "difficulties": ["商店和酒吧里语速很快的话", "地方口音"]
+    },
+    "grammar": {
+      "mastered": ["现在时", "规则动词的简单过去时"],
+      "learning": ["虚拟式", "过去未完成时和简单过去时的区别"],
+      "struggles": ["阴阳性一致", "por 和 para 的区别"]
+    },
+    "vocabulary": {
+      "estimated_size": "大约 3000 个词",
+      "strong_domains": ["大学和建筑", "饮食"],
+      "gap_domains": ["办手续和各种办公室", "家里的维修"],
+      "phrases_mastered": ["¿Me podría ayudar?", "No entiendo, ¿puede repetir?"],
+      "phrases_practicing": ["¿Qué significa...?"],
+      "false_friends_known": ["éxito", "largo"]
+    },
+    "recurring_mistakes": [
+      { "mistake": "形容词的阴阳性一致", "example": "la casa blanco -> la casa blanca" },
+      { "mistake": "por 和 para 的区别", "example": "Estudio por aprender -> Estudio para aprender" }
+    ],
+    "native_language_interference": [
+      "漏掉冠词和主语代词",
+      "漏掉动词词尾，因为汉语的动词没有变化"
+    ],
+    "confidence": {
+      "speaking_anxiety": "medium",
+      "willingness_to_communicate": {
+        "friends": "medium",
+        "coworkers": "medium",
+        "strangers": "low",
+        "service_staff": "medium",
+        "authority_figures": "low"
+      },
+      "triggers": ["打电话", "当众被纠正"],
+      "coping_strategies": ["提前准备好句子", "先把问题写在手机上"],
+      "correction_preference": "把正确的写法写出来，让我看得到"
+    },
+    "culture": {
+      "countries_visited": ["法国", "葡萄牙"],
+      "familiarity": "中等；在课上了解了基本情况",
+      "etiquette_questions": ["怎样礼貌地拒绝邀请"]
+    }
+  },
+
+  "daily_life": {
+    "routine_summary": "工作日上午上课、做设计，下午自习；周三和语伴聊天，周六去买菜。",
+    "weekly_schedule": [
+      { "days": "周一至周五", "time": "10:00-14:00", "activity": "上课和做设计", "place_type": "大学校园" },
+      { "days": "周三", "time": "18:00-19:00", "activity": "和语伴练口语", "place_type": "咖啡馆" },
+      { "days": "周六", "time": "10:00-11:00", "activity": "买菜", "place_type": "超市" }
+    ],
+    "recurring_places": [
+      {
+        "type": "大学校园",
+        "visits_per_week": 5,
+        "avg_minutes": 300,
+        "typical_times": "工作日的上午和下午",
+        "activities": ["上课", "做设计作业"],
+        "target_language_use": "often",
+        "typical_interactions": ["向教授提问", "和同学说话"],
+        "notes": ""
+      },
+      {
+        "type": "超市",
+        "visits_per_week": 2,
+        "avg_minutes": 40,
+        "typical_times": "周六上午",
+        "activities": ["买菜"],
+        "target_language_use": "sometimes",
+        "typical_interactions": ["问东西放在哪里", "在收银台付钱"],
+        "notes": ""
+      },
+      {
+        "type": "咖啡馆",
+        "visits_per_week": 2,
+        "avg_minutes": 60,
+        "typical_times": "周三晚上和周末",
+        "activities": ["点单", "和语伴聊天"],
+        "target_language_use": "often",
+        "typical_interactions": ["点饮料", "和语伴闲聊"],
+        "notes": ""
+      }
+    ],
+    "upcoming_events": [
+      { "event": "期中设计评图", "date": "2026-11-12", "relevance": "用西班牙语讲自己的设计" }
+    ]
+  },
+
+  "social": {
+    "people": [
+      {
+        "role": "室友",
+        "relationship": "关系很好",
+        "speaks_target_language": true,
+        "variety": "Spain",
+        "interaction_frequency": "每天",
+        "typical_topics": ["饮食", "课程", "周末安排"],
+        "notes": "说话快，爱用俚语"
+      },
+      {
+        "role": "语伴",
+        "relationship": "每周见一次",
+        "speaks_target_language": true,
+        "variety": "Spain",
+        "interaction_frequency": "每周",
+        "typical_topics": ["文化", "学习生活"],
+        "notes": "很有耐心"
+      },
+      {
+        "role": "设计课教授",
+        "relationship": "比较正式",
+        "speaks_target_language": true,
+        "variety": "Spain",
+        "interaction_frequency": "每周几次",
+        "typical_topics": ["对设计的意见"],
+        "notes": ""
+      }
+    ],
+    "communities": ["国际学生徒步社"]
+  },
+
+  "learning_preferences": {
+    "session_minutes": 10,
+    "best_time": "晚上",
+    "check_in_mode": ["text"],
+    "conversation": {
+      "length": "medium",
+      "difficulty": "跟我的水平差不多",
+      "humor": "温和",
+      "partner_speed": "比正常语速稍慢"
+    },
+    "translation": {
+      "pronunciation_guide": "ipa",
+      "literal_gloss": true,
+      "explanation_depth": "detailed"
+    },
+    "correction_style": "direct",
+    "topics_of_interest": ["建筑", "饮食", "旅行"],
+    "topics_to_avoid": [],
+    "accessibility": []
+  },
+
+  "history": {
+    "sessions": [
+      {
+        "date": "2026-09-25",
+        "context": "在超市里，你想问店员某样东西放在哪个货架。",
+        "intended_message": "请问酸奶放在哪里？",
+        "issue": "你不知道怎么用西班牙语问东西在哪里，也听不懂方位词。",
+        "issue_types": ["vocabulary", "listening"],
+        "conversation_title": "在超市找酸奶",
+        "practice_points": ["询问东西放在哪里", "听懂方位词"],
+        "key_phrases": ["¿Dónde están los yogures?", "Al fondo, a la derecha."],
+        "observations": "方位词需要更多听力练习。",
+        "background_changes": []
+      },
+      {
+        "date": "2026-09-29",
+        "context": "在咖啡店点单时，店员问你要不要加牛奶，你没有听懂。",
+        "intended_message": "不加牛奶，谢谢。",
+        "issue": "店员语速很快，你没有听懂问题，只好点头。",
+        "issue_types": ["listening", "confidence"],
+        "conversation_title": "咖啡里加不加牛奶",
+        "practice_points": ["听懂点单时的常见问题", "请对方再说一遍"],
+        "key_phrases": ["¿Me lo puede repetir?", "Sin leche, por favor."],
+        "observations": "在服务场景中，请对方重复能帮助她建立信心。",
+        "background_changes": []
+      }
+    ],
+    "real_world_wins": [
+      { "date": "2026-09-30", "phrase": "¿Me podría ayudar?", "context": "在超市向店员求助" }
+    ]
+  }
+}

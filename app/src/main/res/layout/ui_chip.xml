@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ui_chip.xml: one chip of a ChipRow (the style Chip): a pill with a thin line, 40 dp high inside its 48 dp touch
+  target. ChipRow.kt makes one for each label and marks the chosen
+  ones selected (the pale terracotta with a border, and a check mark before the words).
+  Figma: the chips of "Interface 2.2 Settings > Place profile" (node 58:290).
+-->
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    style="@style/Chip"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    tools:text="Gym" />

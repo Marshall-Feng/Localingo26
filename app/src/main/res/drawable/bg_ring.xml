@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  bg_ring.xml: an empty ring, the mark of a step that has not started yet (the progress list of the thinking page).
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="oval">
+    <stroke android:width="@dimen/border_strong" android:color="@color/off_text" />
+</shape>

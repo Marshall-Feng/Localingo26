@@ -1,0 +1,32 @@
+[
+  {
+    "match": "快递",
+    "output": {
+      "context": "傍晚在你住的公寓楼走廊里，你遇到隔壁的邻居。你明天要上早班，有一个快递会在白天送到。",
+      "intended_message": "你好，明天我不在家，你能帮我收一下快递吗？",
+      "issue": "你不知道用英语怎么礼貌地请邻居帮忙，也担心太直接会让对方为难。以你现在的水平（A2），请人帮忙的句子还不熟练。",
+      "issue_types": [
+        "vocabulary",
+        "register",
+        "confidence"
+      ],
+      "assumptions": [
+        "邻居是隔壁那对年长的夫妇。",
+        "快递明天白天送到，你要上班。"
+      ],
+      "safety_note": "",
+      "follow_up_question": ""
+    }
+  },
+  {
+    "match": "convenience store",
+    "output": {
+      "context": "At a convenience store near your office at lunchtime, you wanted the clerk to heat your lunch and give you chopsticks.",
+      "intended_message": "Could you heat this, please? And could I have chopsticks?",
+      "issue": "You did not know the polite request phrases for these everyday shop moments, and the clerk's quick questions were hard to follow. You are at A1, so you know only a few polite forms.",
+      "issue_types": ["vocabulary", "listening"],
+      "assumptions": ["You were buying a packaged lunch to eat later.", "The clerk spoke polite shop Japanese at normal speed."],
+      "safety_note": ""
+    }
+  }
+]

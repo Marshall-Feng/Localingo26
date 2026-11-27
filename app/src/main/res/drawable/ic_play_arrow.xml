@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ic_play_arrow.xml: the Material icon "play_arrow", Filled style, copied from Google's Material Icons (Apache License 2.0),
+  file images/material/icons/materialicons/play_arrow/baseline_play_arrow_24.xml of Android Studio's plugins/android/lib/android.jar. Used for start a practice: the Practice buttons. Tinted with a color name; a screen
+  that needs another color tints it where it is used.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24"
+    android:tint="@color/text">
+  <path
+      android:fillColor="@android:color/white"
+      android:pathData="M8,5v14l11,-7z"/>
+</vector>

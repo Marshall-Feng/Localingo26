@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  bg_chip_add.xml: the chip that adds one (the style Chip.Add): an empty slot with a dashed terracotta edge, 40 dp drawn
+  inside its 48 dp to touch, see-through so the page shows. Pressed, the slot fills with the pale pressed color.
+-->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:insetBottom="@dimen/chip_inset"
+    android:insetTop="@dimen/chip_inset">
+    <selector>
+        <item android:state_pressed="true">
+            <shape android:shape="rectangle">
+                <solid android:color="@color/pressed_fill" />
+                <stroke
+                    android:width="@dimen/border_strong"
+                    android:color="@color/accent"
+                    android:dashGap="@dimen/gap_xs"
+                    android:dashWidth="@dimen/gap_xs" />
+                <corners android:radius="?attr/cornerChip" />
+            </shape>
+        </item>
+        <item>
+            <shape android:shape="rectangle">
+                <solid android:color="@android:color/transparent" />
+                <stroke
+                    android:width="@dimen/border_strong"
+                    android:color="@color/accent"
+                    android:dashGap="@dimen/gap_xs"
+                    android:dashWidth="@dimen/gap_xs" />
+                <corners android:radius="?attr/cornerChip" />
+            </shape>
+        </item>
+    </selector>
+</inset>

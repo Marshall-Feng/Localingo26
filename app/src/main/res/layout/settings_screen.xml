@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  settings_screen.xml: Settings, as a short list of groups (the chosen design A: "let user exposed to
+  fewest things each time and don't need to scroll up/down for additional information"). The first page is the list:
+  Languages, Goals and roles, How Gallito thinks, Reminder and sound, Look, then Place profile, My data and (debug
+  builds) Developer options, as tiles two to a row; each tile has an icon, its title and a line that says what is set
+  (row_settings_tile.xml). Nothing scrolls: what does not fit the card turns pages (PagedColumn).
+  A tap on one of the first five opens that group on its own page (settings_languages, settings_lists, settings_models,
+  settings_preferences, settings_look); the back button and the back gesture return to the list. The
+  last three open their own screens. The app's version is at the end of the list. SettingsScreen.kt fills it.
+  Figma: derived from "Interface 2.2 Settings > Place profile" (node 58:290) and the cards of the Diary.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <com.localingo.view.ui.AppHeader
+        android:id="@+id/settings_header"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:title="@string/settings_title" />
+
+    <ScrollView
+        android:id="@+id/settings_scroll"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <com.localingo.view.core.PagedColumn
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="@dimen/page_margin"
+            android:paddingBottom="@dimen/gap_xl">
+
+            <!-- The list of groups -->
+            <com.localingo.view.core.PagedColumn
+                android:id="@+id/settings_list"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <!-- Settings opened over a task: Back returns to it (gone otherwise) -->
+                <TextView
+                    android:id="@+id/settings_returns"
+                    style="@style/Text.Small.Soft"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:visibility="gone"
+                    tools:text="Back returns to your practice."
+                    tools:visibility="visible" />
+
+                <!--
+                  The groups as tiles, two to a row, each with a line of what is set. Each row is a TileGrid of its
+                  own, so the list can turn pages between rows when the text is large (PagedColumn).
+                -->
+                <com.localingo.view.ui.TileGrid
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/gap_s">
+
+                    <include
+                        android:id="@+id/settings_open_languages"
+                        layout="@layout/row_settings_tile" />
+
+                    <include
+                        android:id="@+id/settings_open_lists"
+                        layout="@layout/row_settings_tile" />
+                </com.localingo.view.ui.TileGrid>
+
+                <com.localingo.view.ui.TileGrid
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/gap_s">
+
+                    <include
+                        android:id="@+id/settings_open_models"
+                        layout="@layout/row_settings_tile" />
+
+                    <include
+                        android:id="@+id/settings_open_preferences"
+                        layout="@layout/row_settings_tile" />
+                </com.localingo.view.ui.TileGrid>
+
+                <com.localingo.view.ui.TileGrid
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/gap_s">
+
+                    <include
+                        android:id="@+id/settings_open_look"
+                        layout="@layout/row_settings_tile" />
+
+                    <include
+                        android:id="@+id/settings_open_places"
+                        layout="@layout/row_settings_tile" />
+                </com.localingo.view.ui.TileGrid>
+
+                <com.localingo.view.ui.TileGrid
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/gap_s">
+
+                    <include
+                        android:id="@+id/settings_open_mydata"
+                        layout="@layout/row_settings_tile" />
+
+                    <!-- Developer options: debug builds only (the tile is hidden otherwise). -->
+                    <FrameLayout
+                        android:id="@+id/settings_developer"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        tools:visibility="visible">
+
+                        <include
+                            android:id="@+id/settings_open_developer"
+                            layout="@layout/row_settings_tile" />
+                    </FrameLayout>
+                </com.localingo.view.ui.TileGrid>
+
+                <!-- The version line: quiet, at the end. Plain information: a tap on it does nothing. -->
+                <TextView
+                    android:id="@+id/settings_version"
+                    style="@style/Text.Caption"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/gap_s"
+                    android:gravity="center"
+                    android:minHeight="@dimen/size_touch"
+                    tools:text="Localingo 0.1" />
+            </com.localingo.view.core.PagedColumn>
+
+            <!-- One group on its own page: SettingsScreen.kt shows only the one that is open -->
+            <include
+                android:id="@+id/settings_group_languages"
+                layout="@layout/settings_languages"
+                android:visibility="gone" />
+
+            <include
+                android:id="@+id/settings_group_lists"
+                layout="@layout/settings_lists"
+                android:visibility="gone" />
+
+            <include
+                android:id="@+id/settings_group_models"
+                layout="@layout/settings_models"
+                android:visibility="gone" />
+
+            <include
+                android:id="@+id/settings_group_preferences"
+                layout="@layout/settings_preferences"
+                android:visibility="gone" />
+
+            <include
+                android:id="@+id/settings_group_look"
+                layout="@layout/settings_look"
+                android:visibility="gone" />
+        </com.localingo.view.core.PagedColumn>
+    </ScrollView>
+</LinearLayout>

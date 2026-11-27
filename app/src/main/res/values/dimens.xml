@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  dimens.xml: every size of the design, by name (see docs/DESIGN.md). A layout or style says @dimen/page_margin, never
+  20dp; code never writes a size either.
+  Space: the page margin is 20 dp, the padding inside a card 16 dp (24 dp in a roomy card), the gaps 8, 12, 16 and 24.
+  Text: each text style of type.xml has a size and a line height here (values-zh/dimens.xml gives Chinese taller lines).
+-->
+<resources>
+    <!-- Space. -->
+    <dimen name="page_margin">20dp</dimen>
+    <dimen name="card_padding">16dp</dimen>
+    <dimen name="card_padding_roomy">24dp</dimen>
+    <dimen name="gap_xs">4dp</dimen>
+    <dimen name="gap_s">8dp</dimen>
+    <dimen name="gap_m">12dp</dimen>
+    <dimen name="gap_l">16dp</dimen>
+    <dimen name="gap_xl">24dp</dimen>
+    <dimen name="gap_xxl">32dp</dimen>
+
+    <!--
+      Shape. A chip, a tag and a round button use radius_round, which is larger than any of them is high, so they are
+      fully round.
+    -->
+    <dimen name="radius_card">22dp</dimen>
+    <dimen name="radius_button">18dp</dimen>
+    <dimen name="radius_box">14dp</dimen>
+    <dimen name="radius_round">100dp</dimen>
+    <!-- The small corner of a chat bubble, at its bottom end. -->
+    <dimen name="radius_tail">4dp</dimen>
+    <dimen name="card_elevation">3dp</dimen>
+    <dimen name="border">1dp</dimen>
+    <dimen name="border_strong">1.5dp</dimen>
+    <dimen name="border_ring">4dp</dimen>
+    <!--
+      Keys and tiles (the "Clay keys" look). A key's ledge is inside its size: a 52 dp button is a 48 dp face on a 4 dp
+      ledge (3 dp of ledge and a 1 dp darker line under it). A press moves the key down by key_press onto its ledge
+      and lowers its shadow (key_press_z); a key that cannot be used has no shadow (key_off_z). A chip, a round button
+      and a day sit on a 3 dp ledge, a tag on 2 dp, the microphone on 6 dp. A card sits on a 4 dp ledge.
+    -->
+    <dimen name="key_ledge">4dp</dimen>
+    <dimen name="key_ledge_small">3dp</dimen>
+    <dimen name="key_ledge_tag">2dp</dimen>
+    <dimen name="key_ledge_mic">6dp</dimen>
+    <dimen name="key_ledge_mic_upper">5dp</dimen>
+    <dimen name="key_ledge_line">1dp</dimen>
+    <dimen name="key_rim">1.5dp</dimen>
+    <dimen name="key_press">3dp</dimen>
+    <dimen name="key_elevation">3dp</dimen>
+    <!-- Gallito's layer: higher than any key or card, so nothing raised is drawn over him (main_activity.xml). -->
+    <dimen name="gallito_layer_elevation">16dp</dimen>
+    <dimen name="key_press_z">-2dp</dimen>
+    <dimen name="key_off_z">-3dp</dimen>
+    <dimen name="mic_elevation">6dp</dimen>
+    <dimen name="mic_press_z">-4dp</dimen>
+    <dimen name="mic_off_z">-6dp</dimen>
+    <dimen name="card_ledge">4dp</dimen>
+    <!-- The speech bubble's tail is turned 45 degrees: a shift of 2.8 dp along each side moves it 4 dp down. -->
+    <dimen name="tail_ledge_shift">2.8dp</dimen>
+    <!-- How far a sunk part's darker band reaches down (a box, a track), and a field's. -->
+    <dimen name="sunk_band">2dp</dimen>
+    <dimen name="field_band">4dp</dimen>
+    <dimen name="radius_field_inner">12dp</dimen>
+    <!--
+      Padding that keeps words centered on a key's face (above its ledge): the bottom padding is the top one plus the
+      ledge.
+    -->
+    <dimen name="button_padding_bottom">16dp</dimen>
+    <dimen name="card_padding_bottom">20dp</dimen>
+    <dimen name="card_padding_roomy_bottom">28dp</dimen>
+    <dimen name="chip_padding_top">11dp</dimen>
+    <dimen name="chip_padding_bottom">14dp</dimen>
+    <dimen name="chip_inset">4dp</dimen>
+    <dimen name="tag_padding_bottom">10dp</dimen>
+    <dimen name="option_padding_bottom">19dp</dimen>
+    <!-- A one-line theme tile of Settings' Look page (row_theme_tile.xml): gap_s under its name, and the option's ledge. -->
+    <dimen name="theme_tile_padding_bottom">11dp</dimen>
+    <!-- A round button: a 42 dp face on its ledge, inside its 48 dp to touch. -->
+    <dimen name="round_inset_side">3dp</dimen>
+    <dimen name="round_inset_end">1.5dp</dimen>
+    <!-- The switch's thumb: a 24 dp key inside its 32 dp, 3 dp from the top and 5 dp from the bottom (its ledge). -->
+    <dimen name="switch_thumb_top">3dp</dimen>
+    <dimen name="switch_thumb_bottom">5dp</dimen>
+
+    <!-- Parts. size_touch is the smallest a tappable thing may be; a round button is drawn 44 dp wide inside it. -->
+    <dimen name="size_touch">48dp</dimen>
+    <!-- The settings key over the sky: how far under the status bar it sits (its side margin is stage_card_margin). -->
+    <dimen name="sky_key_top">6dp</dimen>
+    <dimen name="size_button">52dp</dimen>
+    <dimen name="size_icon">24dp</dimen>
+    <dimen name="size_mic">80dp</dimen>
+    <dimen name="size_mic_ring_s">108dp</dimen>
+    <dimen name="size_mic_ring_m">134dp</dimen>
+    <dimen name="size_mic_ring_l">160dp</dimen>
+    <dimen name="size_bar">8dp</dimen>
+    <dimen name="size_bar_goal">12dp</dimen>
+    <dimen name="size_day">40dp</dimen>
+    <!-- The free room above Today's main key, where Gallito's hint peeks out (his head, about 85 dp on Today) -->
+    <dimen name="hint_room_today">88dp</dimen>
+    <dimen name="size_mic_key">86dp</dimen>
+    <dimen name="size_tab_key_width">56dp</dimen>
+    <dimen name="size_tab_key_height">34dp</dimen>
+    <dimen name="size_icon_small">16dp</dimen>
+    <dimen name="size_check">24dp</dimen>
+    <dimen name="size_countdown">128dp</dimen>
+    <dimen name="size_switch_width">56dp</dimen>
+    <dimen name="size_switch_height">32dp</dimen>
+    <dimen name="size_switch_knob">24dp</dimen>
+
+    <!-- Gallito's disc: on a page with other content, on a page of his own, and in the Diary and on Today. -->
+    <dimen name="disc_small">96dp</dimen>
+    <dimen name="disc_page">160dp</dimen>
+    <dimen name="disc_diary">200dp</dimen>
+
+    <!-- Gallito out of his disc, guiding to an element (GallitoLayer.kt): his height from comb to feet, and how deep
+         his wing taps into the element. -->
+    <dimen name="gallito_guide_height">104dp</dimen>
+    <dimen name="gallito_guide_tap">6dp</dimen>
+
+    <!-- Text sizes and line heights, one pair for each style of type.xml. -->
+    <dimen name="text_big">32sp</dimen>
+    <dimen name="line_big">38sp</dimen>
+    <dimen name="text_question">24sp</dimen>
+    <dimen name="line_question">30sp</dimen>
+    <dimen name="text_title">22sp</dimen>
+    <dimen name="line_title">28sp</dimen>
+    <dimen name="text_phrase">20sp</dimen>
+    <dimen name="line_phrase">26sp</dimen>
+    <dimen name="text_card_title">18sp</dimen>
+    <dimen name="line_card_title">24sp</dimen>
+    <dimen name="text_body">16sp</dimen>
+    <dimen name="line_body">22sp</dimen>
+    <dimen name="text_small">14sp</dimen>
+    <dimen name="line_small">20sp</dimen>
+    <dimen name="text_caption">12sp</dimen>
+    <dimen name="line_caption">16sp</dimen>
+    <dimen name="text_button">16sp</dimen>
+    <dimen name="line_button">20sp</dimen>
+
+    <!--
+      The living stage (StageScene.kt, the screens' cards). A card's top edge, measured from the top of the screen
+      container (under the status bar): 300 dp on Today, for big Gallito (280 dp on a phone shorter than 914 dp, before
+      the stage scales with the phone's height, so Today's card keeps its places on one page: 196 dp at 640 dp, where
+      Gallito with his nightcap is about 188 dp tall), and 185 dp on every other screen. Gallito stands on that edge, and the Clay shelf's top edge is always there too. A card is 12 dp from the
+      sides and from the tab bar, with 28 dp corners.
+    -->
+    <dimen name="stage_tile_top_hero">300dp</dimen>
+    <dimen name="stage_tile_top_hero_short">280dp</dimen>
+    <dimen name="stage_tile_top">185dp</dimen>
+    <dimen name="stage_card_margin">12dp</dimen>
+    <dimen name="radius_stage_card">28dp</dimen>
+    <dimen name="stage_card_ledge">5dp</dimen>
+    <!-- The shelf: its lit rim, its front and its ledge, from its top edge down. -->
+    <dimen name="stage_shelf_rim">6dp</dimen>
+    <dimen name="stage_shelf_front">14dp</dimen>
+    <dimen name="stage_shelf_ledge">5dp</dimen>
+    <!--
+      How far one tab's step moves the scene: the clay clouds slowly, the pot and books on the shelf at full speed. The
+      clouds and the things on the shelf repeat every stage_pattern, so a move never shows an edge.
+    -->
+    <dimen name="stage_pan_clouds">150dp</dimen>
+    <dimen name="stage_pan_shelf">300dp</dimen>
+    <dimen name="stage_pattern">412dp</dimen>
+
+    <!--
+      The small sample of a theme (bg_theme_sample.xml): a 56 dp tile, its card ending 22 dp above the tile's bottom, its
+      main key starting 38 dp from the top. The Look page's tiles show it no more since they became one line high
+; it is kept for a swatch of a theme elsewhere.
+    -->
+    <dimen name="size_theme_sample">56dp</dimen>
+    <dimen name="sample_card_bottom">22dp</dimen>
+    <dimen name="sample_key_top">38dp</dimen>
+
+    <!-- The corners of Notebook's sketched outlines (SketchedDrawable): keys, cards, the screen's card. -->
+    <dimen name="radius_button_notebook">12dp</dimen>
+    <dimen name="radius_card_notebook">8dp</dimen>
+    <dimen name="radius_stage_notebook">12dp</dimen>
+</resources>

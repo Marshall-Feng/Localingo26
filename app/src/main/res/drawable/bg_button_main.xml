@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  bg_button_main.xml: the main key of a screen (the style Button.Main): a terracotta face with a thin light rim on
+  top, on a darker ledge, 52 dp in all (a 48 dp face on a 4 dp ledge). Pressed, it moves down onto its ledge. Its
+  white words reach 4.7 to 1 at the lightest top of the face. It cannot be used while disabled.
+-->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Cannot be used: a gray face on a gray ledge, with no rim. -->
+    <item android:state_enabled="false">
+        <layer-list>
+            <item android:id="@id/key_ledge">
+                <shape android:shape="rectangle">
+                    <solid android:color="@color/key_off_ledge" />
+                    <corners android:topLeftRadius="?attr/keyCornerA" android:topRightRadius="?attr/keyCornerB"
+                        android:bottomRightRadius="?attr/keyCornerA" android:bottomLeftRadius="?attr/keyCornerB" />
+                </shape>
+            </item>
+            <item android:id="@id/key_face" android:bottom="@dimen/key_ledge">
+                <shape android:shape="rectangle">
+                    <solid android:color="@color/off_fill" />
+                    <corners android:topLeftRadius="?attr/keyCornerA" android:topRightRadius="?attr/keyCornerB"
+                        android:bottomRightRadius="?attr/keyCornerA" android:bottomLeftRadius="?attr/keyCornerB" />
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+    <!-- Pressed: the face over a 1 dp darker line; the key itself moves down by key_press (key_press.xml). -->
+    <item android:state_pressed="true">
+        <layer-list>
+            <item android:id="@id/key_ledge_line" android:bottom="@dimen/key_press">
+                <shape android:shape="rectangle">
+                    <solid android:color="@color/key_main_ledge_deep" />
+                    <corners android:topLeftRadius="?attr/keyCornerA" android:topRightRadius="?attr/keyCornerB"
+                        android:bottomRightRadius="?attr/keyCornerA" android:bottomLeftRadius="?attr/keyCornerB" />
+                </shape>
+            </item>
+            <item android:id="@id/key_face" android:bottom="@dimen/key_ledge">
+                <shape android:shape="rectangle">
+                    <gradient
+                        android:angle="270"
+                        android:endColor="@color/key_main_bottom"
+                        android:startColor="@color/key_main_top" />
+                    <stroke android:width="?attr/keyOutline" android:color="@color/key_outline" />
+                    <corners android:topLeftRadius="?attr/keyCornerA" android:topRightRadius="?attr/keyCornerB"
+                        android:bottomRightRadius="?attr/keyCornerA" android:bottomLeftRadius="?attr/keyCornerB" />
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+    <!-- At rest, from the back: the darker line, the ledge, the light rim and the face (light at the top). -->
+    <item>
+        <layer-list>
+            <item android:id="@id/key_ledge_line">
+                <shape android:shape="rectangle">
+                    <solid android:color="@color/key_main_ledge_deep" />
+                    <corners android:topLeftRadius="?attr/keyCornerA" android:topRightRadius="?attr/keyCornerB"
+                        android:bottomRightRadius="?attr/keyCornerA" android:bottomLeftRadius="?attr/keyCornerB" />
+                </shape>
+            </item>
+            <item android:id="@id/key_ledge" android:bottom="@dimen/key_ledge_line">
+                <shape android:shape="rectangle">
+                    <solid android:color="@color/key_main_ledge" />
+                    <corners android:topLeftRadius="?attr/keyCornerA" android:topRightRadius="?attr/keyCornerB"
+                        android:bottomRightRadius="?attr/keyCornerA" android:bottomLeftRadius="?attr/keyCornerB" />
+                </shape>
+            </item>
+            <item android:id="@id/key_rim" android:bottom="@dimen/key_ledge">
+                <shape android:shape="rectangle">
+                    <solid android:color="@color/key_main_rim" />
+                    <corners android:topLeftRadius="?attr/keyCornerA" android:topRightRadius="?attr/keyCornerB"
+                        android:bottomRightRadius="?attr/keyCornerA" android:bottomLeftRadius="?attr/keyCornerB" />
+                </shape>
+            </item>
+            <item
+                android:id="@id/key_face"
+                android:bottom="@dimen/key_ledge"
+                android:top="@dimen/key_rim">
+                <shape android:shape="rectangle">
+                    <gradient
+                        android:angle="270"
+                        android:endColor="@color/key_main_bottom"
+                        android:startColor="@color/key_main_top" />
+                    <stroke android:width="?attr/keyOutline" android:color="@color/key_outline" />
+                    <corners android:topLeftRadius="?attr/keyCornerA" android:topRightRadius="?attr/keyCornerB"
+                        android:bottomRightRadius="?attr/keyCornerA" android:bottomLeftRadius="?attr/keyCornerB" />
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+</selector>

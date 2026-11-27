@@ -1,0 +1,268 @@
+{
+  "meta": {
+    "schema_version": 2,
+    "created_at": "2026-09-08",
+    "updated_at": "2026-10-01",
+    "data_sources": {
+      "check_ins": true,
+      "location_profile": true,
+      "voice_notes": false,
+      "app_activity": true
+    }
+  },
+
+  "identity": {
+    "display_name": "Mei",
+    "preferred_address": "Mei",
+    "age_range": "23-29",
+    "pronouns": "she/her",
+    "grammatical_gender_for_self": "feminine",
+    "life_stage": "graduate exchange student",
+    "occupation": "master's student on a one-year exchange",
+    "field_of_study_or_work": "architecture",
+    "education_level": "master's, 1st year",
+    "roles": [],
+    "home_region": "Valencia, Spain",
+    "timezone": "Europe/Madrid",
+    "living_situation": "shared flat with two flatmates",
+    "personality_traits": ["diligent", "reserved at first", "observant"],
+    "communication_style": "polite and careful; thinks before speaking",
+    "humor_style": "dry and gentle",
+    "interests": ["architecture", "hiking", "photography", "baking"]
+  },
+
+  "languages": {
+    "preferred_language": "Mandarin Chinese (Simplified)",
+    "native_languages": [
+      { "language": "Mandarin Chinese", "variety": "Standard Mandarin", "notes": "" }
+    ],
+    "other_languages": [
+      { "language": "English", "level": "B2", "notes": "used for university work; helps with Latin-script vocabulary" }
+    ],
+    "scripts_read": ["Han (Simplified)", "Latin"]
+  },
+
+  "target_language": {
+    "language": "Spanish",
+    "variety": "Spain",
+    "variety_reason": "studying in Spain for one year",
+    "level": {
+      "overall": "B1",
+      "listening": "B1",
+      "speaking": "A2",
+      "reading": "B2",
+      "writing": "B1",
+      "source": "university placement test",
+      "assessed_at": "2026-09-05"
+    },
+    "learning_history": {
+      "years_studied": 3,
+      "started_age": 22,
+      "current_course": "intensive Spanish course for exchange students",
+      "methods": ["university course", "tandem partner", "podcasts for learners"],
+      "weekly_practice": { "days": 5, "minutes_per_day": 30 },
+      "media": ["a Spanish architecture podcast", "series with Spanish subtitles"]
+    },
+    "heritage": {
+      "is_heritage_speaker": false,
+      "family_speakers": "none",
+      "notes": ""
+    },
+    "goals": [
+      { "goal": "handle everyday errands and university offices without switching to English", "timeframe": "this term", "priority": "high" },
+      { "goal": "join the flatmates' conversations at dinner", "timeframe": "this year", "priority": "medium" }
+    ],
+    "motivation": {
+      "types": ["instrumental", "integrative"],
+      "summary": "wants to study and live comfortably in Spain this year, and to make local friends"
+    },
+    "use": {
+      "frequency": "daily",
+      "contexts": ["university offices", "shops", "the shared flat"],
+      "interlocutors": ["flatmates", "shop staff", "university staff"]
+    },
+    "register": {
+      "preferred": "mixed",
+      "comfortable_with_usted": true,
+      "formal_situations": ["university offices", "talking to professors"]
+    },
+    "pronunciation": {
+      "strengths": ["clear consonants"],
+      "difficulties": ["the rolled rr", "the th sound spelled z and c"],
+      "accent_goal": "be easily understood"
+    },
+    "listening": {
+      "comfortable_with": ["slow, clear speech", "lecture Spanish"],
+      "difficulties": ["fast speech in shops and bars", "regional accents"]
+    },
+    "grammar": {
+      "mastered": ["present tense", "regular preterite"],
+      "learning": ["subjunctive", "imperfect vs. preterite"],
+      "struggles": ["gender agreement", "por vs. para"]
+    },
+    "vocabulary": {
+      "estimated_size": "about 3,000 words",
+      "strong_domains": ["university and architecture", "food"],
+      "gap_domains": ["bureaucracy and offices", "household repairs"],
+      "phrases_mastered": ["¿Me podría ayudar?", "No entiendo, ¿puede repetir?"],
+      "phrases_practicing": ["¿Qué significa...?"],
+      "false_friends_known": ["éxito", "largo"]
+    },
+    "recurring_mistakes": [
+      { "mistake": "adjective gender agreement", "example": "la casa blanco -> la casa blanca" },
+      { "mistake": "por vs. para", "example": "Estudio por aprender -> Estudio para aprender" }
+    ],
+    "native_language_interference": [
+      "leaves out articles and subject pronouns",
+      "drops verb endings because Mandarin verbs do not change"
+    ],
+    "confidence": {
+      "speaking_anxiety": "medium",
+      "willingness_to_communicate": {
+        "friends": "medium",
+        "coworkers": "medium",
+        "strangers": "low",
+        "service_staff": "medium",
+        "authority_figures": "low"
+      },
+      "triggers": ["speaking on the phone", "being corrected in public"],
+      "coping_strategies": ["prepares sentences in advance", "writes questions on her phone first"],
+      "correction_preference": "write the correct form so I can see it"
+    },
+    "culture": {
+      "countries_visited": ["France", "Portugal"],
+      "familiarity": "medium; knows the basics from her course",
+      "etiquette_questions": ["how to decline an invitation politely"]
+    }
+  },
+
+  "daily_life": {
+    "routine_summary": "Classes and studio on weekdays, the library in the afternoons, groceries on Saturdays, a tandem chat on Wednesdays.",
+    "weekly_schedule": [
+      { "days": "Mon-Fri", "time": "10:00-14:00", "activity": "classes and studio", "place_type": "university campus" },
+      { "days": "Wed", "time": "18:00-19:00", "activity": "tandem conversation", "place_type": "cafe" },
+      { "days": "Sat", "time": "10:00-11:00", "activity": "grocery shopping", "place_type": "supermarket" }
+    ],
+    "recurring_places": [
+      {
+        "type": "university campus",
+        "visits_per_week": 5,
+        "avg_minutes": 300,
+        "typical_times": "weekday mornings and afternoons",
+        "activities": ["classes", "studio work"],
+        "target_language_use": "often",
+        "typical_interactions": ["asking professors questions", "talking to classmates"],
+        "notes": ""
+      },
+      {
+        "type": "supermarket",
+        "visits_per_week": 2,
+        "avg_minutes": 40,
+        "typical_times": "Saturday morning",
+        "activities": ["grocery shopping"],
+        "target_language_use": "sometimes",
+        "typical_interactions": ["asking where things are", "paying at the till"],
+        "notes": ""
+      },
+      {
+        "type": "cafe",
+        "visits_per_week": 2,
+        "avg_minutes": 60,
+        "typical_times": "Wednesday evening and weekends",
+        "activities": ["ordering", "tandem chat"],
+        "target_language_use": "often",
+        "typical_interactions": ["ordering a drink", "small talk with the tandem partner"],
+        "notes": ""
+      }
+    ],
+    "upcoming_events": [
+      { "event": "midterm studio critique", "date": "2026-11-12", "relevance": "presenting a project in Spanish" }
+    ]
+  },
+
+  "social": {
+    "people": [
+      {
+        "role": "flatmate",
+        "relationship": "friendly",
+        "speaks_target_language": true,
+        "variety": "Spain",
+        "interaction_frequency": "daily",
+        "typical_topics": ["food", "classes", "weekend plans"],
+        "notes": "speak fast and use slang"
+      },
+      {
+        "role": "tandem partner",
+        "relationship": "weekly meetup",
+        "speaks_target_language": true,
+        "variety": "Spain",
+        "interaction_frequency": "weekly",
+        "typical_topics": ["culture", "study life"],
+        "notes": "patient"
+      },
+      {
+        "role": "studio professor",
+        "relationship": "formal",
+        "speaks_target_language": true,
+        "variety": "Spain",
+        "interaction_frequency": "several times a week",
+        "typical_topics": ["project feedback"],
+        "notes": ""
+      }
+    ],
+    "communities": ["international students' hiking club"]
+  },
+
+  "learning_preferences": {
+    "session_minutes": 10,
+    "best_time": "evening",
+    "check_in_mode": ["text"],
+    "conversation": {
+      "length": "medium",
+      "difficulty": "at my level",
+      "humor": "gentle",
+      "partner_speed": "slightly slower than natural"
+    },
+    "translation": {
+      "pronunciation_guide": "ipa",
+      "literal_gloss": true,
+      "explanation_depth": "detailed"
+    },
+    "correction_style": "direct",
+    "topics_of_interest": ["architecture", "food", "travel"],
+    "topics_to_avoid": [],
+    "accessibility": []
+  },
+
+  "history": {
+    "sessions": [
+      {
+        "date": "2026-09-25",
+        "context": "在超市里，你想问店员某样东西放在哪个货架。",
+        "intended_message": "请问酸奶放在哪里？",
+        "issue": "你不知道怎么用西班牙语问东西在哪里，也听不懂方位词。",
+        "issue_types": ["vocabulary", "listening"],
+        "conversation_title": "在超市找酸奶",
+        "practice_points": ["询问东西放在哪里", "听懂方位词"],
+        "key_phrases": ["¿Dónde están los yogures?", "Al fondo, a la derecha."],
+        "observations": "方位词需要更多听力练习。",
+        "background_changes": []
+      },
+      {
+        "date": "2026-09-29",
+        "context": "在咖啡店点单时，店员问你要不要加牛奶，你没有听懂。",
+        "intended_message": "不加牛奶，谢谢。",
+        "issue": "店员语速很快，你没有听懂问题，只好点头。",
+        "issue_types": ["listening", "confidence"],
+        "conversation_title": "咖啡里加不加牛奶",
+        "practice_points": ["听懂点单时的常见问题", "请对方再说一遍"],
+        "key_phrases": ["¿Me lo puede repetir?", "Sin leche, por favor."],
+        "observations": "在服务场景中，请对方重复能帮助她建立信心。",
+        "background_changes": []
+      }
+    ],
+    "real_world_wins": [
+      { "date": "2026-09-30", "phrase": "¿Me podría ayudar?", "context": "在超市向店员求助" }
+    ]
+  }
+}

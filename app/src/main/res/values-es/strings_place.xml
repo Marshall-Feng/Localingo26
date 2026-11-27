@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  strings_place.xml (Spanish): the translation of values/strings_place.xml. The same names and the same placeholders as
+  the English file;
+  plurals have the quantities of the language. Names such as Localingo and Gallito are not translated. Written by the
+  build session; a native speaker's review is still to come.
+-->
+<resources>
+    <string name="place_settings_caption">Ajustes</string>
+    <string name="place_practice_caption">Conjunto de práctica</string>
+    <string name="place_save_title">Guardar lugares</string>
+    <string name="place_save_description">Recuerda dónde practicas para que las tarjetas encajen con el lugar.</string>
+    <string name="place_exact_line">Solo se usa el tipo de lugar, nunca tu ubicación exacta.</string>
+    <string name="place_add_chip">+ Añadir lugar</string>
+    <string name="place_practice_label">Práctica</string>
+    <string name="place_translation">Traducción</string>
+    <string name="place_likely_reply">Respuesta probable</string>
+    <string name="place_position">%1$d de %2$d</string>
+    <string name="place_profile_title">Perfil de lugares</string>
+    <string name="place_notify_off">Las notificaciones están desactivadas en este teléfono. La práctica sigue en Hoy.</string>
+    <!-- The app's own question before the phone asks for notifications (when the switch is turned on). -->
+    <string name="place_notify_title">¿Un aviso cuando la práctica esté lista?</string>
+    <string name="place_notify_body">Gallito puede avisarte cuando haya un set listo para un lugar. Tu teléfono te preguntará después. Nunca muestra lo que escribiste ni dónde estás.</string>
+    <string name="place_notify_continue">Continuar</string>
+    <string name="place_notify_not_now">Ahora no</string>
+    <!-- The list of the learner's places (a tap pauses one; a paused one is marked and its spoken name says "Paused"). -->
+    <string name="place_yours_title">Tus lugares</string>
+    <string name="place_yours_line">Toca un lugar para pausar la práctica allí.</string>
+    <string name="place_paused">En pausa</string>
+    <string name="place_add_title">Agregar un tipo de lugar</string>
+    <string name="place_add">Agregar</string>
+    <!-- The question of "Add a place" (Today, the place profile): its title and its line. -->
+    <string name="place_add_question_title">¿A dónde vas a menudo?</string>
+    <string name="place_add_question_line">El tipo de lugar, como gimnasio u oficina. Nunca una dirección.</string>
+    <string name="place_add_error_missing">Escribe un tipo de lugar.</string>
+    <string name="place_add_error_long">Usa 40 letras o menos.</string>
+    <string name="place_add_error_bad">Usa solo letras, sin números ni direcciones.</string>
+    <string name="place_see">Ver y eliminar lugares</string>
+    <string name="place_at">¿Estás en %1$s?</string>
+    <string name="place_fits">¿Qué te sirve hoy?</string>
+    <string name="place_general">Algo para decir ahí</string>
+    <string name="place_not_today">Hoy no</string>
+    <!-- The quiet key under a place's choices: opens the place profile. -->
+    <string name="place_change_places">Cambiar tus lugares</string>
+    <string name="place_stop">Detener</string>
+    <string name="place_try_again">Intentar otra vez</string>
+    <string name="place_pronunciation">Cómo se dice: %1$s</string>
+    <string name="place_hear">Escuchar</string>
+    <string name="place_hear_none">No hay voz sin conexión para este idioma en tu teléfono</string>
+    <string name="place_hear_starting">Preparando la voz</string>
+    <string name="place_rehearse_hint">Ensaya en silencio: escribe lo que dirías</string>
+    <string name="place_rehearse_send">Comprobar</string>
+    <string name="place_tip_same">Eso lo dice.</string>
+    <string name="place_tip_close">Casi. También podrías decir: %1$s</string>
+    <string name="place_tip_other">Una forma de decirlo: %1$s</string>
+    <string name="place_skip">Omitir</string>
+    <!-- The main key of one phrase at a place: it keeps the phrase (it goes to Review); on the last phrase it also ends the visit. -->
+    <string name="place_keep_it">Guardarla</string>
+    <string name="place_keep_finish">Guardarla y terminar</string>
+    <plurals name="place_end_kept">
+        <item quantity="one">Se conservó %1$d frase</item>
+        <item quantity="many">Se conservaron %1$d frases</item>
+        <item quantity="other">Se conservaron %1$d frases</item>
+    </plurals>
+    <string name="place_end_none">No se conservó ninguna frase.</string>
+    <string name="place_new_set">Nuevo conjunto</string>
+    <string name="place_done">Listo</string>
+    <!-- Under "Kept N phrases" at the end of a visit: where they went. -->
+    <string name="place_end_review">Ya están en Repaso.</string>
+    <string name="place_dev_heading">Llegar a un lugar</string>
+    <string name="place_dev_none">El perfil no tiene lugares.</string>
+    <string name="place_dev_result_offered">Se ofreció práctica (una notificación).</string>
+    <string name="place_dev_result_switch_off">El perfil de lugares está desactivado.</string>
+    <string name="place_dev_result_unknown">Ese lugar no está en el perfil.</string>
+    <string name="place_dev_result_paused">Ese lugar está en pausa.</string>
+    <string name="place_dev_result_today">Ya se ofreció práctica ahí hoy.</string>
+    <string name="place_dev_result_notifications">El teléfono no permite notificaciones.</string>
+    <string name="talk_places">Frases en un lugar</string>
+    <string name="place_busy_title">Gallito está escribiendo frases para %1$s</string>
+    <string name="place_practice_these">Practicar estas</string>
+    <string name="place_different">Otras distintas</string>
+    <string name="place_quick_not_here">No sirven para este lugar</string>
+    <plurals name="place_overview_title">
+        <item quantity="one">Aquí tienes %1$d frase para %2$s. ¿La practicas?</item>
+        <item quantity="many">Aquí tienes %1$d frases para %2$s. ¿Las practicas?</item>
+        <item quantity="other">Aquí tienes %1$d frases para %2$s. ¿Las practicas?</item>
+    </plurals>
+    <!-- Add a place: the box's placeholder. -->
+    <string name="place_add_hint">Por ejemplo, el gimnasio</string>
+    <!-- Common places, as chips over the add-a-place box: a tap adds the place at once. -->
+    <string-array name="place_choices">
+        <item>gimnasio</item>
+        <item>oficina</item>
+        <item>cafetería</item>
+        <item>supermercado</item>
+        <item>escuela</item>
+        <item>hotel</item>
+        <item>clínica</item>
+        <item>parada de autobús</item>
+    </string-array>
+</resources>

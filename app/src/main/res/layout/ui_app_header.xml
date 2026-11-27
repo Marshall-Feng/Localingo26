@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ui_app_header.xml: the header of a page (the component AppHeader; Figma: the header of every page of the check-in, the
+  practice and the Diary). A round back button, a small caption over
+  the title, the step text at the end ("Step 1 of 3", only in a flow of steps) and, under them, the bar of steps (only
+  in a flow), and under the bar the names of the steps (only where a flow names them: the check-in). The words here are
+  the ones of the check-in's second page, so the Layout Editor shows a filled header; AppHeader.show puts the real ones.
+  Figma: the header of every page, for example node 97:12501.
+-->
+<merge xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:orientation="vertical"
+    tools:parentTag="android.widget.LinearLayout">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <ImageButton
+            android:id="@+id/header_back"
+            style="@style/RoundButton"
+            android:layout_width="@dimen/size_touch"
+            android:layout_height="@dimen/size_touch"
+            android:contentDescription="@string/ui_back"
+            android:src="@drawable/ic_arrow_back" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/gap_s"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/header_caption"
+                style="@style/Text.Caption"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                tools:text="Daily check-in" />
+
+            <TextView
+                android:id="@+id/header_title"
+                style="@style/Text.Title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                tools:text="Did I get it right?" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/header_step"
+            style="@style/Text.Small"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/gap_s"
+            android:textColor="@color/accent_strong"
+            android:textStyle="bold"
+            tools:text="Step 2 of 4" />
+    </LinearLayout>
+
+    <com.localingo.view.ui.StepBar
+        android:id="@+id/header_bar"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/size_bar"
+        android:layout_marginTop="@dimen/gap_m"
+        app:done="1"
+        app:steps="4" />
+
+    <!-- The names of the steps under the bar (the check-in's four: Tell, Focus, Your talk, Practice), else hidden -->
+    <LinearLayout
+        android:id="@+id/header_labels"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/gap_xs"
+        android:orientation="horizontal"
+        android:visibility="gone"
+        tools:visibility="visible">
+
+        <TextView
+            android:id="@+id/header_label_1"
+            style="@style/Text.Caption"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            tools:text="Tell" />
+
+        <TextView
+            android:id="@+id/header_label_2"
+            style="@style/Text.Caption"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            tools:text="Focus"
+            tools:textColor="@color/accent_strong"
+            tools:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/header_label_3"
+            style="@style/Text.Caption"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            tools:text="Your talk" />
+
+        <TextView
+            android:id="@+id/header_label_4"
+            style="@style/Text.Caption"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            tools:text="Practice" />
+    </LinearLayout>
+</merge>

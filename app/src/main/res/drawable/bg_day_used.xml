@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  bg_day_used.xml: a day with a real use of a phrase: a yellow disc in the week strip of Today (WeekStrip.kt).
+  It is a flat disc, not a key: the days only show the week and open nothing. The
+  face keeps the key's colors, so a theme colors it the same way.
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="oval">
+    <gradient
+        android:angle="270"
+        android:endColor="@color/goal"
+        android:startColor="@color/goal_top" />
+</shape>

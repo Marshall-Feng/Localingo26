@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  practice_done.xml: the page at the end of the practice. Figma: "Interface 1.3.10 Practice result" (node 153:2885). The
+  header ("Nice work!", "All done" and the full bar), Gallito happy in his disc,
+  the card "Phrases used" (each phrase the learner kept, with "I used it"), the green info row "Saved to Review." and
+  the buttons "Practice another phrase" and "Back to Today". When there is
+  nothing to practice it says so. The optional rating sits under the phrases. PracticeDonePage.kt fills it.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <com.localingo.view.ui.AppHeader
+        android:id="@+id/done_header"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:caption="@string/checkin_title_translation"
+        app:done="3"
+        app:step="@string/practice_done_step"
+        app:steps="3"
+        app:title="@string/practice_done_title" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <com.localingo.view.core.PagedColumn
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="@dimen/page_margin"
+            android:paddingBottom="@dimen/gap_l">
+
+            <!-- Gallito: the tag "perch" has StageFrame.kt stand him on the top edge of the card -->
+            <com.localingo.view.ui.GallitoView
+                android:id="@+id/done_gallito"
+                android:tag="perch"
+                android:layout_width="@dimen/disc_page"
+                android:layout_height="@dimen/disc_page"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="@dimen/gap_s"
+                tools:src="@drawable/ic_splash_icon" />
+
+            <LinearLayout
+                style="@style/Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/gap_m">
+
+                <TextView
+                    android:id="@+id/done_text"
+                    style="@style/Text.Body"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    tools:text="Well done." />
+
+                <TextView
+                    android:id="@+id/done_phrases_title"
+                    style="@style/Text.Caption"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/gap_m"
+                    android:text="@string/practice_phrases_used"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:id="@+id/done_phrases"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <include layout="@layout/row_kept_phrase" />
+                </LinearLayout>
+
+                <com.localingo.view.ui.RatingBox
+                    android:id="@+id/done_rating"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/gap_l"
+                    android:visibility="gone" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/done_info"
+                style="@style/Info"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/gap_m">
+
+                <ImageView
+                    android:layout_width="@dimen/size_check"
+                    android:layout_height="@dimen/size_check"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_check"
+                    android:tint="@color/success_text" />
+
+                <TextView
+                    android:id="@+id/done_info_text"
+                    style="@style/Text.Small"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/gap_m"
+                    android:layout_weight="1"
+                    android:text="@string/practice_saved_review" />
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/done_again"
+                style="@style/Button.Outline"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/gap_xl"
+                android:text="@string/practice_again" />
+
+            <!-- Leaving the finished practice: the Finish key, the main key of a done page -->
+            <Button
+                android:id="@+id/done_today"
+                style="@style/Button.Finish"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/gap_s"
+                android:text="@string/phrases_back_today" />
+        </com.localingo.view.core.PagedColumn>
+    </ScrollView>
+</LinearLayout>

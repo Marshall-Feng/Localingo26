@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  settings_lists.xml: the sections "Goals" and "Roles" of Settings (derived, see settings_screen.xml): a white card of
+  rows with a delete button each, and the dashed chip that adds one.
+  ProfileLists.kt fills them; a text that the profile refuses is told under the card.
+-->
+<com.localingo.view.core.PagedColumn xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <TextView
+        style="@style/Text.CardTitle"
+        android:accessibilityHeading="true"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/gap_xl"
+        android:text="@string/settings_goals" />
+
+    <!-- The goals, one row each (ProfileLists.kt adds them); the card is hidden while there is none. -->
+    <LinearLayout
+        android:id="@+id/settings_goals"
+        style="@style/Card"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/gap_s"
+        android:visibility="gone"
+        tools:visibility="visible" />
+
+    <TextView
+        android:id="@+id/settings_goal_error"
+        style="@style/Text.Small"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/gap_s"
+        android:textColor="@color/danger"
+        android:visibility="gone"
+        tools:text="Please use 120 characters or fewer."
+        tools:visibility="visible" />
+
+    <TextView
+        android:id="@+id/settings_goal_add"
+        style="@style/Chip.Add"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/gap_s"
+        android:clickable="true"
+        android:focusable="true"
+        android:text="@string/settings_goal_add" />
+
+    <TextView
+        style="@style/Text.CardTitle"
+        android:accessibilityHeading="true"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/gap_xl"
+        android:text="@string/settings_roles" />
+
+    <!-- The roles, one row each (ProfileLists.kt adds them); the card is hidden while there is none. -->
+    <LinearLayout
+        android:id="@+id/settings_roles"
+        style="@style/Card"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/gap_s"
+        android:visibility="gone"
+        tools:visibility="visible" />
+
+    <TextView
+        android:id="@+id/settings_role_error"
+        style="@style/Text.Small"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/gap_s"
+        android:textColor="@color/danger"
+        android:visibility="gone"
+        tools:text="Please use 40 letters or fewer."
+        tools:visibility="visible" />
+
+    <TextView
+        android:id="@+id/settings_role_add"
+        style="@style/Chip.Add"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/gap_s"
+        android:clickable="true"
+        android:focusable="true"
+        android:text="@string/settings_role_add" />
+</com.localingo.view.core.PagedColumn>

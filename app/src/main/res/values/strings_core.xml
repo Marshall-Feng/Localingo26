@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  strings_core.xml: the words shared by every screen: the name of Review (the key at the top left of Today, and the
+  caption of a review round), the buttons that appear in many places, the words for a model problem, and the words of
+  the screen shown when the saved data cannot be read.
+-->
+<resources>
+    <!-- Review: the key at the top left of Today (for a screen reader) and a review round's caption. -->
+    <string name="tab_review">Review</string>
+
+    <!-- Buttons that many screens have. -->
+    <string name="action_ok">OK</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_close">Close</string>
+    <string name="action_yes">Yes</string>
+    <string name="action_no">No</string>
+    <!-- A long list on a card shows what fits, then this button (%1$d is how many entries the list has in all). -->
+    <string name="action_see_all">See all (%1$d)</string>
+    <string name="action_show_fewer">Show fewer</string>
+
+
+    <!--
+      A problem with a model step, in the words the learner reads. The first sentence says what happened; the second
+      what to do.
+    -->
+    <string name="problem_stopped">Stopped.</string>
+    <string name="problem_busy">The free model is busy right now. Try again in a moment.</string>
+    <string name="problem_busy_seconds">The free model is busy. Try again in %1$d s.</string>
+    <string name="problem_bad_reply">The answer did not come out right.</string>
+    <string name="problem_unreachable">Gallito could not reach the AI model.</string>
+    <string name="problem_key_rejected">Your key was not accepted. Check it in the settings.</string>
+    <string name="problem_not_found">That model could not be found. Choose another one in the settings.</string>
+    <string name="problem_not_ready">Gallito is not set up yet. Choose how he thinks in the settings.</string>
+    <string name="problem_unexpected">Something went wrong.</string>
+
+    <!-- Notifications. The text never names a place, a phrase or anything the learner wrote. -->
+    <string name="notification_channel_practice">Practice</string>
+    <string name="notification_practice_ready">Practice ready</string>
+    <string name="notification_channel_reminders">Reminders</string>
+    <string name="notification_reminder">Tell me what\'s coming up this week. It takes about 2 minutes.</string>
+    <string name="notification_reminder_title">Time for your daily check-in!</string>
+
+    <!-- The mic button and what it says when it did not give text. -->
+    <string name="voice_tap_to_talk">Tap to talk</string>
+    <string name="voice_listening">Listening... tap to stop</string>
+    <string name="voice_starting">Getting ready...</string>
+    <string name="voice_error_not_allowed">Localingo cannot use the microphone. You can type instead.</string>
+    <!--
+      The speech pack of a language: the recognizer has the language but not its pack. The phone fetches it once, from
+      the maker of its speech service.
+    -->
+    <string name="voice_pack_get">Get the speech pack for %1$s</string>
+    <!-- The speech pack card's button while "Use the internet" is off: turns it on. -->
+    <string name="voice_pack_turn_on_internet">Turn on the internet</string>
+    <string name="voice_pack_getting">Getting the speech pack...</string>
+    <!--
+      The title of the phone's download notification while the language model downloads. The same words every time.
+    -->
+    <string name="download_title">Localingo language model</string>
+    <!-- The title of the card that offers the speech pack. -->
+    <string name="voice_pack_title">Speech pack needed</string>
+    <string name="voice_pack_note">Your phone fetches it once; what you say stays on your phone.</string>
+    <string name="voice_pack_internet_off">To get it, turn on \"<annotation mark="key">Use the internet</annotation>\" in <annotation mark="key">Settings</annotation>. Or type instead.</string>
+    <string name="voice_error_language_missing">This phone does not have the speech pack for this language yet. You can get it, or type instead.</string>
+    <string name="voice_error_unavailable">This phone cannot turn your voice into text in this language. You can type instead.</string>
+    <string name="voice_error_nothing_heard">I did not hear anything. Tap the button and try again, or type instead.</string>
+    <string name="voice_error_permission_asked">Now tap the button again to talk.</string>
+    <string name="voice_error_failed">That did not work. You can try again, or type instead.</string>
+    <!-- Before the phone's own microphone question: why the app asks, and, when the microphone was refused for good,
+         the way to the phone's settings (drafts for approval). -->
+    <string name="microphone_title">Use the microphone?</string>
+    <string name="microphone_why">Localingo turns what you say into text on this phone. No audio is kept or sent. Your phone asks you next.</string>
+    <string name="microphone_continue">Continue</string>
+    <string name="microphone_not_now">Not now</string>
+    <string name="microphone_off">The microphone is off for Localingo. To talk, turn it on in your phone\'s settings: Permissions, Microphone. Or type instead.</string>
+    <string name="microphone_open_settings">Open settings</string>
+
+    <!-- The screen shown when a saved file cannot be read. %1$s is the file's name. -->
+    <string name="start_problem_title">Localingo could not read %1$s.</string>
+    <string name="start_problem_body">Your saved data is still on this phone. You can close the app, or start fresh: the file that could not be read is kept aside under another name, and the app starts empty.</string>
+    <string name="start_problem_close">Close</string>
+    <string name="start_problem_fresh">Start fresh</string>
+    <!-- How the app joins its own pieces of text in each language (Chinese: no space between sentences, "、" in a list):
+         a sentence after a short notice, two whole sentences, and the separator between the items of a list. -->
+    <string name="join_sentence_after_notice">%1$s. %2$s</string>
+    <string name="join_sentences">%1$s %2$s</string>
+    <string name="list_separator">", "</string>
+</resources>

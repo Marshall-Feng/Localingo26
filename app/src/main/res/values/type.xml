@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  type.xml: the nine text styles of the design (see docs/DESIGN.md). A layout picks one with style="@style/Text.Title"
+  and never sets a text size.
+  The size and the line height of each are in dimens.xml. Fonts come from the learner's theme (attrs_fonts.xml): the
+  base style Text uses the theme's body font, the two page titles its title font and the button label its button font
+  (Clay: Inter, Nunito; each theme_*.xml names its own). Chinese falls back to the phone's own Chinese font.
+  The two Soft styles are the same text in the quiet color for captions, translations and hints.
+-->
+<resources>
+    <!--
+      The base of every text style: the font family, the text color and no extra space above and below the letters.
+    -->
+    <style name="Text" parent="">
+        <item name="android:fontFamily">?attr/fontBody</item>
+        <item name="android:textColor">@color/text</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+
+    <!--
+      The page title of a tab: "My Week". The heaviest cut of the theme's title font (weight 900), set a little tighter.
+    -->
+    <style name="Text.Big">
+        <item name="android:fontFamily">?attr/fontTitle</item>
+        <item name="android:textFontWeight">900</item>
+        <item name="android:textSize">@dimen/text_big</item>
+        <item name="android:lineHeight">@dimen/line_big</item>
+        <item name="android:letterSpacing">-0.01</item>
+    </style>
+
+    <!-- The question Gallito asks: "Anything coming up this week where you'll speak Spanish?" -->
+    <style name="Text.Question">
+        <item name="android:textSize">@dimen/text_question</item>
+        <item name="android:lineHeight">@dimen/line_question</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- The title of a page: "Diary", "Your phrases". In the theme's title font. -->
+    <style name="Text.Title">
+        <item name="android:fontFamily">?attr/fontTitle</item>
+        <item name="android:textSize">@dimen/text_title</item>
+        <item name="android:lineHeight">@dimen/line_title</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- A sentence in the language being learned: a phrase, or the sentence to say. -->
+    <style name="Text.Phrase">
+        <item name="android:textSize">@dimen/text_phrase</item>
+        <item name="android:lineHeight">@dimen/line_phrase</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- The title of a card: "Check Notes", "Try to say", and the title of a section: "Today". -->
+    <style name="Text.CardTitle">
+        <item name="android:textSize">@dimen/text_card_title</item>
+        <item name="android:lineHeight">@dimen/line_card_title</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- Ordinary text: the words of a note, the text of a list row. -->
+    <style name="Text.Body">
+        <item name="android:textSize">@dimen/text_body</item>
+        <item name="android:lineHeight">@dimen/line_body</item>
+    </style>
+    <style name="Text.Body.Soft">
+        <item name="android:textColor">@color/text_soft</item>
+    </style>
+
+    <!-- Small text: a translation, the line under an option. -->
+    <style name="Text.Small">
+        <item name="android:textSize">@dimen/text_small</item>
+        <item name="android:lineHeight">@dimen/line_small</item>
+    </style>
+    <style name="Text.Small.Soft">
+        <item name="android:textColor">@color/text_soft</item>
+    </style>
+
+    <!-- A caption above a title ("Save a moment") and a small label ("Translation"). -->
+    <style name="Text.Caption">
+        <item name="android:textSize">@dimen/text_caption</item>
+        <item name="android:lineHeight">@dimen/line_caption</item>
+        <item name="android:textColor">@color/text_soft</item>
+    </style>
+
+    <!-- The label of every button: the theme's button font, in capitals and spaced where the theme says so (Comic). -->
+    <style name="Text.Button">
+        <item name="android:fontFamily">?attr/fontButton</item>
+        <item name="android:textAllCaps">?attr/buttonAllCaps</item>
+        <item name="android:letterSpacing">?attr/buttonLetterSpacing</item>
+        <item name="android:textSize">@dimen/text_button</item>
+        <item name="android:lineHeight">@dimen/line_button</item>
+    </style>
+</resources>

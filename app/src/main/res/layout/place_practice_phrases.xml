@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  place_practice_phrases.xml: the phrases and the end of a visit to a place (Figma "Interface 2.1", node
+  58:180; place_practice_screen.xml includes it): the phrase cards, and the end of the visit with its
+  Gallito and its buttons. On a card too short for a phrase, its quiet rehearsal folds into the chip "More"
+, and when that is not enough the phrase turns pages (a PagedColumn) with
+  "Keep it" and "Skip" pinned at the bottom of every page. PlacePracticeScreen.kt fills it.
+-->
+<merge xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- One phrase (Figma 2.3.1) -->
+    <com.localingo.view.core.PagedColumn
+        android:id="@+id/place_phrases"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <include
+            android:id="@+id/place_note"
+            layout="@layout/ui_safety_note"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/gap_m" />
+
+        <LinearLayout
+            android:id="@+id/place_card"
+            style="@style/Card.Roomy"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/gap_m">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    style="@style/Text.Caption"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/place_practice_label"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/place_tag"
+                    style="@style/Tag"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    tools:text="Casual" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/place_phrase"
+                style="@style/Text.Question"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/gap_s"
+                tools:text="&#191;Cu&#225;ntas series te faltan?" />
+
+            <View
+                style="@style/Divider"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/border"
+                android:layout_marginVertical="@dimen/gap_m" />
+
+            <TextView
+                style="@style/Text.Caption"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/place_translation"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/place_meaning"
+                style="@style/Text.Body"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/gap_s"
+                tools:text="How many sets do you have left?" />
+
+            <TextView
+                android:id="@+id/place_details"
+                style="@style/Text.Caption"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/gap_s"
+                tools:text="How to say it: KWAHN-tas SEH-ryes teh fahl-TAHN" />
+        </LinearLayout>
+
+        <!-- "Hear it": a card choice of the phrase, not a second white key beside "Check" -->
+        <Button
+            android:id="@+id/place_hear"
+            style="@style/Button.Soft"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/gap_m"
+            android:drawablePadding="@dimen/gap_s"
+            android:drawableStart="@drawable/ic_volume_up"
+            android:drawableTint="@color/accent_strong"
+            android:text="@string/place_hear" />
+
+        <!-- With no offline voice for the language, this line takes the place of "Hear it": no key that does nothing -->
+        <TextView
+            android:id="@+id/place_no_voice"
+            style="@style/Text.Caption"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/gap_m"
+            android:text="@string/place_hear_none"
+            android:visibility="gone" />
+
+        <LinearLayout
+            android:id="@+id/place_reply_box"
+            style="@style/Box"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/gap_m">
+
+            <TextView
+                style="@style/Text.Caption"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/place_likely_reply"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/place_reply"
+                style="@style/Text.Phrase"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                tools:text="&#8220;Dos m&#225;s&#8221;" />
+        </LinearLayout>
+
+        <!--
+          The quiet rehearsal: the box, and "Check" small beside it, so the main key below is the one that leads. On a
+          card too short for the page it folds into the chip "More"
+        -->
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <tag
+                android:id="@id/fold_more"
+                android:value="1" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/gap_m"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <EditText
+                    android:id="@+id/place_rehearse_box"
+                    style="@style/Field"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:hint="@string/place_rehearse_hint"
+                    android:inputType="textMultiLine|textCapSentences"
+                    android:maxLines="3" />
+
+                <Button
+                    android:id="@+id/place_rehearse_send"
+                    style="@style/Button.Outline"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/gap_s"
+                    android:text="@string/place_rehearse_send" />
+            </LinearLayout>
+        </FrameLayout>
+
+        <include layout="@layout/ui_more_key" />
+
+        <TextView
+            android:id="@+id/place_tip"
+            style="@style/Text.Small"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/gap_s"
+            android:background="@drawable/bg_info"
+            android:padding="@dimen/gap_m"
+            android:textColor="@color/success_text"
+            android:visibility="gone"
+            tools:text="That says it." />
+
+        <!-- "Keep it" and "Skip" stay at the bottom of every page when a phrase is too tall for the card. -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <tag
+                android:id="@id/page_pin"
+                android:value="1" />
+
+            <!-- gap_s above it: with gap_xl a phrase, its More chip and these buttons were a few dp taller than a 640 dp card -->
+            <Button
+                android:id="@+id/place_keep"
+                style="@style/Button.Main"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/gap_s"
+                android:text="@string/place_keep_it" />
+
+            <Button
+                android:id="@+id/place_skip"
+                style="@style/Button.Quiet"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:text="@string/place_skip" />
+        </LinearLayout>
+    </com.localingo.view.core.PagedColumn>
+
+    <include layout="@layout/place_practice_end" />
+</merge>

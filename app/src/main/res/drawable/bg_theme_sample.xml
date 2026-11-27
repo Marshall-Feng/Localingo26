@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  bg_theme_sample.xml: a small sample of a theme on a choice of Settings' Look page: the theme's page as a rounded
+  tile with its card edge, a card on it, and its main key under the card. row_theme_tile.xml is made in the theme it
+  shows, so these colors are that theme's. Decoration: the row's words say which theme it is.
+-->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- The page. -->
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/screen" />
+            <stroke android:width="@dimen/border" android:color="@color/card_edge" />
+            <corners android:radius="@dimen/radius_box" />
+        </shape>
+    </item>
+    <!-- A card on the page. -->
+    <item android:left="@dimen/gap_s" android:right="@dimen/gap_s" android:top="@dimen/gap_s" android:bottom="@dimen/sample_card_bottom">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/card" />
+            <stroke android:width="@dimen/border" android:color="@color/card_edge" />
+            <corners android:radius="@dimen/gap_xs" />
+        </shape>
+    </item>
+    <!-- The main key. -->
+    <item android:left="@dimen/gap_s" android:right="@dimen/gap_s" android:top="@dimen/sample_key_top" android:bottom="@dimen/gap_s">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/key_main_bottom" />
+            <corners android:radius="@dimen/gap_xs" />
+        </shape>
+    </item>
+</layer-list>

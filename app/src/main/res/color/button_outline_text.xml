@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  button_outline_text.xml: the label of the outline (second) button: the theme's second-key words (key_second_text:
+  the accent words in most themes, black in Comic); the quiet gray when it cannot be used.
+-->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:color="@color/off_text" android:state_enabled="false" />
+    <item android:color="@color/key_second_text" />
+</selector>

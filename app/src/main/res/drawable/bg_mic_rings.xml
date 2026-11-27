@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  bg_mic_rings.xml: the three rings around the microphone button (the component MicDock): thin pale lines at rest, and
+  while it listens (activated) filled halos of the
+  terracotta, the outer one the faintest.
+-->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_activated="true">
+        <layer-list>
+        <item
+            android:width="@dimen/size_mic_ring_l"
+            android:height="@dimen/size_mic_ring_l"
+            android:gravity="center">
+            <shape android:shape="oval">
+                <solid android:color="@color/accent_halo_faint" />
+            </shape>
+        </item>
+        <item
+            android:width="@dimen/size_mic_ring_m"
+            android:height="@dimen/size_mic_ring_m"
+            android:gravity="center">
+            <shape android:shape="oval">
+                <solid android:color="@color/accent_halo_faint" />
+            </shape>
+        </item>
+        <item
+            android:width="@dimen/size_mic_ring_s"
+            android:height="@dimen/size_mic_ring_s"
+            android:gravity="center">
+            <shape android:shape="oval">
+                <solid android:color="@color/accent_halo" />
+            </shape>
+        </item>
+        </layer-list>
+    </item>
+    <item>
+        <layer-list>
+        <item
+            android:width="@dimen/size_mic_ring_l"
+            android:height="@dimen/size_mic_ring_l"
+            android:gravity="center">
+            <shape android:shape="oval">
+                <stroke android:width="@dimen/border" android:color="@color/track" />
+            </shape>
+        </item>
+        <item
+            android:width="@dimen/size_mic_ring_m"
+            android:height="@dimen/size_mic_ring_m"
+            android:gravity="center">
+            <shape android:shape="oval">
+                <stroke android:width="@dimen/border" android:color="@color/track" />
+            </shape>
+        </item>
+        <item
+            android:width="@dimen/size_mic_ring_s"
+            android:height="@dimen/size_mic_ring_s"
+            android:gravity="center">
+            <shape android:shape="oval">
+                <stroke android:width="@dimen/border" android:color="@color/line" />
+            </shape>
+        </item>
+        </layer-list>
+    </item>
+</selector>

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  bg_round_button.xml: a round key with an icon (the style RoundButton: the back button of a header, the close button,
+  the delete button of a row): a white 42 dp face with a hairline on a 3 dp sand ledge, inside its 48 dp to touch.
+  Pressed, the key moves down onto its ledge (key_press.xml), so only the face shows.
+-->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:insetBottom="@dimen/round_inset_end"
+    android:insetLeft="@dimen/round_inset_side"
+    android:insetRight="@dimen/round_inset_side"
+    android:insetTop="@dimen/round_inset_end">
+    <selector>
+        <!-- Cannot be used: a flat gray disc. -->
+        <item android:state_enabled="false">
+            <layer-list>
+                <item android:id="@id/key_face" android:bottom="@dimen/key_ledge_small">
+                    <shape android:shape="oval">
+                        <solid android:color="@color/off_fill" />
+                    </shape>
+                </item>
+            </layer-list>
+        </item>
+        <!-- Pressed: only the face; the key itself has moved down onto its ledge. -->
+        <item android:state_pressed="true">
+            <layer-list>
+                <item android:id="@id/key_face" android:bottom="@dimen/key_ledge_small">
+                    <shape android:shape="oval">
+                        <gradient
+                            android:angle="270"
+                            android:endColor="@color/key_white_bottom"
+                            android:startColor="@color/card" />
+                        <stroke android:width="?attr/keyEdge" android:color="@color/key_edge" />
+                    </shape>
+                </item>
+            </layer-list>
+        </item>
+        <!-- At rest: the sand ledge, and the white face with its hairline above it. -->
+        <item>
+            <layer-list>
+                <item android:id="@id/key_ledge" android:top="@dimen/key_ledge_small">
+                    <shape android:shape="oval">
+                        <solid android:color="@color/key_sand" />
+                    </shape>
+                </item>
+                <item android:id="@id/key_face" android:bottom="@dimen/key_ledge_small">
+                    <shape android:shape="oval">
+                        <gradient
+                            android:angle="270"
+                            android:endColor="@color/key_white_bottom"
+                            android:startColor="@color/card" />
+                        <stroke android:width="?attr/keyEdge" android:color="@color/key_edge" />
+                    </shape>
+                </item>
+            </layer-list>
+        </item>
+    </selector>
+</inset>

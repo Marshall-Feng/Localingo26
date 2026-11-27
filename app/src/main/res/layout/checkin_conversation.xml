@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  checkin_conversation.xml: the page where the learner confirms the practice conversation, "Your talk" (step 3 of 4).
+  There is no Figma frame: this page is derived from the frames of the check-in, in their style. The safety note first,
+  the line that says what changed after the learner's note, then a card with the talk's title, who the learner talks to,
+  where, every line as a bubble under the name of who says it (row_turn_speaker) and what the learner will practice as
+  tags. The versions turned down are folded under the card. The talk scrolls, with a soft fade at its edge while more
+  is below. The buttons are pinned under the page so the yes is always in view: a line saying why the talk is in the learner's own language, "Yes, let us practice this", "Not quite" (it
+  opens the reason sheet in their place) and "Back to your focus". ConversationPage.kt fills it.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <com.localingo.view.ui.AppHeader
+        android:id="@+id/conversation_header"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:caption="@string/checkin_caption"
+        app:done="2"
+        app:steps="4"
+        app:title="@string/checkin_title_conversation" />
+
+    <!--
+      The talk is the one page that still scrolls. While more of it is
+      below, its bottom edge fades softly and the next line peeks out of the fade; the top fades the same way once the
+      learner has scrolled. The fade is the scroll view's own fading edge, drawn by Android.
+    -->
+    <ScrollView
+        android:id="@+id/conversation_scroll"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fadingEdgeLength="@dimen/gap_xxl"
+        android:requiresFadingEdge="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="@dimen/page_margin"
+            android:paddingBottom="@dimen/gap_l">
+
+            <include
+                android:id="@+id/conversation_note"
+                layout="@layout/ui_safety_note"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/gap_s" />
+
+            <TextView
+                android:id="@+id/conversation_changed"
+                style="@style/Box"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/gap_s"
+                android:textAppearance="@style/Text.Small"
+                android:visibility="gone"
+                tools:text="Changed after your note: &quot;Too formal&quot;"
+                tools:visibility="visible" />
+
+            <LinearLayout
+                style="@style/Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/gap_s">
+
+                <TextView
+                    android:id="@+id/conversation_title"
+                    style="@style/Text.CardTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    tools:text="Sharing your job news on Sunday's call" />
+
+                <TextView
+                    android:id="@+id/conversation_partner"
+                    style="@style/Text.Small.Soft"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    tools:text="You and your partner's mother" />
+
+                <TextView
+                    android:id="@+id/conversation_setting"
+                    style="@style/Text.Small.Soft"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    tools:text="A video call on Sunday afternoon." />
+
+                <LinearLayout
+                    android:id="@+id/conversation_turns"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/gap_s"
+                    android:orientation="vertical">
+
+                    <include layout="@layout/row_turn_speaker" />
+
+                    <include layout="@layout/row_turn_partner" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/conversation_points_part"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <View
+                        style="@style/Divider"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/border"
+                        android:layout_marginVertical="@dimen/gap_m" />
+
+                    <TextView
+                        style="@style/Text.Caption"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/conversation_points"
+                        android:textStyle="bold" />
+
+                    <com.localingo.view.ui.ChipRow
+                        android:id="@+id/conversation_points"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/gap_s" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <include
+                android:id="@+id/conversation_earlier"
+                layout="@layout/ui_turned_down" />
+        </LinearLayout>
+    </ScrollView>
+
+    <LinearLayout
+        style="@style/BottomBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <LinearLayout
+            android:id="@+id/conversation_buttons"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                style="@style/Text.Caption"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/gap_s"
+                android:gravity="center_horizontal"
+                android:text="@string/checkin_talk_language" />
+
+            <Button
+                android:id="@+id/conversation_yes"
+                style="@style/Button.Main"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/checkin_yes_conversation" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/gap_s"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/conversation_no"
+                    style="@style/Button.Outline"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/checkin_not_quite" />
+
+                <Button
+                    android:id="@+id/conversation_back"
+                    style="@style/Button.Quiet"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/checkin_back_to_situation" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <com.localingo.view.checkin.ReasonPanel
+            android:id="@+id/conversation_reason"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:visibility="gone" />
+    </LinearLayout>
+</LinearLayout>

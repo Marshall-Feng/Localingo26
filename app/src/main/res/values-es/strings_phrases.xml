@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  strings_phrases.xml (Spanish): the translation of values/strings_phrases.xml. The same names and the same placeholders
+  as the English file;
+  plurals have the quantities of the language. Names such as Localingo and Gallito are not translated. Written by the
+  build session; a native speaker's review is still to come.
+-->
+<resources>
+    <string name="phrases_your">Tus frases</string>
+    <string name="phrases_hint">Toca <annotation mark="key">Escuchar</annotation> para oírla. Gallito las eligió con lo que le contaste.</string>
+    <string name="phrases_start">Empezar la práctica</string>
+    <!-- Over "Start practice", which keeps the phrases: where they go. -->
+    <string name="phrases_kept_go_review">Las frases guardadas van a Repaso.</string>
+    <string name="phrases_more">Más</string>
+    <string name="phrases_use_simple">Usar la versión sencilla</string>
+    <string name="phrases_use_fuller">Usar la versión más completa</string>
+    <string name="phrases_skip_phrase">Omitir esta frase</string>
+    <string name="phrases_none_left">No hay frases esperando.</string>
+    <string name="phrases_tone_casual">Casual</string>
+    <string name="phrases_tone_neutral">Neutral</string>
+    <string name="phrases_tone_polite">Cortés</string>
+    <string name="phrases_tone_formal">Formal</string>
+    <string name="phrases_hear">Escuchar</string>
+    <string name="phrases_hear_none">No hay voz sin conexión para este idioma en tu teléfono</string>
+    <string name="phrases_hear_starting">Preparando la voz</string>
+    <string name="phrases_reply">Respuesta: %1$s</string>
+    <string name="phrases_why_wrote">Escribiste</string>
+    <string name="phrases_why_wanted">Querías decir</string>
+    <string name="phrases_edit">Editar</string>
+    <string name="phrases_report">Reportar una frase incorrecta</string>
+    <string name="phrases_edit_title">Edita esta frase</string>
+    <string name="phrases_report_title">¿Qué tiene de malo? (opcional)</string>
+    <string name="phrases_report_send">Reportar</string>
+    <string name="phrases_back_today">Volver a Hoy</string>
+    <string name="phrases_list_why">¿Por qué estas frases?</string>
+</resources>

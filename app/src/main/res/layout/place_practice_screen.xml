@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  place_practice_screen.xml: phrases at a place. Figma: "Interface 2.1" (node 58:180, the card "At the gym? What fits
+  today?") and "Interface 2.3.1 / 2.3.2 Gym Phrases practice" (nodes 58:337, 101:10916, 92:12035). One header ("Practice
+  set / Gym / 1 of 4" with its bar) and Gallito in his disc over the parts, of which the code shows the ones the state
+  names: the wait while a step runs (a title, the countdown ring while the free model is busy, the seconds and "Stop"),
+  its problem (place_practice_problem), the question card with the choices and "Not today", the setup card
+  (ui_setup_card) while no model can write the phrases, the overview of a new set (place_practice_overview), the phrase
+  (place_practice_phrases) and the end ("New set" and "Done", with the optional rating). PlacePracticeScreen.kt shows
+  the parts the state names.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <com.localingo.view.ui.AppHeader
+        android:id="@+id/place_header"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:caption="@string/place_practice_caption"
+        app:done="1"
+        app:step="@string/place_position"
+        app:steps="4"
+        app:title="@string/talk_places" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <com.localingo.view.core.PagedColumn
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="@dimen/page_margin"
+            android:paddingBottom="@dimen/gap_l">
+
+            <!-- Gallito: the tag "perch" has StageFrame.kt stand him on the top edge of the card -->
+            <com.localingo.view.ui.GallitoView
+                android:id="@+id/place_gallito"
+                android:tag="perch"
+                android:layout_width="@dimen/disc_page"
+                android:layout_height="@dimen/disc_page"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="@dimen/gap_s"
+                tools:src="@drawable/ic_splash_icon" />
+
+            <!-- The wait while a step runs (the check-in's thinking treatment, smaller), and its problem -->
+            <LinearLayout
+                android:id="@+id/place_busy"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/gap_l"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <TextView
+                    android:id="@+id/place_busy_title"
+                    style="@style/Text.Title"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_horizontal"
+                    tools:text="Gallito is writing phrases for the gym" />
+
+                <!-- The seconds left while the free model is busy: one number only -->
+                <LinearLayout
+                    android:id="@+id/place_countdown"
+                    android:layout_width="@dimen/size_countdown"
+                    android:layout_height="@dimen/size_countdown"
+                    android:layout_marginTop="@dimen/gap_l"
+                    android:background="@drawable/bg_countdown"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <TextView
+                        android:id="@+id/place_countdown_number"
+                        style="@style/Text.Big"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        tools:text="18" />
+
+                    <!-- "seconds": a plural that PlacePracticeScreen.kt sets with the number. -->
+                    <TextView
+                        android:id="@+id/place_countdown_unit"
+                        style="@style/Text.Caption"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        tools:text="seconds" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/place_busy_text"
+                    style="@style/Text.Caption"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/gap_m"
+                    android:accessibilityLiveRegion="polite"
+                    tools:text="12 s" />
+
+                <Button
+                    android:id="@+id/place_stop"
+                    style="@style/Button.Quiet"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/place_stop" />
+            </LinearLayout>
+
+            <include layout="@layout/place_practice_problem" />
+
+            <!-- Choose what fits today (Figma 2.1) -->
+            <LinearLayout
+                android:id="@+id/place_choose"
+                style="@style/Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/gap_l">
+
+                <TextView
+                    android:id="@+id/place_question"
+                    style="@style/Text.CardTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    tools:text="At the gym?" />
+
+                <TextView
+                    style="@style/Text.Small.Soft"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/place_fits" />
+
+                <LinearLayout
+                    android:id="@+id/place_choices"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+
+                <Button
+                    android:id="@+id/place_not_today"
+                    style="@style/Button.Quiet"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/gap_s"
+                    android:text="@string/place_not_today" />
+
+                <!-- The place profile, one tap away (the Figma design's link; before, a caption that only named it) -->
+                <Button
+                    android:id="@+id/place_change_places"
+                    style="@style/Button.Quiet"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:drawablePadding="@dimen/gap_s"
+                    android:drawableStart="@drawable/ic_place"
+                    android:drawableTint="@color/button_quiet_text"
+                    android:text="@string/place_change_places" />
+            </LinearLayout>
+
+            <!-- No model can write the phrases yet: the setup is offered before a choice -->
+            <include
+                android:id="@+id/place_setup_card"
+                layout="@layout/ui_setup_card" />
+
+            <include layout="@layout/place_practice_overview" />
+
+            <include layout="@layout/place_practice_phrases" />
+        </com.localingo.view.core.PagedColumn>
+    </ScrollView>
+</LinearLayout>

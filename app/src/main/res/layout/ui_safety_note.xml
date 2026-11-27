@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ui_safety_note.xml: Gallito's safety note, the same on every page that shows a result (the focus, the talk, the
+  phrases, a place's set): a calm gray box titled "A note from Gallito", above the result, never alarming. A page
+  includes it with its own id and fills the text (safety_note_text). There is no Figma frame: it is derived from the
+  gray box of the Diary ("Interface 3.5", node 65:3451).
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    style="@style/Box"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:visibility="gone"
+    tools:visibility="visible">
+
+    <TextView
+        style="@style/Text.Small"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/ui_safety_note_title"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/safety_note_text"
+        style="@style/Text.Small"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/gap_xs"
+        tools:text="I can help you ask a pharmacist about a headache. A doctor decides about strong medicine." />
+</LinearLayout>

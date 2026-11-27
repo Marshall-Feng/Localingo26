@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  setup_key.xml: the key page of the setup (derived, see setup_screen.xml): the header, the online providers as
+  chips, the button that opens the provider's page for a free key in the browser, the sentence that says what is
+  sent, the field for the learner's own key, what is wrong with it and the buttons Connect, Not now and Back. While the
+  switch "Use the internet" is off it also says that connecting needs it, with the button that turns it on (Connect
+  waits). KeyPage.kt fills it. The key is hidden while it is typed and is kept nowhere but the encrypted store of the
+  app.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/setup_key"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:visibility="gone"
+    tools:visibility="visible">
+
+    <com.localingo.view.ui.AppHeader
+        android:id="@+id/setup_key_header"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:title="@string/setup_key_title" />
+
+    <com.localingo.view.core.PagedColumn
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="@dimen/page_margin"
+        android:paddingBottom="@dimen/gap_xl">
+
+        <!-- Connecting a key sends a request, so it needs the internet switch: shown while the switch is off. -->
+        <LinearLayout
+            android:id="@+id/setup_key_off_group"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/gap_s"
+            android:orientation="vertical"
+            android:visibility="gone"
+            tools:visibility="visible">
+
+            <TextView
+                style="@style/Text.Small"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/setup_key_off" />
+
+            <Button
+                android:id="@+id/setup_key_allow"
+                style="@style/Button.Outline"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/gap_m"
+                android:text="@string/setup_key_allow" />
+        </LinearLayout>
+
+        <com.localingo.view.ui.ChipRow
+            android:id="@+id/setup_providers"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/gap_s" />
+
+        <Button
+            android:id="@+id/setup_get_key"
+            style="@style/Button.Outline"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/gap_m"
+            android:text="@string/setup_get_key" />
+
+        <TextView
+            android:id="@+id/setup_privacy"
+            style="@style/Text.Small.Soft"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/gap_l"
+            android:text="@string/setup_privacy"
+            android:textStyle="bold" />
+
+        <EditText
+            android:id="@+id/setup_key_field"
+            style="@style/Field"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/gap_s"
+            android:hint="@string/setup_key_hint"
+            android:importantForAutofill="no"
+            android:inputType="textPassword"
+            tools:text="gsk_example" />
+
+        <TextView
+            android:id="@+id/setup_key_error"
+            style="@style/Text.Small"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/gap_s"
+            android:textColor="@color/danger"
+            android:visibility="gone"
+            tools:text="That is too short for a key."
+            tools:visibility="visible" />
+
+        <Button
+            android:id="@+id/setup_connect"
+            style="@style/Button.Main"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/gap_l"
+            android:text="@string/setup_connect" />
+
+        <Button
+            android:id="@+id/setup_key_later"
+            style="@style/Button.Outline"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/gap_m"
+            android:text="@string/setup_key_later" />
+
+        <Button
+            android:id="@+id/setup_key_back"
+            style="@style/Button.Quiet"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/gap_m"
+            android:text="@string/setup_back" />
+    </com.localingo.view.core.PagedColumn>
+</LinearLayout>

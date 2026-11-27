@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  checkin_message.xml: the page that says something and offers a way on: a step did not work or was stopped, "Nothing
+  today" or a win was saved, or the phrases are being made in the background. There is no Figma frame: it is derived
+  from "Interface 1.3.10 Practice result" (node 153:2885), in the same style. The header (with the step, when the state
+  names it), Gallito in his disc (his mood says what happened), a title in plain words, a line under it, the card "Kept"
+  (what the run made so far, so the learner sees nothing is lost; row_progress with its check marks) and up to three
+  buttons pinned under the page: the main one, an outlined one and a quiet one (on a short phone the first two side
+  by side). MessagePage.kt shows what the state needs.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <com.localingo.view.ui.AppHeader
+        android:id="@+id/message_header"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:caption="@string/checkin_caption"
+        app:title="@string/checkin_title_problem" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <com.localingo.view.core.PagedColumn
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:paddingHorizontal="@dimen/page_margin"
+            android:paddingBottom="@dimen/gap_l">
+
+            <!-- Gallito: the tag "perch" has StageFrame.kt stand him on the top edge of the card -->
+            <com.localingo.view.ui.GallitoView
+                android:id="@+id/message_gallito"
+                android:tag="perch"
+                android:layout_width="@dimen/disc_page"
+                android:layout_height="@dimen/disc_page"
+                android:layout_marginTop="@dimen/gap_s"
+                tools:src="@drawable/ic_splash_icon" />
+
+            <TextView
+                android:id="@+id/message_title"
+                style="@style/Text.Title"
+                android:accessibilityHeading="true"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/gap_l"
+                android:gravity="center_horizontal"
+                tools:text="Gallito could not reach the model" />
+
+            <TextView
+                android:id="@+id/message_text"
+                style="@style/Text.Body.Soft"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/gap_s"
+                android:gravity="center_horizontal"
+                tools:text="This phone seems to be offline, or the model's server did not answer." />
+
+            <!-- What the run made so far: nothing is lost -->
+            <LinearLayout
+                android:id="@+id/message_kept"
+                style="@style/Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/gap_l"
+                android:visibility="gone"
+                tools:visibility="visible">
+
+                <TextView
+                    style="@style/Text.Caption"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/checkin_kept"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:id="@+id/message_kept_rows"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <include layout="@layout/row_progress" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!--
+              When no model could write: a joke while the learner waits, and three ready phrases for their situation
+. Filled by MessagePage from the problem's ready content: the phrase rows
+              are added after the title "Key phrases". The card is a column inside the page's column, so when the page
+              turns pages the joke and each phrase are parts of their own and the card is never scrolled; it starts a
+              new page (page_start), after what happened and what is kept, each phrase after the first starts one too
+              (MessagePage marks it: "D. All three, paged"), and each title stays with what follows it (page_lead).
+            -->
+            <com.localingo.view.core.PagedColumn
+                android:id="@+id/message_ready"
+                style="@style/Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/gap_l"
+                android:visibility="gone"
+                tools:visibility="visible">
+
+                <tag
+                    android:id="@id/page_start"
+                    android:value="1" />
+
+                <TextView
+                    android:id="@+id/message_joke_title"
+                    style="@style/Text.Caption"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/checkin_wait_joke_title"
+                    android:textStyle="bold">
+
+                    <tag
+                        android:id="@id/page_lead"
+                        android:value="1" />
+                </TextView>
+
+                <TextView
+                    android:id="@+id/message_joke"
+                    style="@style/Text.Body"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/gap_xs"
+                    tools:text="What did the ocean say to the beach? Nothing. It just waved." />
+
+                <TextView
+                    android:id="@+id/message_phrases_title"
+                    style="@style/Text.Caption"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/gap_m"
+                    android:text="@string/checkin_translation_phrases"
+                    android:textStyle="bold">
+
+                    <tag
+                        android:id="@id/page_lead"
+                        android:value="1" />
+                </TextView>
+            </com.localingo.view.core.PagedColumn>
+        </com.localingo.view.core.PagedColumn>
+    </ScrollView>
+
+    <LinearLayout
+        style="@style/BottomBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <!--
+          The main key and the outlined one: one above the other, or side by side on a short phone (MessagePage), so
+          the page above keeps room for a page with its keys.
+        -->
+        <LinearLayout
+            android:id="@+id/message_keys"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:baselineAligned="false"
+            android:orientation="vertical">
+
+            <Button
+                android:id="@+id/message_main"
+                style="@style/Button.Main"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                tools:text="Try again" />
+
+            <Button
+                android:id="@+id/message_second"
+                style="@style/Button.Outline"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/gap_s"
+                tools:text="Open Settings" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/message_quiet"
+            style="@style/Button.Quiet"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            tools:text="Back to your focus" />
+    </LinearLayout>
+</LinearLayout>

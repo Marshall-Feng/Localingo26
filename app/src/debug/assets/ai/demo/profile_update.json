@@ -1,0 +1,243 @@
+[
+  {
+    "match": "squat rack",
+    "output": {
+      "additions": [
+        {
+          "path": "target_language.vocabulary.phrases_practicing",
+          "value": "¿Alguien está usando el rack de sentadillas?",
+          "evidence": "It is the key phrase that solves this session's issue, and it is not in the learner's phrase lists yet."
+        },
+        {
+          "path": "target_language.confidence.triggers",
+          "value": "asking unfamiliar staff for help",
+          "evidence": "The approved situation says asking gym staff a question was hard and the learner stayed quiet."
+        }
+      ],
+      "observations": "Equipment questions come up at a gym the learner visits several times a week. This session practiced asking if equipment is free and asking someone to repeat more slowly.",
+      "safety_note": ""
+    }
+  },
+  {
+    "match": "cover",
+    "output": {
+      "additions": [
+        {
+          "path": "target_language.recurring_mistakes",
+          "value": { "mistake": "uses \"en\" for days of the week", "example": "en sábado -> el sábado" },
+          "evidence": "The learner froze on \"on Saturday\" in this session and on a similar time expression in the 2026-09-30 session."
+        },
+        {
+          "path": "target_language.grammar.struggles",
+          "value": "days of the week with el",
+          "evidence": "The issue was the time expression \"on Saturday\", and this grammar point is not in the list yet."
+        },
+        {
+          "path": "target_language.confidence.triggers",
+          "value": "asking coworkers for favors",
+          "evidence": "The learner froze when asking a coworker for a favor, in this session and in the 2026-09-30 session."
+        }
+      ],
+      "observations": "Asking favors with a time expression came up in two sessions: the learner froze on the request and on \"on Saturday\".",
+      "safety_note": ""
+    }
+  },
+  {
+    "match": "图书馆",
+    "output": {
+      "additions": [
+        { "path": "target_language.vocabulary.gap_domains", "value": "图书馆办事用语", "evidence": "这次的问题是不知道图书馆里办理续借的西班牙语说法。" },
+        { "path": "target_language.vocabulary.phrases_practicing", "value": "Quería renovar este libro", "evidence": "这是解决本次问题的关键句，而且还没有在她的短语列表里。" },
+        { "path": "target_language.culture.etiquette_questions", "value": "对图书馆工作人员该用 tú 还是 usted", "evidence": "她不确定对馆员应该用哪种“你”。" },
+        {
+          "path": "daily_life.recurring_places",
+          "value": { "type": "university library", "target_language_use": "sometimes", "notes": "借书、续借、询问开放时间" },
+          "evidence": "这次练习发生在图书馆，这类地点还没有记录。"
+        },
+        {
+          "path": "social.people",
+          "value": { "role": "library staff", "speaks_target_language": true, "notes": "年轻的馆员，用 tú 交谈" },
+          "evidence": "这次对话的对象是图书馆工作人员，这类人还没有记录。"
+        }
+      ],
+      "observations": "办事场景需要固定的开场用语；她对称呼方式（tú 还是 usted）还不确定。",
+      "safety_note": ""
+    }
+  },
+  {
+    "match": "快递",
+    "output": {
+      "additions": [
+        {
+          "path": "target_language.vocabulary.gap_domains",
+          "value": "请人帮忙的说法",
+          "evidence": "这次的问题是不知道怎么用英语请邻居帮忙。"
+        },
+        {
+          "path": "target_language.vocabulary.phrases_practicing",
+          "value": "Could you take it in for me?",
+          "evidence": "这是解决本次问题的关键句。"
+        },
+        {
+          "path": "target_language.culture.etiquette_questions",
+          "value": "请邻居帮忙后怎么表示感谢",
+          "evidence": "他担心请人帮忙会让对方为难。"
+        }
+      ],
+      "observations": "请人帮忙时很紧张；需要固定的开场白和道谢的说法。",
+      "safety_note": ""
+    }
+  },
+  {
+    "match": "parcel",
+    "output": {
+      "additions": [
+        {
+          "path": "target_language.vocabulary.gap_domains",
+          "value": "请人帮忙的说法",
+          "evidence": "这次的问题是不知道怎么用英语请邻居帮忙。"
+        },
+        {
+          "path": "target_language.vocabulary.phrases_practicing",
+          "value": "Could you take it in for me?",
+          "evidence": "这是解决本次问题的关键句。"
+        },
+        {
+          "path": "target_language.culture.etiquette_questions",
+          "value": "请邻居帮忙后怎么表示感谢",
+          "evidence": "他担心请人帮忙会让对方为难。"
+        }
+      ],
+      "observations": "请人帮忙时很紧张；需要固定的开场白和道谢的说法。",
+      "safety_note": ""
+    }
+  },
+  {
+    "match": "Spring Festival",
+    "output": {
+      "additions": [
+        {
+          "path": "target_language.vocabulary.gap_domains",
+          "value": "softening offers and requests",
+          "evidence": "The issue was sounding too direct when offering to visit."
+        },
+        {
+          "path": "target_language.vocabulary.phrases_practicing",
+          "value": "如果方便的话",
+          "evidence": "It is the key phrase that softens this session's offer."
+        },
+        {
+          "path": "target_language.culture.etiquette_questions",
+          "value": "how to offer things to a partner's parents",
+          "evidence": "The call was with their partner's parents."
+        }
+      ],
+      "observations": "Worries about sounding too sure of themself on family calls; needs soft openers and ways to leave a decision open.",
+      "safety_note": ""
+    }
+  },
+  {
+    "match": "reservar un taxi",
+    "output": {
+      "additions": [
+        {
+          "path": "target_language.vocabulary.gap_domains",
+          "value": "reservas y cambios de planes con huéspedes",
+          "evidence": "El problema fue no tener una frase lista para aceptar una reserva de taxi."
+        },
+        {
+          "path": "target_language.vocabulary.phrases_practicing",
+          "value": "where would you like to go",
+          "evidence": "Es la frase clave que resuelve el problema de esta sesión."
+        },
+        {
+          "path": "target_language.culture.etiquette_questions",
+          "value": "cómo aceptar y confirmar las peticiones de un huésped",
+          "evidence": "Con la prisa respondió que no en lugar de confirmar."
+        }
+      ],
+      "observations": "Bajo presión responde con una frase hecha equivocada; necesita respuestas listas para aceptar y confirmar.",
+      "safety_note": ""
+    }
+  },
+  {
+    "match": "earlier taxi",
+    "output": {
+      "additions": [
+        {
+          "path": "target_language.vocabulary.gap_domains",
+          "value": "reservas y cambios de planes con huéspedes",
+          "evidence": "El problema fue no tener una frase lista para aceptar una reserva de taxi."
+        },
+        {
+          "path": "target_language.vocabulary.phrases_practicing",
+          "value": "where would you like to go",
+          "evidence": "Es la frase clave que resuelve el problema de esta sesión."
+        },
+        {
+          "path": "target_language.culture.etiquette_questions",
+          "value": "cómo aceptar y confirmar las peticiones de un huésped",
+          "evidence": "Con la prisa respondió que no en lugar de confirmar."
+        }
+      ],
+      "observations": "Bajo presión responde con una frase hecha equivocada; necesita respuestas listas para aceptar y confirmar.",
+      "safety_note": ""
+    }
+  },
+  {
+    "match": "de remo",
+    "output": {
+      "additions": [
+        {
+          "path": "target_language.vocabulary.gap_domains",
+          "value": "las palabras del gimnasio",
+          "evidence": "El problema fue no saber decir «turnarse» ni «máquina de remo» en chino."
+        },
+        {
+          "path": "target_language.vocabulary.phrases_practicing",
+          "value": "轮流用",
+          "evidence": "Es la frase clave que resuelve el problema de esta sesión."
+        },
+        {
+          "path": "target_language.culture.etiquette_questions",
+          "value": "cómo pedir turno en una máquina sin sonar brusca",
+          "evidence": "Quería proponerlo con amabilidad a su compañera de cuarto."
+        }
+      ],
+      "observations": "Entiende frases cortas, pero le cuesta proponer algo en chino; le sirven las estructuras con 吧.",
+      "safety_note": ""
+    }
+  },
+  {
+    "match": "rowing machine",
+    "output": {
+      "additions": [
+        {
+          "path": "target_language.vocabulary.gap_domains",
+          "value": "las palabras del gimnasio",
+          "evidence": "El problema fue no saber decir «turnarse» ni «máquina de remo» en chino."
+        },
+        {
+          "path": "target_language.vocabulary.phrases_practicing",
+          "value": "轮流用",
+          "evidence": "Es la frase clave que resuelve el problema de esta sesión."
+        },
+        {
+          "path": "target_language.culture.etiquette_questions",
+          "value": "cómo pedir turno en una máquina sin sonar brusca",
+          "evidence": "Quería proponerlo con amabilidad a su compañera de cuarto."
+        }
+      ],
+      "observations": "Entiende frases cortas, pero le cuesta proponer algo en chino; le sirven las estructuras con 吧.",
+      "safety_note": ""
+    }
+  },
+  {
+    "match": "*",
+    "output": {
+      "additions": [],
+      "observations": "This is the default reply of the dummy model, so nothing was added. Add a pair for this session to dummy_llm4.json.",
+      "safety_note": ""
+    }
+  }
+]

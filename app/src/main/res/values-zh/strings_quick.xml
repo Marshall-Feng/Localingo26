@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  strings_quick.xml (Chinese): the translation of values/strings_quick.xml, with the same names and placeholders.
+  Drafts written by the build session; a native speaker's review is still to come.
+-->
+<resources>
+    <string name="quick_key">设置</string>
+    <string name="quick_title">快捷设置</string>
+    <string name="quick_look">外观</string>
+    <string name="quick_look_chosen">%1$s，已选</string>
+    <string name="quick_phone_title">文字、动画和语音</string>
+    <string name="quick_phone_line">在手机上：文字大小、动画、听一听的语音</string>
+    <string name="quick_all">全部设置</string>
+    <string name="quick_back_check_in">返回即可回到你的打卡。</string>
+    <string name="quick_back_practice">返回即可回到你的练习。</string>
+    <string name="quick_back_phrases">返回即可回到你的短语。</string>
+    <string name="quick_back_review">返回即可回到你的复习。</string>
+    <string name="quick_terminate">返回主界面</string>
+    <string name="quick_terminate_title">返回主界面？</string>
+    <string name="quick_terminate_body">所有未保存的进度都会丢失。</string>
+    <string name="quick_terminate_yes">返回</string>
+    <string name="quick_terminate_no">留下</string>
+</resources>

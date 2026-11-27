@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  strings_today.xml (Spanish): the translation of values/strings_today.xml. The same names and the same placeholders as
+  the English file;
+  plurals have the quantities of the language. Names such as Localingo and Gallito are not translated. Written by the
+  build session; a native speaker's review is still to come.
+-->
+<resources>
+    <string name="today_goal_title">Meta de uso real</string>
+    <string name="today_goal_progress">%1$d de %2$d esta semana</string>
+    <string name="today_goal_how">Crece cuando tocas \"<annotation mark="key">La usé</annotation>\" en una frase.</string>
+    <string name="today_start_check_in">Empezar el registro</string>
+    <string name="today_chip_place_named">En %1$s</string>
+    <string name="today_card_title_open">Continúa tu registro</string>
+    <string name="today_question">¿Qué intentaste decir hoy y no pudiste?</string>
+    <string name="today_status_running">Gallito está trabajando en ello...</string>
+    <string name="today_status_waiting">Gallito espera a que revises lo que preparó.</string>
+    <string name="today_status_ready">Tu registro está listo para continuar.</string>
+    <string name="today_status_done">Hoy ya hiciste tu registro. ¡Bien!</string>
+    <string name="today_status_off">Los registros están desactivados. Puedes activarlos en Ajustes.</string>
+    <string name="today_continue">Continuar</string>
+    <string name="today_again">Hacer otro registro</string>
+    <string name="today_new_phrases">Ver tus frases nuevas (%1$d)</string>
+    <plurals name="today_review">
+        <item quantity="one">Repasar %1$d frase</item>
+        <item quantity="many">Repasar %1$d frases</item>
+        <item quantity="other">Repasar %1$d frases</item>
+    </plurals>
+    <string name="today_practice">Practicar estas</string>
+    <string name="today_setup_title">Configura a Gallito</string>
+    <string name="today_setup_text">Elige cómo piensa Gallito antes de tu primer registro: un modelo pequeño en este teléfono, modelos que descargas o un escritor en línea gratuito.</string>
+    <string name="today_setup_button">Configurar</string>
+    <string name="today_card_title_waiting">Gallito necesita tu visto bueno</string>
+    <string name="today_status_paused">Detuviste a Gallito. <annotation mark="key">Continúa</annotation> para seguir.</string>
+    <!--
+      Gallito's lines in his bubble while no task is in progress, named in
+      BubbleLine.kt. A greeting or a week line is a big line alone, with the next step under it (today_next_*);
+      a hint or a light line has a big line (_title) and a small one (_text); a fact has the big line
+      today_fact_title and its own small line. The small line fits two lines of the bubble.
+    -->
+    <string name="today_line_hello_morning">¡Buenos días!</string>
+    <string name="today_line_hello_crow">¡Quiquiriquí!</string>
+    <string name="today_line_hello_afternoon">¡Buenas tardes!</string>
+    <string name="today_line_hello_again">¡Hola de nuevo!</string>
+    <string name="today_line_hello_evening">¡Buenas noches!</string>
+    <string name="today_line_hello_day">¿Qué tal tu día?</string>
+    <string name="today_line_hello_owl">¡Hola, búho nocturno!</string>
+    <string name="today_line_hello_cap">Ya me puse el gorro.</string>
+    <string name="today_line_week_fresh">¡Semana nueva!</string>
+    <string name="today_line_week_friday">¡Feliz viernes!</string>
+    <string name="today_line_week_weekend">¡Feliz fin de semana!</string>
+    <string name="today_line_week_days">¡%1$d días esta semana!</string>
+    <string name="today_line_week_goal">¡Meta cumplida!</string>
+    <string name="today_line_week_back">¡Qué gusto verte!</string>
+    <string name="today_line_hint_moment_title">¿Un momento pequeño?</string>
+    <string name="today_line_hint_moment_text">Dime algo que no pudiste decir.</string>
+    <string name="today_line_hint_place_title">¿Vas a algún sitio hoy?</string>
+    <string name="today_line_hint_place_text">Toca un lugar: tres frases.</string>
+    <string name="today_line_hint_new_title">¡Frases nuevas listas!</string>
+    <string name="today_line_hint_new_text">Guarda las que te gusten.</string>
+    <string name="today_line_hint_practice_title">¿Lo decimos?</string>
+    <string name="today_line_hint_practice_text">Yo hago de la otra persona.</string>
+    <string name="today_line_hint_review_title">¿Un repaso rápido?</string>
+    <string name="today_line_hint_review_text">Unas frases quieren otro vistazo.</string>
+    <string name="today_line_hint_use_title">¡Sal a probar una frase!</string>
+    <string name="today_line_hint_use_text">Luego toca \"<annotation mark="key">La usé</annotation>\".</string>
+    <string name="today_line_fun_crow_title">Un dato sobre mí</string>
+    <string name="today_line_fun_crow_text">Los gallos cantan todo el día.</string>
+    <string name="today_line_fun_fly_title">Un dato sobre mí</string>
+    <string name="today_line_fun_fly_text">Sé volar, pero no muy lejos.</string>
+    <string name="today_line_fun_lunch_title">¡Hora de comer!</string>
+    <string name="today_line_fun_lunch_text">¡Pide en tu nuevo idioma!</string>
+    <string name="today_line_fun_weekend_title">¿Planes de finde?</string>
+    <string name="today_line_fun_weekend_text">Buen día para probar una frase.</string>
+    <string name="today_fact_title">¿Sabías esto?</string>
+    <string name="today_line_fact_es_two_be">Ser y estar: dos formas de \"to be\".</string>
+    <string name="today_line_fact_es_sobremesa">\"Sobremesa\": charlar tras comer.</string>
+    <string name="today_line_fact_zh_tones">El tono cambia el sentido en chino.</string>
+    <string name="today_line_fact_zh_verbs">Los verbos chinos no se conjugan.</string>
+    <string name="today_line_fact_en_goodbye">\"Goodbye\" era \"God be with you\".</string>
+    <string name="today_line_fact_en_set">\"Set\" tiene cientos de significados.</string>
+    <string name="today_next_check_in">Cuéntame qué no pudiste decir.</string>
+    <string name="today_next_new_phrases">Tus frases nuevas te esperan.</string>
+    <string name="today_next_practice">Tu conversación está lista.</string>
+    <!-- Today's main key while a check-in is open, and two lines of Gallito's about the check-in. -->
+    <string name="today_continue_check_in">Continuar el registro</string>
+    <string name="today_line_hint_talk_title">¿Tienes una charla pronto?</string>
+    <string name="today_line_hint_talk_text">Dime qué quieres decir.</string>
+    <string name="today_line_hint_missed_title">¿Algo que no pudiste decir?</string>
+    <string name="today_line_hint_missed_text">Lo convierto en práctica.</string>
+    <!-- Task 3, the missed moment by voice: the check-in's key, whose page offers the microphone. -->
+    <string name="today_line_hint_voice_title">¿Te faltó una palabra?</string>
+    <string name="today_line_hint_voice_text">Toca \"<annotation mark="key">Empezar el registro</annotation>\" y dilo.</string>
+    <string name="today_add_place">Añadir un lugar</string>
+</resources>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  bg_card.xml: a card (the style Card): a white tile with a hairline around its face, on a thin sand ledge. The soft
+  warm shadow under it comes from the view's elevation; the style's bottom padding keeps the words off the ledge.
+-->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- The sand ledge under the tile. -->
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/card_ledge" />
+            <corners android:radius="?attr/cornerCard" />
+        </shape>
+    </item>
+    <!-- The white face with its hairline. -->
+    <item android:bottom="@dimen/card_ledge">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/card" />
+            <stroke android:width="?attr/cardOutline" android:color="@color/card_edge" />
+            <corners android:radius="?attr/cornerCard" />
+        </shape>
+    </item>
+</layer-list>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  strings_diary.xml (Spanish): the translation of values/strings_diary.xml. The same names and the same placeholders as
+  the English file. Written by the build session; a native
+  speaker's review is still to come.
+-->
+<resources>
+    <!-- Settings: the row that opens My data. -->
+    <string name="diary_saved">Lo que Localingo guardó</string>
+
+    <!-- Where an open check-in's run is (RunWords.kt): a short tag. -->
+    <string name="diary_state_waiting">Te espera</string>
+    <string name="diary_state_working">Trabajando</string>
+    <string name="diary_state_retry">Hay que reintentar</string>
+    <string name="diary_state_paused">En pausa</string>
+</resources>

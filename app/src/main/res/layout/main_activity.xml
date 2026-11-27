@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  main_activity.xml: the window of the app: the place where the current screen is shown, and the keys over the sky
+  (Review on Today, the terminate key on a task's screens, Settings). There is no tab bar. The whole window is padded by the system bars in MainActivity.kt (the
+  app is drawn edge to edge).
+  Figma: the window around "Primary Interface" (node 58:77); the rest is the place where a screen is shown.
+  Gallito's layer lies over both: it shows him when he leaves his disc to guide to an element, takes no touch and is
+  hidden from a screen reader (GallitoLayer.kt).
+  Since the living stage (the chosen design) the one scene (StageScene.kt) lies behind everything, and
+  ScreenHost shows each screen as a card floating over it. The window does not clip its children to its padding, so
+  the scene's sky runs up behind the status bar; the screens stay inside their container.
+-->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:clipChildren="false"
+    android:clipToPadding="false">
+
+    <!-- The scene every screen floats over: the Clay shelf and its sky (decoration, skipped by a screen reader) -->
+    <com.localingo.view.core.StageScene
+        android:id="@+id/stage_scene"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <FrameLayout
+            android:id="@+id/screen_container"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+    </LinearLayout>
+
+    <!--
+      The Review key over the sky, at the top left of Today: it opens Review over Today, and Review's
+      back key returns. ScreenHost shows it on Today only.
+    -->
+    <ImageButton
+        android:id="@+id/review_key"
+        style="@style/RoundButton"
+        android:layout_width="@dimen/size_touch"
+        android:layout_height="@dimen/size_touch"
+        android:layout_gravity="top|start"
+        android:layout_marginHorizontal="@dimen/stage_card_margin"
+        android:layout_marginTop="@dimen/sky_key_top"
+        android:contentDescription="@string/tab_review"
+        android:src="@drawable/tab_review"
+        android:visibility="gone" />
+
+    <!--
+      The settings key over the sky, at the top right of every screen that has it: 6 dp under the status bar.
+      ScreenHost shows it and hides it on Settings and its own pages, the first launch and the setup; a tap opens
+      Settings on Today and the quick sheet elsewhere (QuickSheetPresenter). It lies under Gallito's layer, which never
+      keeps a tap on it; Gallito never stands under it (StageGeometry).
+    -->
+    <!--
+      The terminate key over the sky, at the top left of a task's screens: it ends the whole task and
+      returns to its tab, asking first when unsaved progress would be lost (TerminatePresenter). The card's own back key
+      still goes one stage back. ScreenHost shows it where terminateKeyShownOn says.
+    -->
+    <ImageButton
+        android:id="@+id/terminate_key"
+        style="@style/RoundButton"
+        android:layout_width="@dimen/size_touch"
+        android:layout_height="@dimen/size_touch"
+        android:layout_gravity="top|start"
+        android:layout_marginHorizontal="@dimen/stage_card_margin"
+        android:layout_marginTop="@dimen/sky_key_top"
+        android:accessibilityTraversalBefore="@id/screen_container"
+        android:contentDescription="@string/quick_terminate"
+        android:src="@drawable/ic_close"
+        android:visibility="gone" />
+
+    <ImageButton
+        android:id="@+id/settings_key"
+        style="@style/RoundButton"
+        android:layout_width="@dimen/size_touch"
+        android:layout_height="@dimen/size_touch"
+        android:layout_gravity="top|end"
+        android:layout_marginHorizontal="@dimen/stage_card_margin"
+        android:layout_marginTop="@dimen/sky_key_top"
+        android:accessibilityTraversalAfter="@id/screen_container"
+        android:contentDescription="@string/quick_key"
+        android:src="@drawable/ic_tune"
+        android:visibility="gone" />
+
+    <!--
+      Gallito's layer, over everything. Being last is not enough: the system draws a raised sibling (the settings key,
+      a key with elevation) over a flat one whatever their order, and the key covered him with only a wing showing. So the layer is raised above every key and card, with no outline, so it casts no shadow.
+    -->
+    <com.localingo.view.core.GallitoLayer
+        android:id="@+id/gallito_layer"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:elevation="@dimen/gallito_layer_elevation"
+        android:outlineProvider="none" />
+</FrameLayout>

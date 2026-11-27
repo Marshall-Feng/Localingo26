@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  strings_quick.xml (Spanish): the translation of values/strings_quick.xml, with the same names and placeholders.
+  Drafts written by the build session; a native speaker's review is still to come.
+-->
+<resources>
+    <string name="quick_key">Ajustes</string>
+    <string name="quick_title">Ajustes rápidos</string>
+    <string name="quick_look">Aspecto</string>
+    <string name="quick_look_chosen">%1$s, elegido</string>
+    <string name="quick_phone_title">Texto, movimiento y voz</string>
+    <string name="quick_phone_line">En tu teléfono: tamaño del texto, animaciones, la voz de Escuchar</string>
+    <string name="quick_all">Todos los ajustes</string>
+    <string name="quick_back_check_in">Atrás te devuelve a tu registro.</string>
+    <string name="quick_back_practice">Atrás te devuelve a tu práctica.</string>
+    <string name="quick_back_phrases">Atrás te devuelve a tus frases.</string>
+    <string name="quick_back_review">Atrás te devuelve a tu repaso.</string>
+    <string name="quick_terminate">Volver a la pantalla principal</string>
+    <string name="quick_terminate_title">¿Volver a la pantalla principal?</string>
+    <string name="quick_terminate_body">Se perderá todo el progreso no guardado.</string>
+    <string name="quick_terminate_yes">Volver</string>
+    <string name="quick_terminate_no">Quedarme</string>
+</resources>

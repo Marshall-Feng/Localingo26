@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  strings_today.xml (Simplified Chinese): the translation of values/strings_today.xml. The same names and the same
+  placeholders as the English file;
+  plurals have the quantities of the language. Names such as Localingo and Gallito are not translated. Written by the
+  build session; a native speaker's review is still to come.
+-->
+<resources>
+    <string name="today_goal_title">现实使用目标</string>
+    <string name="today_goal_progress">本周 %1$d / %2$d</string>
+    <string name="today_goal_how">在短语上点\"<annotation mark="key">我用过了</annotation>\"，这里就会增加。</string>
+    <string name="today_start_check_in">开始打卡</string>
+    <string name="today_chip_place_named">在%1$s</string>
+    <string name="today_card_title_open">继续你的打卡</string>
+    <string name="today_question">你今天想说什么却没能说出口？</string>
+    <string name="today_status_running">Gallito 正在处理……</string>
+    <string name="today_status_waiting">Gallito 在等你查看他准备的内容。</string>
+    <string name="today_status_ready">你的打卡可以继续了。</string>
+    <string name="today_status_done">你今天已经打卡了。真棒。</string>
+    <string name="today_status_off">打卡已关闭。你可以在“设置”中重新打开。</string>
+    <string name="today_continue">继续</string>
+    <string name="today_again">再打卡一次</string>
+    <string name="today_new_phrases">查看你的新短语（%1$d）</string>
+    <plurals name="today_review">
+        <item quantity="other">复习 %1$d 条短语</item>
+    </plurals>
+    <string name="today_practice">练习这些</string>
+    <string name="today_setup_title">设置 Gallito</string>
+    <string name="today_setup_text">在第一次打卡之前，选择 Gallito 的思考方式：这部手机上的小型模型、你下载的模型，或免费的在线写作模型。</string>
+    <string name="today_setup_button">去设置</string>
+    <string name="today_card_title_waiting">Gallito 需要你确认</string>
+    <string name="today_status_paused">你让 Gallito 停下了。点“<annotation mark="key">继续</annotation>”接着做。</string>
+    <!--
+      Gallito's lines in his bubble while no task is in progress, named in
+      BubbleLine.kt. A greeting or a week line is a big line alone, with the next step under it (today_next_*);
+      a hint or a light line has a big line (_title) and a small one (_text); a fact has the big line
+      today_fact_title and its own small line. The small line fits two lines of the bubble.
+    -->
+    <string name="today_line_hello_morning">早上好！</string>
+    <string name="today_line_hello_crow">喔喔喔！</string>
+    <string name="today_line_hello_afternoon">下午好！</string>
+    <string name="today_line_hello_again">又见面啦！</string>
+    <string name="today_line_hello_evening">晚上好！</string>
+    <string name="today_line_hello_day">今天过得怎么样？</string>
+    <string name="today_line_hello_owl">你好，夜猫子！</string>
+    <string name="today_line_hello_cap">我戴上睡帽啦。</string>
+    <string name="today_line_week_fresh">新的一周！</string>
+    <string name="today_line_week_friday">周五快乐！</string>
+    <string name="today_line_week_weekend">周末愉快！</string>
+    <string name="today_line_week_days">本周已打卡 %1$d 天！</string>
+    <string name="today_line_week_goal">本周目标达成！</string>
+    <string name="today_line_week_back">见到你真好！</string>
+    <string name="today_line_hint_moment_title">有个小瞬间吗？</string>
+    <string name="today_line_hint_moment_text">告诉我一句没说出口的话。</string>
+    <string name="today_line_hint_place_title">今天要出门吗？</string>
+    <string name="today_line_hint_place_text">点个地点，带上三个短语。</string>
+    <string name="today_line_hint_new_title">新短语准备好了！</string>
+    <string name="today_line_hint_new_text">留下你喜欢的。</string>
+    <string name="today_line_hint_practice_title">来说说看？</string>
+    <string name="today_line_hint_practice_text">我来演对方。</string>
+    <string name="today_line_hint_review_title">快速复习一下？</string>
+    <string name="today_line_hint_review_text">有几个短语该复习了。</string>
+    <string name="today_line_hint_use_title">出门试试一个短语吧！</string>
+    <string name="today_line_hint_use_text">用上了就点“<annotation mark="key">我用过了</annotation>”。</string>
+    <string name="today_line_fun_crow_title">关于我的小知识</string>
+    <string name="today_line_fun_crow_text">公鸡一整天都会打鸣。</string>
+    <string name="today_line_fun_fly_title">关于我的小知识</string>
+    <string name="today_line_fun_fly_text">我会飞，只是飞不远。</string>
+    <string name="today_line_fun_lunch_title">午饭时间到！</string>
+    <string name="today_line_fun_lunch_text">用新语言点个餐吧！</string>
+    <string name="today_line_fun_weekend_title">周末有安排吗？</string>
+    <string name="today_line_fun_weekend_text">很适合试一个短语。</string>
+    <string name="today_fact_title">你知道吗？</string>
+    <string name="today_line_fact_es_two_be">西班牙语有两个“是”。</string>
+    <string name="today_line_fact_es_sobremesa">“sobremesa”：饭后闲聊时光。</string>
+    <string name="today_line_fact_zh_tones">普通话里，声调能改变意思。</string>
+    <string name="today_line_fact_zh_verbs">中文动词没有变位。</string>
+    <string name="today_line_fact_en_goodbye">goodbye 源自“愿神与你同在”。</string>
+    <string name="today_line_fact_en_set">“set”有数百种意思。</string>
+    <string name="today_next_check_in">说说今天没说出口的话。</string>
+    <string name="today_next_new_phrases">你的新短语在等你。</string>
+    <string name="today_next_practice">你的对话可以练习了。</string>
+    <!-- Today's main key while a check-in is open, and two lines of Gallito's about the check-in. -->
+    <string name="today_continue_check_in">继续打卡</string>
+    <string name="today_line_hint_talk_title">快要和人聊天了吗？</string>
+    <string name="today_line_hint_talk_text">告诉我你想说什么。</string>
+    <string name="today_line_hint_missed_title">有话没说出口吗？</string>
+    <string name="today_line_hint_missed_text">我把它变成练习。</string>
+    <!-- Task 3, the missed moment by voice: the check-in's key, whose page offers the microphone. -->
+    <string name="today_line_hint_voice_title">今天有话卡住了吗？</string>
+    <string name="today_line_hint_voice_text">点“<annotation mark="key">开始打卡</annotation>”，直接说出来。</string>
+    <string name="today_add_place">添加地点</string>
+</resources>

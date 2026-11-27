@@ -1,0 +1,55 @@
+[
+  {
+    "match": "快递",
+    "output": {
+      "additions": [
+        {
+          "path": "target_language.vocabulary.gap_domains",
+          "value": "请人帮忙的说法",
+          "evidence": "这次的问题是不知道怎么用英语请邻居帮忙。"
+        },
+        {
+          "path": "target_language.vocabulary.phrases_practicing",
+          "value": "Could you take it in for me?",
+          "evidence": "这是解决本次问题的关键句。"
+        },
+        {
+          "path": "target_language.culture.etiquette_questions",
+          "value": "请邻居帮忙后怎么表示感谢",
+          "evidence": "他担心请人帮忙会让对方为难。"
+        }
+      ],
+      "observations": "请人帮忙时很紧张；需要固定的开场白和道谢的说法。",
+      "safety_note": ""
+    }
+  },
+  {
+    "match": "convenience store",
+    "output": {
+      "additions": [
+        {
+          "path": "target_language.vocabulary.gap_domains",
+          "value": "shop requests (heating food, utensils)",
+          "evidence": "The issue was missing vocabulary for requests at a convenience store."
+        },
+        {
+          "path": "target_language.vocabulary.phrases_practicing",
+          "value": "これを温めてください",
+          "evidence": "It is the key phrase that solves this session's issue."
+        },
+        {
+          "path": "target_language.vocabulary.phrases_practicing",
+          "value": "もう一度お願いします",
+          "evidence": "It is the repeat phrase the learner needs when the clerk speaks quickly."
+        },
+        {
+          "path": "target_language.listening.difficulties",
+          "value": "quick questions from shop staff",
+          "evidence": "The learner could not follow the clerk's quick question about chopsticks or a fork."
+        }
+      ],
+      "observations": "Requests at shops are a gap, and the learner needs a way to recover when staff speak quickly; the repeat phrase gives one.",
+      "safety_note": ""
+    }
+  }
+]

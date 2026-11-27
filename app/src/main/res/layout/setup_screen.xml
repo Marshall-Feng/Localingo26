@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  setup_screen.xml: "How should Gallito think?", the setup of the models. There is no Figma frame: the pages are derived
+  from the first launch (onboarding_screen.xml): cream page, terracotta main button, gray boxes. Five pages share the
+  screen and SetupScreen.kt shows one at a time: the models to download, the question about the internet, the key of the
+  online writer, the downloads, and the end; each page is its own layout (setup_models, setup_internet, setup_key,
+  setup_downloads, setup_done) and its own class in src/view/setup/.
+-->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/setup_scroll"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <include layout="@layout/setup_models" />
+
+        <include layout="@layout/setup_internet" />
+
+        <include layout="@layout/setup_key" />
+
+        <include layout="@layout/setup_downloads" />
+
+        <include layout="@layout/setup_done" />
+    </FrameLayout>
+</ScrollView>

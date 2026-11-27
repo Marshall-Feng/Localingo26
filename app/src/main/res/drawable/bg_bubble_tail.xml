@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  bg_bubble_tail.xml: the tail of Gallito's speech bubble (gallito_bubble.xml, checkin_ask.xml): the background of a
+  small square view turned 45 degrees under the card, so it shows as a white diamond on the same sand ledge as the
+  card. The ledge is the same square moved toward the square's lower right corner by tail_ledge_shift; once the view
+  is turned, that is straight down by the card's 4 dp ledge.
+-->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- The sand ledge, toward the lower right corner (straight down once turned). -->
+    <item
+        android:left="@dimen/tail_ledge_shift"
+        android:top="@dimen/tail_ledge_shift">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/card_ledge" />
+        </shape>
+    </item>
+    <!-- The white face, toward the upper left corner (straight up once turned). -->
+    <item
+        android:bottom="@dimen/tail_ledge_shift"
+        android:right="@dimen/tail_ledge_shift">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/card" />
+        </shape>
+    </item>
+</layer-list>

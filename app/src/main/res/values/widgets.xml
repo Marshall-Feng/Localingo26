@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  widgets.xml: the styles of the design's parts in the "Clay keys" look (see docs/DESIGN.md): the buttons, a round
+  button, a card, a gray box, a chip, a tag, an info row, a text field, an option card, the switch, the microphone, a
+  tab's key, the bottom bar and a divider. A layout puts a part on a view with
+  style="@style/Button.Main" and the like; the text inside a part takes a text style from type.xml.
+
+  A key (a button, a round button, the microphone) sits on a darker ledge that is part of its size, and
+  has a soft warm shadow from its elevation. Pressed, it moves down onto its ledge (animator/key_press.xml); its
+  bottom padding is larger than its top padding by the ledge, so its words stay centered on its face. Every tappable
+  part is at least 48 dp high, and a button grows with its text.
+-->
+<resources>
+    <!-- A button. Every button is 52 dp high at least (a 48 dp face on a 4 dp ledge) and grows with its words. Delete and discard always ask first. -->
+    <style name="Button" parent="Text.Button">
+        <item name="android:minHeight">@dimen/size_button</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:stateListAnimator">@animator/key_press</item>
+        <item name="android:elevation">@dimen/key_elevation</item>
+        <item name="android:outlineSpotShadowColor">@color/shadow_warm</item>
+        <item name="android:outlineAmbientShadowColor">@color/shadow_warm</item>
+        <item name="android:paddingTop">@dimen/gap_m</item>
+        <item name="android:paddingBottom">@dimen/button_padding_bottom</item>
+        <item name="android:paddingStart">@dimen/gap_xl</item>
+        <item name="android:paddingEnd">@dimen/gap_xl</item>
+    </style>
+    <style name="Button.Main">
+        <item name="android:background">?attr/keyMainBackground</item>
+        <item name="android:textColor">@color/button_main_text</item>
+        <!-- The main key floats as high as the theme says; its shadow takes the accent's tint (Galaxy: a violet glow). -->
+        <item name="android:elevation">?attr/mainKeyElevation</item>
+        <item name="android:outlineSpotShadowColor">@color/shadow_accent</item>
+        <item name="android:outlineAmbientShadowColor">@color/shadow_accent</item>
+    </style>
+    <style name="Button.Outline">
+        <item name="android:background">?attr/keySecondBackground</item>
+        <item name="android:textColor">@color/button_outline_text</item>
+    </style>
+    <!-- The Finish key: the main key of a done page (Figma's "Back to Today"), in the microphone's ink colors. -->
+    <style name="Button.Finish">
+        <item name="android:background">?attr/keyFinishBackground</item>
+        <item name="android:textColor">@color/button_finish_text</item>
+    </style>
+    <!-- Delete: the red key, always with its trash can (so red is never the only sign), only as the yes of a question. -->
+    <style name="Button.Danger">
+        <item name="android:background">?attr/keyDangerBackground</item>
+        <item name="android:textColor">@color/button_danger_text</item>
+        <item name="android:outlineSpotShadowColor">@color/shadow_danger</item>
+        <item name="android:drawableStart">@drawable/ic_delete</item>
+        <item name="android:drawableTint">@color/button_danger_text</item>
+        <item name="android:drawablePadding">@dimen/gap_s</item>
+    </style>
+    <!--
+      The soft button: the pale terracotta key with dark words, for the choices of a card (Figma "Interface 2.1": "Chat
+      with friends").
+    -->
+    <style name="Button.Soft">
+        <item name="android:background">?attr/keySoftBackground</item>
+        <item name="android:textColor">@color/text</item>
+        <item name="android:outlineSpotShadowColor">@color/shadow_accent</item>
+    </style>
+    <!-- The quiet button is only its words (48 dp to touch); pressed, a pale pill. It does not move and has no shadow. -->
+    <style name="Button.Quiet">
+        <item name="android:minHeight">@dimen/size_touch</item>
+        <item name="android:background">?attr/keyQuietBackground</item>
+        <item name="android:textColor">@color/button_quiet_text</item>
+        <item name="android:stateListAnimator">@null</item>
+        <item name="android:elevation">0dp</item>
+        <item name="android:paddingBottom">@dimen/gap_m</item>
+    </style>
+    <!-- Discard: red words with a cross (a quiet button), for "Discard", "Start over", "Delete everything". Asks first. -->
+    <style name="Button.Discard" parent="Button.Quiet">
+        <item name="android:textColor">@color/button_discard_text</item>
+        <item name="android:drawableStart">@drawable/ic_close</item>
+        <item name="android:drawableTint">@color/button_discard_text</item>
+        <item name="android:drawablePadding">@dimen/gap_s</item>
+    </style>
+
+    <!--
+      A round key with an icon: the back button of a header, the close button, the delete button of a row. 48 dp to
+      touch, a 42 dp face on a 3 dp ledge drawn inside; the bottom padding centers the icon on the face.
+    -->
+    <style name="RoundButton" parent="">
+        <item name="android:minWidth">@dimen/size_touch</item>
+        <item name="android:minHeight">@dimen/size_touch</item>
+        <item name="android:background">?attr/roundButtonBackground</item>
+        <item name="android:scaleType">center</item>
+        <item name="android:tint">@color/text</item>
+        <item name="android:paddingBottom">@dimen/key_ledge_small</item>
+        <item name="android:stateListAnimator">@animator/key_press</item>
+        <item name="android:elevation">@dimen/key_elevation</item>
+        <item name="android:outlineSpotShadowColor">@color/shadow_warm</item>
+        <item name="android:outlineAmbientShadowColor">@color/shadow_warm</item>
+    </style>
+
+    <!--
+      The microphone (the ImageButton of ui_mic_dock.xml): a big round key, an 80 dp face on a 6 dp ledge. Held, it
+      goes down onto its ledge and stays there while the learner talks.
+    -->
+    <style name="MicKey" parent="">
+        <item name="android:background">@drawable/bg_mic</item>
+        <item name="android:scaleType">center</item>
+        <item name="android:tint">@color/on_ink</item>
+        <item name="android:paddingBottom">@dimen/key_ledge_mic</item>
+        <item name="android:stateListAnimator">@animator/mic_press</item>
+        <item name="android:elevation">@dimen/mic_elevation</item>
+        <item name="android:outlineSpotShadowColor">@color/shadow_warm</item>
+        <item name="android:outlineAmbientShadowColor">@color/shadow_warm</item>
+    </style>
+
+    <!--
+      The icon of a tab in the bottom bar (the ImageView of ui_tab_item.xml): 56 by 34 dp, with a pale terracotta key
+      behind it while its tab is chosen.
+    -->
+    <style name="TabKey" parent="">
+        <item name="android:layout_width">@dimen/size_tab_key_width</item>
+        <item name="android:layout_height">@dimen/size_tab_key_height</item>
+        <item name="android:background">@drawable/bg_tab_key</item>
+        <item name="android:scaleType">center</item>
+        <item name="android:paddingBottom">@dimen/key_ledge_tag</item>
+    </style>
+
+    <!--
+      A card: a white tile on a thin sand ledge with a soft warm shadow, a vertical LinearLayout with 16 dp inside (more
+      at the bottom, over the ledge). Card.Roomy has 24 dp inside, for the question of a step. A layout does not set
+      android:padding on a card, which would put words on the ledge.
+    -->
+    <style name="Card" parent="">
+        <item name="android:orientation">vertical</item>
+        <item name="android:background">?attr/cardBackground</item>
+        <item name="android:elevation">@dimen/card_elevation</item>
+        <item name="android:outlineSpotShadowColor">@color/shadow_warm</item>
+        <item name="android:outlineAmbientShadowColor">@color/shadow_warm</item>
+        <item name="android:paddingStart">@dimen/card_padding</item>
+        <item name="android:paddingEnd">@dimen/card_padding</item>
+        <item name="android:paddingTop">@dimen/card_padding</item>
+        <item name="android:paddingBottom">@dimen/card_padding_bottom</item>
+    </style>
+    <style name="Card.Roomy">
+        <item name="android:paddingStart">@dimen/card_padding_roomy</item>
+        <item name="android:paddingEnd">@dimen/card_padding_roomy</item>
+        <item name="android:paddingTop">@dimen/card_padding_roomy</item>
+        <item name="android:paddingBottom">@dimen/card_padding_roomy_bottom</item>
+    </style>
+
+    <!-- The gray box of a sentence, pressed into the card (a vertical LinearLayout with its texts inside it). -->
+    <style name="Box" parent="">
+        <item name="android:orientation">vertical</item>
+        <item name="android:background">@drawable/bg_box</item>
+        <item name="android:padding">@dimen/card_padding</item>
+    </style>
+
+    <!--
+      A chip (a TextView that the code marks selected while it is chosen) and the chip that adds one. 48 dp to touch,
+      40 dp drawn: a small key on a 3 dp ledge; chosen, it stays pressed in.
+    -->
+    <style name="Chip" parent="Text.Body">
+        <item name="android:minHeight">@dimen/size_touch</item>
+        <item name="android:gravity">center_vertical|start</item>
+        <item name="android:background">?attr/chipBackground</item>
+        <item name="android:paddingStart">@dimen/gap_l</item>
+        <item name="android:paddingEnd">@dimen/gap_l</item>
+        <!-- 4 dp of inset and 7 dp inside (10 dp at the bottom, over the ledge): a chip whose words wrap keeps room -->
+        <item name="android:paddingTop">@dimen/chip_padding_top</item>
+        <item name="android:paddingBottom">@dimen/chip_padding_bottom</item>
+    </style>
+    <style name="Chip.Add">
+        <item name="android:background">@drawable/bg_chip_add</item>
+        <item name="android:textColor">@color/accent_strong</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- A tag: a small label in a pale pill on a thin ledge ("Family", "Casual"). -->
+    <style name="Tag" parent="Text.Caption">
+        <item name="android:background">@drawable/bg_tag</item>
+        <item name="android:textColor">@color/accent_strong</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:paddingStart">@dimen/gap_m</item>
+        <item name="android:paddingEnd">@dimen/gap_m</item>
+        <item name="android:paddingTop">@dimen/gap_s</item>
+        <item name="android:paddingBottom">@dimen/tag_padding_bottom</item>
+    </style>
+
+    <!-- The info row: a pale green box pressed into the page, with a check and a sentence (a horizontal LinearLayout). -->
+    <style name="Info" parent="">
+        <item name="android:orientation">horizontal</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:background">@drawable/bg_info</item>
+        <item name="android:padding">@dimen/card_padding</item>
+    </style>
+
+    <!-- A text field: a white well pressed into the page, with a terracotta edge while it has the focus. -->
+    <style name="Field" parent="Text.Body">
+        <item name="android:minHeight">@dimen/size_button</item>
+        <item name="android:background">@drawable/bg_field</item>
+        <item name="android:padding">@dimen/gap_l</item>
+        <item name="android:textColorHint">@color/text_soft</item>
+    </style>
+
+    <!--
+      An option card that the code marks selected while it is chosen (a horizontal LinearLayout: a check, a title and a
+      line under it): a white key on a 3 dp ledge; chosen, it stays pressed in.
+    -->
+    <style name="Option" parent="">
+        <item name="android:minHeight">@dimen/size_touch</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:background">?attr/optionBackground</item>
+        <item name="android:paddingStart">@dimen/gap_l</item>
+        <item name="android:paddingEnd">@dimen/gap_l</item>
+        <item name="android:paddingTop">@dimen/gap_l</item>
+        <item name="android:paddingBottom">@dimen/option_padding_bottom</item>
+    </style>
+
+    <!--
+      The header of a page (a vertical LinearLayout): a round back button, a caption over a title, the step text, and
+      under them the bar of steps.
+    -->
+    <style name="Header" parent="">
+        <item name="android:orientation">vertical</item>
+        <item name="android:paddingStart">@dimen/page_margin</item>
+        <item name="android:paddingEnd">@dimen/page_margin</item>
+        <item name="android:paddingTop">@dimen/gap_s</item>
+        <item name="android:paddingBottom">@dimen/gap_s</item>
+    </style>
+
+    <!--
+      A switch: green while on, its track pressed into the page and its thumb a small white key. Its words are next to
+      it (a SwitchRow), never inside.
+    -->
+    <style name="Switch" parent="android:Widget.Material.CompoundButton.Switch">
+        <item name="android:track">@drawable/bg_switch_track</item>
+        <item name="android:thumb">@drawable/bg_switch_thumb</item>
+        <item name="android:switchMinWidth">@dimen/size_switch_width</item>
+        <item name="android:showText">false</item>
+        <item name="android:thumbTint">@null</item>
+        <item name="android:trackTint">@null</item>
+        <item name="android:minHeight">@dimen/size_touch</item>
+        <item name="android:minWidth">@dimen/size_touch</item>
+    </style>
+
+    <!--
+      The bar pinned under a page that asks the learner to decide (the confirmations of the check-in): white with a thin
+      line on top, so its buttons stay in view however long the page is.
+    -->
+    <style name="BottomBar" parent="">
+        <item name="android:orientation">vertical</item>
+        <item name="android:background">@drawable/bg_tab_bar</item>
+        <item name="android:paddingStart">@dimen/page_margin</item>
+        <item name="android:paddingEnd">@dimen/page_margin</item>
+        <item name="android:paddingTop">@dimen/gap_m</item>
+        <item name="android:paddingBottom">@dimen/gap_m</item>
+    </style>
+
+    <!--
+      The card that holds one screen on the living stage (CardZoom): today's cream page as a tile on a sand ledge, 28 dp
+      corners, with the warm shadow of card_elevation. No padding: CardZoom zooms the screen inside it.
+    -->
+    <style name="StageCard" parent="">
+        <item name="android:background">?attr/stageCardBackground</item>
+        <item name="android:elevation">@dimen/card_elevation</item>
+        <item name="android:outlineSpotShadowColor">@color/shadow_warm</item>
+        <item name="android:outlineAmbientShadowColor">@color/shadow_warm</item>
+        <item name="android:padding">0dp</item>
+    </style>
+
+    <!-- A thin line between two things. -->
+    <style name="Divider" parent="">
+        <item name="android:background">@color/line</item>
+    </style>
+</resources>

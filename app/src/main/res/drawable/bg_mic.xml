@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  bg_mic.xml: the microphone button (MicDock, ui_mic_dock.xml): a big round key, an 80 dp face on a 6 dp ledge (the
+  button is 86 dp high). Dark while it waits; terracotta while it listens (activated). Held, it goes down onto its
+  ledge (mic_press.xml) and stays down while the learner talks.
+-->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Listening, held: the face over half of its ledge; the key moved down (mic_press.xml). -->
+    <item android:state_activated="true" android:state_pressed="true">
+        <layer-list>
+            <item
+                android:id="@id/key_ledge_line"
+                android:bottom="@dimen/key_press"
+                android:top="@dimen/key_press">
+                <shape android:shape="oval">
+                    <solid android:color="@color/key_main_ledge_deep" />
+                </shape>
+            </item>
+            <item android:id="@id/key_face" android:bottom="@dimen/key_ledge_mic">
+                <shape android:shape="oval">
+                    <gradient
+                        android:angle="270"
+                        android:endColor="@color/key_main_bottom"
+                        android:startColor="@color/key_main_top" />
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+    <!-- Listening, at rest: the darker line, the ledge, the light rim and the face. -->
+    <item android:state_activated="true">
+        <layer-list>
+            <item android:id="@id/key_ledge_line" android:top="@dimen/key_ledge_mic">
+                <shape android:shape="oval">
+                    <solid android:color="@color/key_main_ledge_deep" />
+                </shape>
+            </item>
+            <item
+                android:id="@id/key_ledge"
+                android:bottom="@dimen/key_ledge_line"
+                android:top="@dimen/key_ledge_mic_upper">
+                <shape android:shape="oval">
+                    <solid android:color="@color/key_main_ledge" />
+                </shape>
+            </item>
+            <item android:id="@id/key_rim" android:bottom="@dimen/key_ledge_mic">
+                <shape android:shape="oval">
+                    <solid android:color="@color/key_main_rim" />
+                </shape>
+            </item>
+            <item
+                android:id="@id/key_face"
+                android:bottom="@dimen/key_ledge_mic"
+                android:top="@dimen/key_rim">
+                <shape android:shape="oval">
+                    <gradient
+                        android:angle="270"
+                        android:endColor="@color/key_main_bottom"
+                        android:startColor="@color/key_main_top" />
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+    <!-- Waiting, held: the face over half of its ledge; the key moved down (mic_press.xml). -->
+    <item android:state_pressed="true">
+        <layer-list>
+            <item
+                android:id="@id/key_ledge_line"
+                android:bottom="@dimen/key_press"
+                android:top="@dimen/key_press">
+                <shape android:shape="oval">
+                    <solid android:color="@color/key_ink_ledge_deep" />
+                </shape>
+            </item>
+            <item android:id="@id/key_face" android:bottom="@dimen/key_ledge_mic">
+                <shape android:shape="oval">
+                    <gradient
+                        android:angle="270"
+                        android:endColor="@color/ink"
+                        android:startColor="@color/key_ink_top" />
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+    <!-- Waiting, at rest: the darker line, the ledge, the light rim and the face. -->
+    <item>
+        <layer-list>
+            <item android:id="@id/key_ledge_line" android:top="@dimen/key_ledge_mic">
+                <shape android:shape="oval">
+                    <solid android:color="@color/key_ink_ledge_deep" />
+                </shape>
+            </item>
+            <item
+                android:id="@id/key_ledge"
+                android:bottom="@dimen/key_ledge_line"
+                android:top="@dimen/key_ledge_mic_upper">
+                <shape android:shape="oval">
+                    <solid android:color="@color/key_ink_ledge" />
+                </shape>
+            </item>
+            <item android:id="@id/key_rim" android:bottom="@dimen/key_ledge_mic">
+                <shape android:shape="oval">
+                    <solid android:color="@color/key_ink_rim" />
+                </shape>
+            </item>
+            <item
+                android:id="@id/key_face"
+                android:bottom="@dimen/key_ledge_mic"
+                android:top="@dimen/key_rim">
+                <shape android:shape="oval">
+                    <gradient
+                        android:angle="270"
+                        android:endColor="@color/ink"
+                        android:startColor="@color/key_ink_top" />
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+</selector>

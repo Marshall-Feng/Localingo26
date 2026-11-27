@@ -1,0 +1,4 @@
+# Python writes these when the pipeline runs; they are never committed.
+__pycache__/
+# GIFs and pages made for a review, kept beside the pipeline but never committed.
+review/

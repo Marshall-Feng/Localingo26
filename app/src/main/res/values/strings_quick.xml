@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  strings_quick.xml: the words of the settings key at the top of the screen and of the quick sheet it opens. The switch "Hear it slower" uses the words of Settings (strings_settings.xml), and the theme names are
+  Look's (theme_*).
+-->
+<resources>
+    <!-- The settings key over the sky, for a screen reader (Today: it opens Settings; elsewhere: the quick sheet). -->
+    <string name="quick_key">Settings</string>
+    <!-- The title of the sheet. -->
+    <string name="quick_title">Quick settings</string>
+    <!-- The row of the five looks; the line beside it names the look that is chosen. -->
+    <string name="quick_look">Look</string>
+    <!-- A look's swatch for a screen reader: the look's name; %1$s is the name, said with "chosen" when it is the chosen one. -->
+    <string name="quick_look_chosen">%1$s, chosen</string>
+    <!-- The row that opens the phone's own settings for text size, animations and the voice of Hear it. -->
+    <string name="quick_phone_title">Text, motion and voice</string>
+    <string name="quick_phone_line">On your phone: text size, animations, the voice of Hear it</string>
+    <!-- The white key at the end of the sheet: Settings over the screen the learner is on. -->
+    <string name="quick_all">All settings</string>
+    <!-- The line on Settings when it was opened over a task: Back returns to the task as it was. -->
+    <string name="quick_back_check_in">Back returns to your check-in.</string>
+    <string name="quick_back_practice">Back returns to your practice.</string>
+    <string name="quick_back_phrases">Back returns to your phrases.</string>
+    <string name="quick_back_review">Back returns to your review.</string>
+    <!-- The terminate key at the top left of a task's screens, for a screen reader, and its question. -->
+    <string name="quick_terminate">Return to the main screen</string>
+    <string name="quick_terminate_title">Return to the main screen?</string>
+    <string name="quick_terminate_body">All unsaved progress will be lost.</string>
+    <string name="quick_terminate_yes">Return</string>
+    <string name="quick_terminate_no">Stay</string>
+</resources>

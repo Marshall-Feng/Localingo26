@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  onboarding_screen.xml: the first launch and "Add a language". There is no Figma frame: the pages are derived from the
+  Diary (cream page, terracotta main button, gray fields). Three pages share
+  the screen and OnboardingScreen.kt shows one at a time: the welcome, the languages, and the goals and roles; each page
+  is its own layout (onboarding_welcome, onboarding_languages,
+  onboarding_goals) and its own class in src/view/onboarding/.
+-->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/onboarding_scroll"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <include layout="@layout/onboarding_welcome" />
+
+        <include layout="@layout/onboarding_languages" />
+
+        <include layout="@layout/onboarding_goals" />
+    </FrameLayout>
+</ScrollView>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  galaxy_button.xml: Galaxy's button labels: Sora Bold (700).
+  The font files are under the SIL Open Font License; their license texts are in assets/licenses/fonts.
+-->
+<font-family xmlns:android="http://schemas.android.com/apk/res/android">
+    <font android:font="@font/sora" android:fontStyle="normal" android:fontWeight="500"
+        android:fontVariationSettings="'wght' 700" />
+    <font android:font="@font/sora" android:fontStyle="normal" android:fontWeight="700"
+        android:fontVariationSettings="'wght' 700" />
+</font-family>

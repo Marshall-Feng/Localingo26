@@ -1,0 +1,206 @@
+[
+  {
+    "match": "快递",
+    "output": {
+      "title": "Asking a neighbour to take in a parcel",
+      "variety_used": "加拿大英语（Canadian English）",
+      "lines": [
+        {
+          "speaker": "user",
+          "source": "晚上好！打扰一下，我想请你帮个小忙。",
+          "target": "Good evening! Sorry to bother you, could I ask you a small favour?",
+          "pronunciation": "",
+          "literal": "",
+          "notes": "Sorry to bother you 是打扰别人时很常用的开场白；加拿大拼写是 favour。"
+        },
+        {
+          "speaker": "partner",
+          "source": "晚上好！当然，什么事？",
+          "target": "Good evening! Of course, what's up?",
+          "pronunciation": "",
+          "literal": "",
+          "notes": "what's up 在这里是“什么事”，很口语。"
+        },
+        {
+          "speaker": "user",
+          "source": "明天我要上班，有一个快递会送过来。你能帮我收一下吗？",
+          "target": "I'm working tomorrow and a parcel is coming. Could you take it in for me?",
+          "pronunciation": "",
+          "literal": "",
+          "notes": "take it in 是“帮人收下（包裹）”；Could you ... for me? 是礼貌的请求。"
+        },
+        {
+          "speaker": "partner",
+          "source": "没问题，我明天都在家。",
+          "target": "No problem, I'm home all day tomorrow.",
+          "pronunciation": "",
+          "literal": "",
+          "notes": ""
+        },
+        {
+          "speaker": "user",
+          "source": "太感谢了！我下午四点左右过来拿。",
+          "target": "Thanks so much! I'll come by to pick it up around four.",
+          "pronunciation": "",
+          "literal": "",
+          "notes": "come by 是“顺路过来”；pick it up 是“取走”。"
+        },
+        {
+          "speaker": "partner",
+          "source": "好的，到时候敲门就行。",
+          "target": "Sounds good, just knock on the door.",
+          "pronunciation": "",
+          "literal": "",
+          "notes": ""
+        }
+      ],
+      "versions": [
+        {
+          "level": "simple",
+          "target": "Could you take in my parcel tomorrow?",
+          "pronunciation": "",
+          "tone": "neutral",
+          "region": "general"
+        },
+        {
+          "level": "fuller",
+          "target": "Sorry to bother you, I'm working tomorrow. Could you take in a parcel for me?",
+          "pronunciation": "",
+          "tone": "polite",
+          "region": "Canada"
+        }
+      ],
+      "key_phrases": [
+        {
+          "target": "Sorry to bother you",
+          "meaning": "打扰一下",
+          "usage": "开口请陌生人或邻居帮忙之前。",
+          "function": "礼貌地开口",
+          "tone": "polite",
+          "region": "general"
+        },
+        {
+          "target": "Could you take it in for me?",
+          "meaning": "你能帮我收一下吗？",
+          "usage": "请别人帮你收包裹或信件。",
+          "function": "请求帮忙",
+          "tone": "polite",
+          "region": "general"
+        },
+        {
+          "target": "I'll come by to pick it up",
+          "meaning": "我过来拿",
+          "usage": "约好去取东西的时候。",
+          "function": "约定时间",
+          "tone": "neutral",
+          "region": "general"
+        }
+      ],
+      "grammar_points": [
+        {
+          "point": "Could you ...?",
+          "explanation": "用 could 提出请求比 can 更客气。",
+          "example": "Could you take it in for me?"
+        }
+      ],
+      "culture_notes": [
+        "在加拿大，邻居之间互相帮忙收快递很常见，事后说声 thanks 或者送点小礼物就很好。"
+      ],
+      "safety_note": ""
+    }
+  },
+  {
+    "match": "convenience store",
+    "output": {
+      "title": "コンビニでお弁当を温めてもらう",
+      "variety_used": "Standard Japanese (polite style)",
+      "lines": [
+        {
+          "speaker": "user",
+          "source": "Excuse me. Could you heat this, please?",
+          "target": "すみません。これを温めてください。",
+          "pronunciation": "Sumimasen. Kore o atatamete kudasai.",
+          "literal": "excuse-me. this (object) warm please.",
+          "notes": "Polite style is right with shop staff. Verb te-form + kudasai = \"please do it\"."
+        },
+        {
+          "speaker": "partner",
+          "source": "Yes. Would you like chopsticks or a fork?",
+          "target": "はい。お箸とフォーク、どちらになさいますか？",
+          "pronunciation": "Hai. Ohashi to fōku, dochira ni nasaimasu ka?",
+          "literal": "yes. chopsticks and fork, which do-you-choose?",
+          "notes": "お箸 (ohashi) = chopsticks. The clerk uses very polite shop language."
+        },
+        {
+          "speaker": "user",
+          "source": "Sorry, one more time, please.",
+          "target": "すみません、もう一度お願いします。",
+          "pronunciation": "Sumimasen, mō ichido onegaishimasu.",
+          "literal": "excuse-me, one-more-time please.",
+          "notes": "A handy phrase whenever you miss something."
+        },
+        {
+          "speaker": "partner",
+          "source": "Chopsticks or a fork?",
+          "target": "お箸ですか？フォークですか？",
+          "pronunciation": "Ohashi desu ka? Fōku desu ka?",
+          "literal": "chopsticks is? fork is?",
+          "notes": ""
+        },
+        {
+          "speaker": "user",
+          "source": "Chopsticks, please.",
+          "target": "お箸をお願いします。",
+          "pronunciation": "Ohashi o onegaishimasu.",
+          "literal": "chopsticks (object) please.",
+          "notes": "~をお願いします (o onegaishimasu) = \"I'd like ~, please\"."
+        },
+        {
+          "speaker": "partner",
+          "source": "Certainly. Thank you very much. It will be hot, so please be careful.",
+          "target": "かしこまりました。ありがとうございます。熱いので、お気をつけください。",
+          "pronunciation": "Kashikomarimashita. Arigatō gozaimasu. Atsui node, oki o tsukete kudasai.",
+          "literal": "understood. thank-you. hot so, please-be-careful.",
+          "notes": "Kashikomarimashita = \"certainly\", very polite shop language."
+        }
+      ],
+      "versions": [
+        {
+          "level": "simple",
+          "target": "これを温めてください",
+          "pronunciation": "Kore o atatamete kudasai.",
+          "tone": "neutral",
+          "region": "general"
+        },
+        {
+          "level": "fuller",
+          "target": "すみません、これを温めていただけますか？",
+          "pronunciation": "Sumimasen, kore o atatamete itadakemasu ka?",
+          "tone": "polite",
+          "region": "general"
+        }
+      ],
+      "key_phrases": [
+        { "target": "これを温めてください", "meaning": "Please heat this.", "usage": "To ask shop staff to heat food. Polite enough for any shop.", "function": "ask staff to do something", "tone": "polite", "region": "general" },
+        { "target": "もう一度お願いします", "meaning": "One more time, please.", "usage": "When you did not catch something. Polite with anyone.", "function": "repair a misunderstanding", "tone": "polite", "region": "general" },
+        { "target": "お箸をお願いします", "meaning": "Chopsticks, please.", "usage": "To ask for chopsticks at a shop or restaurant.", "function": "ask for an item", "tone": "polite", "region": "general" }
+      ],
+      "grammar_points": [
+        {
+          "point": "Verb te-form + ください",
+          "explanation": "Use the te-form of a verb plus ください (kudasai) to ask politely for something to be done.",
+          "example": "温めてください"
+        },
+        {
+          "point": "~をお願いします",
+          "explanation": "Put the thing you want before をお願いします (o onegaishimasu) to say \"I'd like ~, please\".",
+          "example": "お箸をお願いします"
+        }
+      ],
+      "culture_notes": [
+        "Clerks at many convenience stores ask whether you want food heated or need chopsticks, so these questions are worth expecting."
+      ],
+      "safety_note": ""
+    }
+  }
+]

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  row_settings_group.xml: one row of the Settings list: an icon in a pale terracotta circle, the group's title, a line
+  under it that says what is set now, and an arrow, because the row opens the group's page or another screen. A screen
+  reader reads the title and the line as one row. settings_screen.xml includes it once for each group, and
+  SettingsScreen.kt fills it.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="?android:attr/selectableItemBackground"
+    android:clickable="true"
+    android:focusable="true"
+    android:gravity="center_vertical"
+    android:minHeight="@dimen/size_touch"
+    android:orientation="horizontal"
+    android:paddingVertical="@dimen/gap_m">
+
+    <ImageView
+        android:id="@+id/group_icon"
+        android:layout_width="@dimen/size_touch"
+        android:layout_height="@dimen/size_touch"
+        android:background="@drawable/bg_tag"
+        android:importantForAccessibility="no"
+        android:padding="@dimen/gap_m"
+        android:tint="@color/accent_strong"
+        tools:src="@drawable/ic_public" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/gap_m"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/group_title"
+            style="@style/Text.Body"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textStyle="bold"
+            tools:text="Languages" />
+
+        <TextView
+            android:id="@+id/group_line"
+            style="@style/Text.Small.Soft"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            tools:text="English, learning Spanish" />
+    </LinearLayout>
+
+    <ImageView
+        android:layout_width="@dimen/size_icon"
+        android:layout_height="@dimen/size_icon"
+        android:importantForAccessibility="no"
+        android:src="@drawable/ic_chevron_right"
+        android:tint="@color/text_soft" />
+</LinearLayout>

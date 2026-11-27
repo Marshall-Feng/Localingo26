@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  review_round_summary.xml: the end of a round of the spaced review (derived, see review_round_screen.xml):
+  Gallito, "Round done", how many cards came back, and the buttons that start another round or finish.
+  ReviewRoundScreen.kt fills it.
+-->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/round_summary"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:visibility="gone">
+
+    <!-- Gallito: the tag "perch" has StageFrame.kt stand him on the top edge of the card -->
+    <com.localingo.view.ui.GallitoView
+        android:id="@+id/round_summary_gallito"
+        android:tag="perch"
+        android:layout_width="@dimen/disc_diary"
+        android:layout_height="@dimen/disc_diary"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="@dimen/gap_s"
+        tools:src="@drawable/ic_splash_icon" />
+
+    <LinearLayout
+        style="@style/Card"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/gap_xl">
+
+        <TextView
+            android:id="@+id/round_summary_title"
+            style="@style/Text.CardTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            tools:text="Round done: 10 cards" />
+
+        <TextView
+            android:id="@+id/round_summary_got_it"
+            style="@style/Text.Body"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/gap_s"
+            tools:text="Got it the first time: 8" />
+
+        <TextView
+            android:id="@+id/round_summary_due"
+            style="@style/Text.Small.Soft"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/gap_s"
+            tools:text="3 phrases are still due today." />
+    </LinearLayout>
+
+    <Button
+        android:id="@+id/round_another"
+        style="@style/Button.Outline"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/gap_xl"
+        android:text="@string/round_another" />
+
+    <Button
+        android:id="@+id/round_done"
+        style="@style/Button.Main"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/gap_s"
+        android:text="@string/round_done" />
+</LinearLayout>

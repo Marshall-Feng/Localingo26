@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  practice_answer.xml: the learner's answer in the practice, pinned to the bottom of the card so it is always in view
+: the microphone chip and "Whole conversation", the words heard when the learner rehearsed, the answer box with
+  the round Send button at its end, the speech pack offer and the microphone. PracticeScreen.kt and PracticeVoice.kt
+  fill it.
+-->
+<merge xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!--
+      The microphone chip and "Whole conversation" in one row. The chip is a microphone in place of Quiet mode: on, the learner speaks and hears the lines (pressed in, the microphone); off, quiet mode, the
+      default (the microphone with a slash). A screen reader hears "Microphone and sound" and "on" or "off".
+    -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/gap_s"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <ImageView
+            android:id="@+id/practice_quiet"
+            style="@style/Chip"
+            android:layout_width="@dimen/size_touch"
+            android:layout_height="@dimen/size_touch"
+            android:contentDescription="@string/practice_voice_title"
+            android:paddingBottom="@dimen/chip_padding_bottom"
+            android:paddingEnd="@dimen/gap_m"
+            android:paddingStart="@dimen/gap_m"
+            android:paddingTop="@dimen/chip_padding_top"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_mic_off"
+            android:tint="@color/accent_strong" />
+
+        <Button
+            android:id="@+id/practice_all"
+            style="@style/Button.Quiet"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/gap_s"
+            android:text="@string/practice_show_all" />
+    </LinearLayout>
+
+    <!-- The box to type in, and the words heard when the learner rehearsed -->
+    <LinearLayout
+        android:id="@+id/practice_typing"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/gap_m"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/practice_heard"
+            style="@style/Text.Small"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/gap_s"
+            android:textColor="@color/success_text"
+            android:visibility="gone"
+            tools:text="Todav&#237;a no es seguro, pero se ve bien" />
+
+        <!-- The answer box with Send at its end, as in a message app; Send is the one terracotta button -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <EditText
+                android:id="@+id/practice_box"
+                style="@style/Field"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="top|start"
+                android:hint="@string/practice_box_hint"
+                android:inputType="textMultiLine|textCapSentences"
+                android:maxLines="3" />
+
+            <ImageButton
+                android:id="@+id/practice_send"
+                android:layout_width="@dimen/size_button"
+                android:layout_height="@dimen/size_button"
+                android:layout_marginStart="@dimen/gap_s"
+                android:background="@drawable/bg_button_main"
+                android:contentDescription="@string/practice_send"
+                android:src="@drawable/ic_send"
+                android:tint="@color/on_accent" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <com.localingo.view.ui.SpeechPackBox
+        android:id="@+id/practice_pack"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/gap_m"
+        android:visibility="gone" />
+
+    <com.localingo.view.ui.MicDock
+        android:id="@+id/practice_mic"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/gap_m"
+        android:visibility="gone" />
+
+</merge>

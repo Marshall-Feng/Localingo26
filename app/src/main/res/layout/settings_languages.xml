@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  settings_languages.xml: the group "Languages" of Settings (derived, see settings_screen.xml), as four tiles two to a
+  row, each with a line of what is set, as the Settings list: App language, I speak, I am learning, Add a language. The first
+  three open their own page below, one level deeper; Add a language opens its own screen. Each row of tiles is a
+  TileGrid of its own, so the column can turn pages between rows when the text is large.
+  The pages: App language (the choices of the app's own words: Same as the phone, English, Spanish, Chinese;
+  AppLanguageSection.kt), I speak (the three languages the app offers; LanguageSection.kt) and I am learning (a row for
+  each language the learner learns, the one practiced now marked "Practicing now", a tap on another switches to it, a
+  delete button when there are two or more; LanguageSection.kt). There is no variety: this version has no dialects.
+  LanguagePages.kt shows one page at a time and fills the tiles.
+-->
+<com.localingo.view.core.PagedColumn xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <!-- The first page: the tiles, two to a row. -->
+    <com.localingo.view.core.PagedColumn
+        android:id="@+id/settings_languages_tiles"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <com.localingo.view.ui.TileGrid
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/gap_s">
+
+            <include
+                android:id="@+id/settings_languages_open_app"
+                layout="@layout/row_settings_tile" />
+
+            <include
+                android:id="@+id/settings_languages_open_own"
+                layout="@layout/row_settings_tile" />
+        </com.localingo.view.ui.TileGrid>
+
+        <com.localingo.view.ui.TileGrid
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/gap_s">
+
+            <include
+                android:id="@+id/settings_languages_open_learning"
+                layout="@layout/row_settings_tile" />
+
+            <include
+                android:id="@+id/settings_languages_open_add"
+                layout="@layout/row_settings_tile" />
+        </com.localingo.view.ui.TileGrid>
+    </com.localingo.view.core.PagedColumn>
+
+    <!-- App language: one row for each choice (AppLanguageSection.kt adds them, each with a line above it). -->
+    <com.localingo.view.core.PagedColumn
+        android:id="@+id/settings_languages_app"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:visibility="gone"
+        tools:visibility="visible">
+
+        <LinearLayout
+            android:id="@+id/settings_ui_language_list"
+            style="@style/Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/gap_s" />
+    </com.localingo.view.core.PagedColumn>
+
+    <!-- I speak: one row for each language the app offers (LanguageSection.kt adds them). -->
+    <com.localingo.view.core.PagedColumn
+        android:id="@+id/settings_languages_own"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:id="@+id/settings_own_list"
+            style="@style/Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/gap_s" />
+    </com.localingo.view.core.PagedColumn>
+
+    <!--
+      I am learning: one row for each language the learner learns (LanguageSection.kt adds them, each with a line above
+      it), and what is wrong with a text the learner gave.
+    -->
+    <com.localingo.view.core.PagedColumn
+        android:id="@+id/settings_languages_learning"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <LinearLayout
+            style="@style/Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/gap_s">
+
+            <LinearLayout
+                android:id="@+id/settings_language_list"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/settings_language_error"
+            style="@style/Text.Small"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/gap_s"
+            android:textColor="@color/danger"
+            android:visibility="gone"
+            tools:text="Please use 40 letters or fewer."
+            tools:visibility="visible" />
+    </com.localingo.view.core.PagedColumn>
+</com.localingo.view.core.PagedColumn>

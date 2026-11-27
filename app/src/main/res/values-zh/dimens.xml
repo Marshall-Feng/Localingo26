@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  dimens.xml for Chinese: the line heights of the title, body and label styles, about 8 percent taller than the Latin
+  ones of
+  values/dimens.xml, because Chinese script is about 7 percent taller (Material 3, language height). The sizes stay the
+  same.
+-->
+<resources>
+
+    <!-- The new design's lines, taller in the same way (Chinese script is about 7 percent taller). -->
+    <dimen name="line_big">42sp</dimen>
+    <dimen name="line_question">34sp</dimen>
+    <dimen name="line_title">31sp</dimen>
+    <dimen name="line_phrase">29sp</dimen>
+    <dimen name="line_card_title">27sp</dimen>
+    <dimen name="line_body">25sp</dimen>
+    <dimen name="line_small">22sp</dimen>
+    <dimen name="line_caption">18sp</dimen>
+    <dimen name="line_button">22sp</dimen>
+</resources>

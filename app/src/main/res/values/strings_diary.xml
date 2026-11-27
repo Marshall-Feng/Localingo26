@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  strings_diary.xml: the words the removed Diary left to the rest of the app: the row to My data in Settings, and where an open check-in's run is (Today's bubble, My data).
+-->
+<resources>
+    <!-- Settings: the row that opens My data. -->
+    <string name="diary_saved">What Localingo saved</string>
+
+    <!-- Where an open check-in's run is (RunWords.kt): a short tag. -->
+    <string name="diary_state_waiting">Waiting for you</string>
+    <string name="diary_state_working">Working</string>
+    <string name="diary_state_retry">Needs a retry</string>
+    <string name="diary_state_paused">Paused</string>
+</resources>

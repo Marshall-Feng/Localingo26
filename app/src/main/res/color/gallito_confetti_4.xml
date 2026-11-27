@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- gallito_confetti_4: this color in the learner's theme (its job: attrs_colors.xml; its value: each theme_*.xml). -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:color="?attr/gallito_confetti_4" />
+</selector>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  bg_button_quiet.xml: a quiet text button ("Skip for today", the style Button.Quiet): no key, only its words; pressed,
+  a pale pill pressed into the page. It does not move.
+-->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Pressed: a pale pill pressed into the page (a darker band at its top). -->
+    <item android:state_pressed="true">
+        <layer-list>
+            <item>
+                <shape android:shape="rectangle">
+                    <solid android:color="@color/pressed_edge" />
+                    <corners android:topLeftRadius="?attr/keyCornerA" android:topRightRadius="?attr/keyCornerB"
+                        android:bottomRightRadius="?attr/keyCornerA" android:bottomLeftRadius="?attr/keyCornerB" />
+                </shape>
+            </item>
+            <item android:top="@dimen/sunk_band">
+                <shape android:shape="rectangle">
+                    <solid android:color="@color/pressed_fill" />
+                    <corners android:topLeftRadius="?attr/keyCornerA" android:topRightRadius="?attr/keyCornerB"
+                        android:bottomRightRadius="?attr/keyCornerA" android:bottomLeftRadius="?attr/keyCornerB" />
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+    <item android:drawable="@android:color/transparent" />
+</selector>

@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  strings_today.xml: the words of the Today screen: Gallito's bubble in each state of the check-in, the main button,
+  the shortcuts and the real-use goal.
+-->
+<resources>
+    <!-- The real-use goal (Figma "Primary Interface"). -->
+    <string name="today_goal_title">Real-use goal</string>
+    <string name="today_goal_progress">%1$d of %2$d this week</string>
+    <!-- The line under the real-use goal: how it grows. -->
+    <string name="today_goal_how">Grows when you tap \"<annotation mark="key">I used it</annotation>\" on a phrase.</string>
+    <!-- The main button that starts the day's check-in, and a shortcut to one place (%1$s: its kind, as the learner wrote it, "gym"). -->
+    <string name="today_start_check_in">Start check-in</string>
+    <string name="today_chip_place_named">At the %1$s</string>
+
+    <!-- The check-in card. -->
+    <string name="today_card_title_open">Continue your check-in</string>
+    <string name="today_question">What did you try to say today and could not?</string>
+    <string name="today_status_running">Gallito is working on it...</string>
+    <string name="today_status_waiting">Gallito is waiting for you to look at what he made.</string>
+    <string name="today_status_ready">Your check-in is ready to go on.</string>
+    <string name="today_status_done">You checked in today. Nice.</string>
+    <string name="today_status_off">Check-ins are off. You can turn them on in Settings.</string>
+    <string name="today_continue">Continue</string>
+    <string name="today_again">Check in again</string>
+
+    <!-- The main button while new phrases wait to be kept (%1$d: how many). -->
+    <string name="today_new_phrases">See your new phrases (%1$d)</string>
+    <!-- The shortcut to the phrases due for review, and the main button "Practice these". -->
+    <plurals name="today_review">
+        <item quantity="one">Review %1$d phrase</item>
+        <item quantity="other">Review %1$d phrases</item>
+    </plurals>
+    <string name="today_practice">Practice these</string>
+    <!-- The setup card: no model can run a check-in yet. -->
+    <string name="today_setup_title">Set up Gallito</string>
+    <string name="today_setup_text">Choose how Gallito thinks before your first check-in: a small model on this phone, models you download, or a free online writer.</string>
+    <string name="today_setup_button">Set up</string>
+    <string name="today_card_title_waiting">Gallito needs your OK</string>
+    <string name="today_status_paused">You stopped Gallito. <annotation mark="key">Continue</annotation> to go on.</string>
+    <!--
+      Gallito's lines in his bubble while no task is in progress, named in
+      BubbleLine.kt. A greeting or a week line is a big line alone, with the next step under it (today_next_*);
+      a hint or a light line has a big line (_title) and a small one (_text); a fact has the big line
+      today_fact_title and its own small line. The small line fits two lines of the bubble.
+    -->
+    <string name="today_line_hello_morning">Good morning!</string>
+    <string name="today_line_hello_crow">Cock-a-doodle-doo!</string>
+    <string name="today_line_hello_afternoon">Good afternoon!</string>
+    <string name="today_line_hello_again">Hi again!</string>
+    <string name="today_line_hello_evening">Good evening!</string>
+    <string name="today_line_hello_day">How was your day?</string>
+    <string name="today_line_hello_owl">Hello, night owl!</string>
+    <string name="today_line_hello_cap">My nightcap is on.</string>
+    <string name="today_line_week_fresh">A fresh week!</string>
+    <string name="today_line_week_friday">Happy Friday!</string>
+    <string name="today_line_week_weekend">Happy weekend!</string>
+    <string name="today_line_week_days">%1$d days this week!</string>
+    <string name="today_line_week_goal">Goal reached!</string>
+    <string name="today_line_week_back">Good to see you!</string>
+    <string name="today_line_hint_moment_title">One small moment?</string>
+    <string name="today_line_hint_moment_text">What couldn\'t you say today?</string>
+    <string name="today_line_hint_place_title">Going somewhere today?</string>
+    <string name="today_line_hint_place_text">Tap a place for three phrases.</string>
+    <string name="today_line_hint_new_title">New phrases are ready!</string>
+    <string name="today_line_hint_new_text">Keep the ones you like.</string>
+    <string name="today_line_hint_practice_title">Ready to say it?</string>
+    <string name="today_line_hint_practice_text">I\'ll play the other person.</string>
+    <string name="today_line_hint_review_title">A quick review?</string>
+    <string name="today_line_hint_review_text">A few phrases want another look.</string>
+    <string name="today_line_hint_use_title">Try a phrase out there!</string>
+    <string name="today_line_hint_use_text">Then tap \"<annotation mark="key">I used it</annotation>\".</string>
+    <string name="today_line_fun_crow_title">Fun fact about me</string>
+    <string name="today_line_fun_crow_text">Roosters crow all day long.</string>
+    <string name="today_line_fun_fly_title">Fun fact about me</string>
+    <string name="today_line_fun_fly_text">I can fly, just not far.</string>
+    <string name="today_line_fun_lunch_title">Lunch time!</string>
+    <string name="today_line_fun_lunch_text">Order in your new language!</string>
+    <string name="today_line_fun_weekend_title">Weekend plans?</string>
+    <string name="today_line_fun_weekend_text">Great days to try a phrase.</string>
+    <string name="today_fact_title">Did you know?</string>
+    <string name="today_line_fact_es_two_be">Spanish has two verbs for \"be\".</string>
+    <string name="today_line_fact_es_sobremesa">\"Sobremesa\": talk after a meal.</string>
+    <string name="today_line_fact_zh_tones">Mandarin tones change meanings.</string>
+    <string name="today_line_fact_zh_verbs">Chinese verbs never change form.</string>
+    <string name="today_line_fact_en_goodbye">\"Goodbye\" was \"God be with you\".</string>
+    <string name="today_line_fact_en_set">\"Set\" has hundreds of meanings.</string>
+    <string name="today_next_check_in">Tell me what you couldn\'t say.</string>
+    <string name="today_next_new_phrases">Your new phrases are ready.</string>
+    <string name="today_next_practice">Your talk is ready to practice.</string>
+    <!-- Today's main key while a check-in is open, and two lines of Gallito's about the check-in. -->
+    <string name="today_continue_check_in">Continue check-in</string>
+    <string name="today_line_hint_talk_title">A talk coming up?</string>
+    <string name="today_line_hint_talk_text">Tell me what you want to say.</string>
+    <string name="today_line_hint_missed_title">Couldn\'t say something?</string>
+    <string name="today_line_hint_missed_text">I\'ll turn it into practice.</string>
+    <!-- Task 3, the missed moment by voice: the check-in's key, whose page offers the microphone. -->
+    <string name="today_line_hint_voice_title">Missed a word today?</string>
+    <string name="today_line_hint_voice_text">Tap \"<annotation mark="key">Start check-in</annotation>\" and say it.</string>
+    <!-- The dashed chip on Today while the learner has no place yet: adds a kind of place (the words of Talk's chip). -->
+    <string name="today_add_place">Add a place</string>
+</resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  comic_key_soft.xml: Comic's a Card choice: the usual key (bg_button_soft, in Comic's colors and square corners) leaning
+  forward as a parallelogram (SlantedDrawable.kt; its words stay upright). The Comic theme names it for the style.
+-->
+<com.localingo.view.ui.SlantedDrawable xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:drawable="@drawable/bg_button_soft"
+    app:slant="0.18" />

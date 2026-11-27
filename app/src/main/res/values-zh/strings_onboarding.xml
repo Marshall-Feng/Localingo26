@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  strings_onboarding.xml (Simplified Chinese): the translation of values/strings_onboarding.xml. The same names and the
+  same placeholders as the English file;
+  plurals have the quantities of the language. Names such as Localingo and Gallito are not translated. Written by the
+  build session; a native speaker's review is still to come.
+-->
+<resources>
+    <string name="onboarding_welcome_title">欢迎使用 Localingo</string>
+    <string name="onboarding_welcome_body">Localingo 会了解你去过的地方和你没能说出口的话，然后生成贴合你真实一周的简短练习对话。</string>
+    <string name="onboarding_privacy">你写的和说的内容都只保存在这部手机上，除非你选择在线写作模型。</string>
+    <string name="onboarding_start">开始使用</string>
+    <string name="onboarding_next">下一步</string>
+    <string name="onboarding_back">返回</string>
+    <string name="onboarding_finish">完成</string>
+    <string name="onboarding_languages_title">你的语言</string>
+    <string name="onboarding_own_label">我说</string>
+    <string name="onboarding_target_label">我在学</string>
+    <string name="onboarding_error_target_missing">请说明你在学哪种语言。</string>
+    <string name="onboarding_error_already_learned">你已经在学这种语言了。</string>
+    <string name="onboarding_error_missing">请在这里写点内容。</string>
+    <string name="onboarding_error_too_long_name">请使用不超过 40 个字符。</string>
+    <string name="onboarding_error_bad_name">请只使用文字。允许使用空格以及 - ( ) \' .</string>
+    <string name="onboarding_error_too_long_goal">请使用不超过 120 个字符。</string>
+    <string name="onboarding_error_bad_goal">请不要使用符号 # { } &lt; &gt; 和反引号。</string>
+    <string name="addlanguage_title">添加语言</string>
+    <string name="onboarding_goals_title">你想做什么？</string>
+    <string name="onboarding_goals_hint">选择适合你的，或者自己写一个。</string>
+    <string name="onboarding_goal_own_hint">例如：和伴侣的父母聊天</string>
+    <string name="onboarding_goal_add">添加</string>
+    <string name="onboarding_role_title">你的角色（可选）</string>
+    <string name="onboarding_role_hint">例如前台接待</string>
+    <string name="onboarding_where_hint">在哪里？例如酒店</string>
+    <string-array name="onboarding_goals">
+        <item>与家人交流</item>
+        <item>校园生活</item>
+        <item>工作</item>
+        <item>旅行</item>
+        <item>日常事务</item>
+    </string-array>
+    <!-- Common roles, as chips over the role box (first launch and Settings): a tap chooses or adds the role at once. -->
+    <string-array name="role_choices">
+        <item>学生</item>
+        <item>前台</item>
+        <item>护士</item>
+        <item>厨师</item>
+        <item>上班族</item>
+        <item>司机</item>
+        <item>老师</item>
+    </string-array>
+</resources>

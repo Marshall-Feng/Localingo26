@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  dev_attempt.xml: the page of one model attempt over the list: the step, the model and the time, the error
+  if any, the reply, and what was sent (the learner part and the instructions), then Close.
+  DevLogsSection.kt fills it. Developer options exist in debug builds only, so there is no Figma frame: the
+  sections use the cards, fields, chips and buttons of the design system.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <TextView
+        android:id="@+id/attempt_head"
+        style="@style/Text.CardTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/gap_s"
+        tools:text="llm1 | infer | demo | 1 | 120 ms" />
+
+    <TextView
+        android:id="@+id/attempt_error"
+        style="@style/Text.Small"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/gap_s"
+        android:textColor="@color/danger"
+        tools:text="Error: the server did not answer."
+        android:visibility="gone"
+        tools:visibility="visible" />
+
+    <TextView
+        style="@style/Text.CardTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/gap_l"
+        android:text="@string/dev_attempt_reply" />
+
+    <TextView
+        android:id="@+id/attempt_reply"
+        style="@style/Text.Small.Soft"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/gap_s"
+        tools:text="The reply of the model" />
+
+    <TextView
+        style="@style/Text.CardTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/gap_l"
+        android:text="@string/dev_attempt_sent_user" />
+
+    <TextView
+        android:id="@+id/attempt_user"
+        style="@style/Text.Small.Soft"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/gap_s"
+        tools:text="User part of the prompt" />
+
+    <TextView
+        style="@style/Text.CardTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/gap_l"
+        android:text="@string/dev_attempt_sent" />
+
+    <TextView
+        android:id="@+id/attempt_system"
+        style="@style/Text.Small.Soft"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/gap_s"
+        tools:text="System part of the prompt" />
+
+    <Button
+        android:id="@+id/attempt_close"
+        style="@style/Button.Outline"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/gap_xl"
+        android:text="@string/action_close" />
+</LinearLayout>

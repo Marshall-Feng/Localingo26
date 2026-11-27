@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  place_practice_overview.xml: the overview of a new set of phrases for a place (design 09, the chosen design D-4): all its phrases at once before the practice, so the learner confirms the set as the check-in confirms
+  its results. The safety note first (ui_safety_note), a card with "Here are 3 phrases for the gym" and one row for each
+  phrase (row_place_overview: the phrase, its tone, its meaning), "Practice these" (the learner's yes) and "Different
+  ones", which opens the reason sheet (an optional reason) in their place. place_practice_screen includes it;
+  PlaceOverviewPage.kt fills it. There is no Figma frame: it is derived from "Interface 1.3.7" (node 153:2858).
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/place_overview"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:visibility="gone"
+    tools:visibility="visible">
+
+    <include
+        android:id="@+id/place_overview_note"
+        layout="@layout/ui_safety_note"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/gap_m" />
+
+    <LinearLayout
+        style="@style/Card"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/gap_m">
+
+        <TextView
+            android:id="@+id/place_overview_title"
+            style="@style/Text.CardTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            tools:text="Here are 3 phrases for the gym. Practice these?" />
+
+        <LinearLayout
+            android:id="@+id/place_overview_rows"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <include layout="@layout/row_place_overview" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/place_overview_buttons"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <Button
+            android:id="@+id/place_these"
+            style="@style/Button.Main"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/gap_l"
+            android:text="@string/place_practice_these" />
+
+        <Button
+            android:id="@+id/place_different"
+            style="@style/Button.Outline"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/gap_s"
+            android:text="@string/place_different" />
+    </LinearLayout>
+
+    <com.localingo.view.checkin.ReasonPanel
+        android:id="@+id/place_reason"
+        style="@style/Card"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/gap_l"
+        android:visibility="gone" />
+</LinearLayout>

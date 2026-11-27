@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  key_press.xml: how a key moves (the styles Button and RoundButton, and the dialog buttons). Pressed, it goes
+  down by key_press onto its ledge and its shadow gets lower; let go, it comes back up. A key that cannot be used has
+  no shadow. The moves are short (70 ms down, 120 ms up) and end at once when the phone's "Remove animations" is on.
+  The background drawable shows the pressed key at the same time (a ledge of 1 dp under it).
+-->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_enabled="true" android:state_pressed="true">
+        <set>
+            <objectAnimator
+                android:duration="70"
+                android:propertyName="translationY"
+                android:valueTo="@dimen/key_press"
+                android:valueType="floatType" />
+            <objectAnimator
+                android:duration="70"
+                android:propertyName="translationZ"
+                android:valueTo="@dimen/key_press_z"
+                android:valueType="floatType" />
+        </set>
+    </item>
+    <item android:state_enabled="true">
+        <set>
+            <objectAnimator
+                android:duration="120"
+                android:propertyName="translationY"
+                android:valueTo="0dp"
+                android:valueType="floatType" />
+            <objectAnimator
+                android:duration="120"
+                android:propertyName="translationZ"
+                android:valueTo="0dp"
+                android:valueType="floatType" />
+        </set>
+    </item>
+    <item>
+        <set>
+            <objectAnimator
+                android:duration="0"
+                android:propertyName="translationY"
+                android:valueTo="0dp"
+                android:valueType="floatType" />
+            <objectAnimator
+                android:duration="0"
+                android:propertyName="translationZ"
+                android:valueTo="@dimen/key_off_z"
+                android:valueType="floatType" />
+        </set>
+    </item>
+</selector>

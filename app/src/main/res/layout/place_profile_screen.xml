@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  place_profile_screen.xml: Settings > Place profile. Figma: "Interface 2.2 Settings > Place profile" (node 58:290). The
+  header ("Settings / Place profile"), a white card with two switch rows ("Save places"
+  and "Exact location", which is shown off and locked), the section "Pause at places" with a chip for each place and the
+  dashed chip "+ Add place", the note when the phone does not allow
+  notifications, and the outlined button "See and delete places" (which opens My data). No Gallito: it is a settings
+  page (the chosen design). PlaceProfileScreen.kt
+  fills it.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <com.localingo.view.ui.AppHeader
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:caption="@string/place_settings_caption"
+        app:title="@string/place_profile_title" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <com.localingo.view.core.PagedColumn
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="@dimen/page_margin"
+            android:paddingBottom="@dimen/gap_l">
+
+            <LinearLayout
+                style="@style/Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/gap_s">
+
+                <com.localingo.view.ui.SwitchRow
+                    android:id="@+id/place_switch"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+
+                <View
+                    style="@style/Divider"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/border" />
+
+                <!-- The exact location: a fact, not a choice (no coordinate is ever used), so one plain line and no
+                     switch. A switch locked off would invite a tap that does nothing -->
+                <TextView
+                    style="@style/Text.Small.Soft"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:paddingVertical="@dimen/gap_s"
+                    android:text="@string/place_exact_line" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/place_notify_off"
+                style="@style/Box"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/gap_m"
+                android:visibility="gone">
+
+                <TextView
+                    style="@style/Text.Small"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/place_notify_off" />
+            </LinearLayout>
+
+            <TextView
+                style="@style/Text.CardTitle"
+                android:accessibilityHeading="true"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/gap_xl"
+                android:text="@string/place_yours_title" />
+
+            <TextView
+                style="@style/Text.Small.Soft"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/place_yours_line" />
+
+            <com.localingo.view.ui.ChipRow
+                android:id="@+id/place_pause"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/gap_s" />
+
+            <TextView
+                android:id="@+id/place_add_error"
+                style="@style/Text.Small"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="@color/danger"
+                android:visibility="gone"
+                tools:text="Please use 40 letters or fewer." />
+
+            <Button
+                android:id="@+id/place_see"
+                style="@style/Button.Outline"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/gap_l"
+                android:text="@string/place_see" />
+        </com.localingo.view.core.PagedColumn>
+    </ScrollView>
+</LinearLayout>

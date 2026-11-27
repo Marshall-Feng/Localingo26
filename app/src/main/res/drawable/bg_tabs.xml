@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  bg_tabs.xml: the background of the tab bar: its theme's fill with a thin line along its top edge (white with the
+  card's line in Clay, black with a red line in Comic). The bars pinned under a page keep bg_tab_bar.xml.
+-->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/tab_bar_line" />
+        </shape>
+    </item>
+    <item android:top="@dimen/border">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/tab_bar" />
+        </shape>
+    </item>
+</layer-list>

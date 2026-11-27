@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  strings_practice.xml: the words of the practice chat: the header, quiet mode, Gallito playing the other person, the
+  learner's turn, the soft tips (never "wrong") and the end.
+-->
+<resources>
+    <!-- The practice pages (Figma "Interface 1.3.8 to 1.3.10"). -->
+    <string name="practice_page_title">Practice with Gallito</string>
+    <string name="practice_asks">%1$s asks</string>
+    <string name="practice_translation">Translation</string>
+    <string name="practice_try_saying">Try saying</string>
+    <!-- The card choice under "Try saying": puts that line in the answer box. -->
+    <string name="practice_use_it">Use it</string>
+    <string name="practice_rehearse">Rehearse it</string>
+    <string name="practice_show_all">Whole conversation</string>
+    <string name="practice_skip">Skip practice</string>
+    <string name="practice_done_title">Nice work!</string>
+    <string name="practice_done_step">All done</string>
+    <string name="practice_phrases_used">Phrases used</string>
+    <string name="practice_saved_review">Saved to Review.</string>
+    <string name="practice_close">Close</string>
+    <string name="practice_quoted">\"%1$s\"</string>
+    <!-- What a screen reader says for the microphone chip: on or off. -->
+    <string name="practice_quiet_on">On</string>
+    <string name="practice_quiet_off">Off</string>
+    <string name="practice_pronunciation">How to say it: %1$s</string>
+    <string name="practice_hear">Hear it</string>
+    <string name="practice_hear_none">No offline voice for this language on your phone</string>
+    <string name="practice_hear_starting">Getting the voice ready</string>
+    <string name="practice_box_hint">Say it in the new language</string>
+    <string name="practice_send">Send</string>
+
+    <!-- The soft tip under what the learner said. %1$s is the line that was expected. -->
+    <string name="practice_tip_same">That says it.</string>
+    <string name="practice_tip_close">Close. You could also say: %1$s</string>
+    <string name="practice_tip_other">One way to say it: %1$s</string>
+
+    <string name="practice_over">Well done.</string>
+    <string name="practice_again">Practice again</string>
+    <string name="practice_missing">There is nothing to practice here yet.</string>
+
+    <!-- The practice's microphone chip: what a screen
+         reader calls it, and its tooltip. On: the learner speaks and hears; off: quiet mode. -->
+    <string name="practice_voice_title">Microphone and sound</string>
+    <string name="practice_voice_description">On: speak your answers and hear the lines. Off: quiet mode, nothing plays by itself.</string>
+</resources>

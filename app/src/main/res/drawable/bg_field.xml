@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  bg_field.xml: a text field (the style Field), pressed into the page: a white well with a sand edge and a pale band
+  along its top. While it has the focus, its edge is terracotta.
+-->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_focused="true">
+        <layer-list>
+            <item>
+                <shape android:shape="rectangle">
+                    <solid android:color="@color/field_sunk_focus" />
+                    <stroke android:width="@dimen/border_strong" android:color="@color/accent" />
+                    <corners android:radius="@dimen/radius_box" />
+                </shape>
+            </item>
+            <item
+                android:bottom="@dimen/border_strong"
+                android:left="@dimen/border_strong"
+                android:right="@dimen/border_strong"
+                android:top="@dimen/field_band">
+                <shape android:shape="rectangle">
+                    <solid android:color="@color/card" />
+                    <corners android:radius="@dimen/radius_field_inner" />
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+    <item>
+        <layer-list>
+            <item>
+                <shape android:shape="rectangle">
+                    <solid android:color="@color/field_sunk" />
+                    <stroke android:width="@dimen/border_strong" android:color="@color/key_sand" />
+                    <corners android:radius="@dimen/radius_box" />
+                </shape>
+            </item>
+            <item
+                android:bottom="@dimen/border_strong"
+                android:left="@dimen/border_strong"
+                android:right="@dimen/border_strong"
+                android:top="@dimen/field_band">
+                <shape android:shape="rectangle">
+                    <solid android:color="@color/card" />
+                    <corners android:radius="@dimen/radius_field_inner" />
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+</selector>

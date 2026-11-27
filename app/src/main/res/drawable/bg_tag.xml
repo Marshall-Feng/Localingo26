@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  bg_tag.xml: a tag (the style Tag): a pale terracotta pill on a 2 dp ledge. A tag is a label, not a key: it does not
+  press.
+-->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/key_soft_ledge" />
+            <corners android:radius="?attr/cornerChip" />
+        </shape>
+    </item>
+    <item android:bottom="@dimen/key_ledge_tag">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/accent_soft" />
+            <corners android:radius="?attr/cornerChip" />
+        </shape>
+    </item>
+</layer-list>

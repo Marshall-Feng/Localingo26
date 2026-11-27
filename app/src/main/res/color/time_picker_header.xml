@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  time_picker_header.xml: the time in the header of the time picker: the strong terracotta for the part being set (hours
+  or minutes), the text color for the other.
+-->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:color="@color/accent_strong" android:state_activated="true" />
+    <item android:color="@color/text" />
+</selector>

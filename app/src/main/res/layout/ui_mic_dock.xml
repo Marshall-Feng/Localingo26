@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ui_mic_dock.xml: the inside of the MicDock component (Figma: the component "Mic dock"). The microphone key inside its
+  three rings, the words under it ("Hold to talk" at
+  rest, "Release to send" while it listens) and, when the screen asks for it, a round close button under the words.
+  Figma: "Mic dock" of "Interface 3.2.1" (node 46:211).
+-->
+<merge xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:gravity="center_horizontal"
+    tools:orientation="vertical"
+    tools:parentTag="android.widget.LinearLayout">
+
+    <FrameLayout
+        android:id="@+id/mic_rings"
+        android:layout_width="@dimen/size_mic_ring_l"
+        android:layout_height="@dimen/size_mic_ring_l"
+        android:background="@drawable/bg_mic_rings">
+
+        <!-- The microphone key: an 80 dp face on its 6 dp ledge; the top margin keeps the face in the middle of the rings -->
+        <ImageButton
+            android:id="@+id/mic_button"
+            style="@style/MicKey"
+            android:layout_width="@dimen/size_mic"
+            android:layout_height="@dimen/size_mic_key"
+            android:layout_gravity="center"
+            android:layout_marginTop="@dimen/key_ledge_mic"
+            android:contentDescription="@string/voice_tap_to_talk"
+            android:src="@drawable/ic_mic_filled" />
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/mic_label"
+        style="@style/Text.Small"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textStyle="bold"
+        tools:text="Hold to talk" />
+
+    <ImageButton
+        android:id="@+id/mic_close"
+        style="@style/RoundButton"
+        android:layout_width="@dimen/size_touch"
+        android:layout_height="@dimen/size_touch"
+        android:layout_marginTop="@dimen/gap_s"
+        android:contentDescription="@string/action_close"
+        android:src="@drawable/ic_close"
+        android:visibility="gone"
+        tools:visibility="visible" />
+</merge>

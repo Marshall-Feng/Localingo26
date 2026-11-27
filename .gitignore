@@ -1,0 +1,51 @@
+# Files that exist only on one developer's computer. Nothing here is ever committed.
+
+# --- Android Studio's defaults for a new project ---
+*.iml
+.gradle
+/local.properties
+/.idea/caches
+/.idea/libraries
+/.idea/modules.xml
+/.idea/workspace.xml
+/.idea/navEditor.xml
+/.idea/assetWizardSettings.xml
+.DS_Store
+build/
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+# Kotlin's own working folder (Kotlin 2).
+.kotlin/
+# A signed build that Android Studio's "Generate Signed App Bundle / APK" saves next to the module.
+/app/release/
+
+# --- Keys: a provider key is typed in the app and kept only on the phone, never in a file of the project ---
+*_key.txt
+*_keys.txt
+.env
+.env.*
+
+# --- The release signing key ---
+*.jks
+*.keystore
+keystore.properties
+
+# --- Model files: large binaries that the app downloads; they are never part of the repository ---
+/models/
+*.lpack
+*.litertlm
+*.gguf
+# The local test models (AI_models/README.md lists them): only the README and the manifest are committed.
+/AI_models/*
+!/AI_models/README.md
+!/AI_models/manifest.json
+
+# --- Local tool folders ---
+/.idea/
+/.claude/
+__pycache__/
+*.pyc
+*.apk
+*.aab

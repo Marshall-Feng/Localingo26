@@ -1,0 +1,240 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1340" width="1200" height="1340" role="img" aria-labelledby="chart-title chart-desc">
+  <title id="chart-title">Localingo AI workflows</title>
+  <desc id="chart-desc">The steps of the check-in and of the place phrases, the states and events of a run, the safety path, the model of each step and what goes to the profile.</desc>
+  <style>
+    .page { fill: #FFF6F1; }
+    .card { fill: #FFFFFF; stroke: #E6DCD2; stroke-width: 1.5; }
+    .state { fill: #FFFFFF; stroke: #1A1411; stroke-width: 2; }
+    .waiting { fill: #FFFFFF; stroke: #D5613C; stroke-width: 2; }
+    .inner { fill: #F9E4DB; stroke: none; }
+    .learner { fill: #F9E4DB; stroke: #D5613C; stroke-width: 1.3; }
+    .auto { fill: #F2EFE8; stroke: #B5AAA0; stroke-width: 1.3; }
+    .model { fill: #E4ECFB; stroke: #3B5BA9; stroke-width: 1.3; }
+    .safety { fill: #FBE3E0; stroke: #DA2E20; stroke-width: 1.5; }
+    .profile { fill: #E4F1E8; stroke: #2F7048; stroke-width: 1.5; }
+    .pill { fill: #FFFFFF; stroke: #1A1411; stroke-width: 1.5; }
+    .done { fill: #E4F1E8; stroke: #2F7048; stroke-width: 2; }
+    .ink { fill: none; stroke: #1A1411; stroke-width: 1.7; }
+    .acc { fill: none; stroke: #D5613C; stroke-width: 1.7; }
+    .accdash { fill: none; stroke: #D5613C; stroke-width: 1.7; stroke-dasharray: 6 4; }
+    .red { fill: none; stroke: #DA2E20; stroke-width: 1.7; }
+    text { font-family: Inter, "Helvetica Neue", Helvetica, Arial, sans-serif; fill: #1A1411; }
+    .h1 { font-size: 26px; font-weight: 700; }
+    .h2 { font-size: 18px; font-weight: 700; }
+    .h3 { font-size: 15px; font-weight: 700; }
+    .b { font-size: 12.5px; }
+    .s { font-size: 11.5px; fill: #6D645B; }
+    .mono { font-family: Menlo, Consolas, monospace; font-size: 10.5px; fill: #6D645B; }
+    .ta { font-size: 12px; font-weight: 700; fill: #B04827; }
+    .tm { font-size: 12px; font-weight: 700; fill: #3B5BA9; }
+    .tr { font-size: 12px; font-weight: 700; fill: #B3261A; }
+    .tp { font-size: 12px; font-weight: 700; fill: #2F7048; }
+    .tg { font-size: 12px; font-weight: 700; fill: #6D645B; }
+  </style>
+  <defs>
+    <marker id="arrow-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1A1411"/></marker>
+    <marker id="arrow-acc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#D5613C"/></marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#DA2E20"/></marker>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="1340" class="page"/>
+
+  <!-- Title and legend -->
+  <text x="30" y="46" class="h1">Localingo AI workflows</text>
+  <text x="30" y="70" class="b">The learner moves a run with events; every event leads to a new state. Every model call runs on one worker thread, one at a time.</text>
+  <rect x="30" y="84" width="16" height="12" rx="3" class="learner"/><text x="52" y="94" class="s">the learner decides</text>
+  <rect x="180" y="84" width="16" height="12" rx="3" class="model"/><text x="202" y="94" class="s">a model</text>
+  <rect x="280" y="84" width="16" height="12" rx="3" class="safety"/><text x="302" y="94" class="s">safety</text>
+  <rect x="370" y="84" width="16" height="12" rx="3" class="profile"/><text x="392" y="94" class="s">the profile</text>
+  <rect x="480" y="84" width="16" height="12" rx="3" class="auto"/><text x="502" y="94" class="s">goes on by itself</text>
+
+  <!-- 1. The steps -->
+  <text x="30" y="136" class="h2">1. The steps of each workflow</text>
+  <text x="30" y="160" class="tg">CHECK-IN (CHECK_IN): starts from the learner's words, "What did you try to say and couldn't?"</text>
+
+  <rect x="30" y="172" width="215" height="186" rx="10" class="card"/>
+  <text x="44" y="196" class="h3">1  Understand</text>
+  <text x="44" y="212" class="mono">llm1_infer_context_and_issue.md</text>
+  <rect x="44" y="222" width="187" height="24" rx="6" class="model"/><text x="52" y="238" class="tm">Small model, then the writer</text>
+  <rect x="44" y="254" width="187" height="24" rx="12" class="learner"/><text x="137" y="270" text-anchor="middle" class="ta">The learner confirms</text>
+  <text x="44" y="298" class="b">Makes the situation: what</text>
+  <text x="44" y="314" class="b">happened, what they wanted to</text>
+  <text x="44" y="330" class="b">say, why they could not.</text>
+  <text x="44" y="348" class="s">May ask 1 question (at most 2).</text>
+
+  <rect x="275" y="172" width="215" height="186" rx="10" class="card"/>
+  <text x="289" y="196" class="h3">2  Conversation</text>
+  <text x="289" y="212" class="mono">llm2_generate_conversation.md</text>
+  <rect x="289" y="222" width="187" height="24" rx="6" class="model"/><text x="297" y="238" class="tm">The writer</text>
+  <rect x="289" y="254" width="187" height="24" rx="12" class="learner"/><text x="382" y="270" text-anchor="middle" class="ta">The learner confirms</text>
+  <text x="289" y="298" class="b">A short practice conversation,</text>
+  <text x="289" y="314" class="b">all in the learner's preferred</text>
+  <text x="289" y="330" class="b">language.</text>
+
+  <rect x="520" y="172" width="215" height="186" rx="10" class="card"/>
+  <text x="534" y="196" class="h3">3  Translate</text>
+  <text x="534" y="212" class="mono">llm3_translate_conversation.md</text>
+  <rect x="534" y="222" width="187" height="24" rx="6" class="model"/><text x="542" y="238" class="tm">The writer (second model)</text>
+  <rect x="534" y="254" width="187" height="24" rx="12" class="auto"/><text x="627" y="270" text-anchor="middle" class="tg">Goes on by itself *</text>
+  <text x="534" y="298" class="b">The conversation in the target</text>
+  <text x="534" y="314" class="b">language: a simple and a fuller</text>
+  <text x="534" y="330" class="b">version, 2 to 4 key phrases.</text>
+
+  <rect x="765" y="172" width="215" height="186" rx="10" class="card"/>
+  <text x="779" y="196" class="h3">4  Profile update</text>
+  <text x="779" y="212" class="mono">llm4_merge_background.md</text>
+  <rect x="779" y="222" width="187" height="24" rx="6" class="model"/><text x="787" y="238" class="tm">The writer (second model)</text>
+  <rect x="779" y="254" width="187" height="24" rx="12" class="auto"/><text x="872" y="270" text-anchor="middle" class="tg">Goes on by itself *</text>
+  <text x="779" y="298" class="b">Proposes additions to the</text>
+  <text x="779" y="314" class="b">profile; the code checks and</text>
+  <text x="779" y="330" class="b">applies them (see 3).</text>
+
+  <path d="M245 265 H271" class="ink" marker-end="url(#arrow-ink)"/>
+  <path d="M490 265 H516" class="ink" marker-end="url(#arrow-ink)"/>
+  <path d="M735 265 H761" class="ink" marker-end="url(#arrow-ink)"/>
+  <path d="M980 265 H1016" class="ink" marker-end="url(#arrow-ink)"/>
+  <rect x="1020" y="243" width="150" height="44" rx="22" class="done"/><text x="1095" y="270" text-anchor="middle" class="h3">Done</text>
+  <text x="1095" y="306" text-anchor="middle" class="s">the new profile is saved</text>
+
+  <text x="30" y="382" class="s">* It waits for the learner too when its result has a safety note, or once the learner stepped in (turned something down, ran a step again or went back).</text>
+
+  <text x="30" y="414" class="tg">PLACE PHRASES (PHRASE_SET): starts from a focus, a goal, a role or a place of the profile (for example the gym)</text>
+  <rect x="30" y="426" width="460" height="96" rx="10" class="card"/>
+  <text x="44" y="450" class="h3">Phrase set</text>
+  <text x="140" y="450" class="mono">llm5_phrase_set.md</text>
+  <rect x="44" y="460" width="210" height="24" rx="6" class="model"/><text x="52" y="476" class="tm">The writer (translate's model)</text>
+  <rect x="264" y="460" width="212" height="24" rx="12" class="learner"/><text x="370" y="476" text-anchor="middle" class="ta">The learner confirms</text>
+  <text x="44" y="508" class="b">Three phrases for it. "Practice these" confirms; "Different ones" turns it down.</text>
+  <path d="M490 474 H526" class="ink" marker-end="url(#arrow-ink)"/>
+  <rect x="530" y="452" width="150" height="44" rx="22" class="done"/><text x="605" y="479" text-anchor="middle" class="h3">Done</text>
+  <text x="700" y="470" class="s">The learner keeps or skips each phrase;</text>
+  <text x="700" y="486" class="s">kept ones go to Review.</text>
+
+  <!-- 2. The states and events of a run -->
+  <text x="30" y="574" class="h2">2. Every step, as a run sees it: states and events</text>
+
+  <rect x="250" y="600" width="150" height="44" rx="22" class="pill"/><text x="325" y="619" text-anchor="middle" class="h3">start</text><text x="325" y="636" text-anchor="middle" class="s">or resume a saved run</text>
+  <rect x="510" y="600" width="180" height="44" rx="22" class="pill"/><text x="600" y="627" text-anchor="middle" class="h3">the next step</text>
+  <rect x="1010" y="600" width="170" height="44" rx="22" class="done"/><text x="1095" y="627" text-anchor="middle" class="h3">Done</text>
+  <text x="1095" y="662" text-anchor="middle" class="s">what the run made,</text>
+  <text x="1095" y="677" text-anchor="middle" class="s">and the new profile</text>
+
+  <!-- Working -->
+  <rect x="250" y="690" width="270" height="180" rx="14" class="state"/>
+  <text x="266" y="716" class="h3">Working</text>
+  <text x="266" y="736" class="b">A step runs on its model. Stop is shown.</text>
+  <text x="266" y="760" class="b">A reply that cannot be used is asked</text>
+  <text x="266" y="776" class="b">for again: at most 3 tries.</text>
+  <text x="266" y="800" class="b">A small fault is put right by the code</text>
+  <text x="266" y="816" class="b">(a repair); it never invents text.</text>
+  <text x="266" y="840" class="b">A rate limit of 60 s or less: a</text>
+  <text x="266" y="856" class="b">countdown, then one more call.</text>
+
+  <!-- Decision -->
+  <path d="M600 730 L662 780 L600 830 L538 780 z" fill="#FFFFFF" stroke="#1A1411" stroke-width="1.7"/>
+  <text x="600" y="776" text-anchor="middle" class="b">Must the</text>
+  <text x="600" y="792" text-anchor="middle" class="b">learner see it?</text>
+  <text x="632" y="852" text-anchor="middle" class="s">yes: a step the learner confirms,</text>
+  <text x="632" y="866" text-anchor="middle" class="s">a safety note, a question, or the</text>
+  <text x="632" y="880" text-anchor="middle" class="s">learner stepped in</text>
+
+  <!-- Waiting -->
+  <rect x="740" y="690" width="260" height="210" rx="14" class="waiting"/>
+  <text x="756" y="716" class="h3">Waiting</text>
+  <rect x="752" y="728" width="236" height="78" rx="8" class="inner"/>
+  <text x="762" y="746" class="ta">A result</text>
+  <text x="762" y="763" class="b">Confirm, or "Not quite" (with a</text>
+  <text x="762" y="779" class="b">quick reason, a free text or none),</text>
+  <text x="762" y="795" class="b">again, back. A safety note first.</text>
+  <rect x="752" y="814" width="236" height="76" rx="8" class="inner"/>
+  <text x="762" y="832" class="ta">A follow-up question (understand)</text>
+  <text x="762" y="849" class="b">Answer it, or Skip: the best guess</text>
+  <text x="762" y="865" class="b">becomes the situation, with no</text>
+  <text x="762" y="881" class="b">model call, and no more questions.</text>
+
+  <!-- Failed and Stopped -->
+  <rect x="20" y="690" width="190" height="92" rx="12" class="safety"/>
+  <text x="34" y="714" class="h3">Failed</text>
+  <text x="34" y="734" class="b">No connection, a key refused,</text>
+  <text x="34" y="750" class="b">no usable reply after 3 tries,</text>
+  <text x="34" y="766" class="b">a longer rate limit, ...</text>
+  <rect x="20" y="800" width="190" height="70" rx="12" class="card" stroke="#1A1411"/>
+  <text x="34" y="824" class="h3">Stopped</text>
+  <text x="34" y="844" class="b">The learner pressed Stop.</text>
+  <text x="34" y="860" class="b">Nothing is kept.</text>
+  <text x="20" y="892" class="s">From Failed or Stopped: again runs</text>
+  <text x="20" y="906" class="s">the step again; back shows an earlier</text>
+  <text x="20" y="920" class="s">result. A failure is never hidden.</text>
+
+  <!-- Arrows of the run -->
+  <path d="M325 644 V686" class="ink" marker-end="url(#arrow-ink)"/>
+  <path d="M510 622 C470 622 460 650 460 686" class="ink" marker-end="url(#arrow-ink)"/>
+  <text x="470" y="674" class="s">more steps</text>
+  <path d="M520 780 H534" class="ink" marker-end="url(#arrow-ink)"/>
+  <path d="M662 780 H736" class="acc" marker-end="url(#arrow-acc)"/>
+  <text x="700" y="772" text-anchor="middle" class="ta">yes</text>
+  <path d="M600 730 V648" class="ink" marker-end="url(#arrow-ink)"/>
+  <text x="608" y="680" class="s">no: it goes on by itself</text>
+  <path d="M800 690 C800 660 720 650 694 636" class="acc" marker-end="url(#arrow-acc)"/>
+  <text x="770" y="656" class="ta">confirm</text>
+  <path d="M690 622 H1006" class="ink" marker-end="url(#arrow-ink)"/>
+  <text x="850" y="614" text-anchor="middle" class="s">after the last step</text>
+  <path d="M790 900 C740 975 480 975 430 874" class="accdash" marker-end="url(#arrow-acc)"/>
+  <text x="610" y="990" text-anchor="middle" class="ta">Not quite, again or an answer: the same step runs again.</text>
+  <text x="610" y="1006" text-anchor="middle" class="s">A step that was turned down is sent what was turned down, so it writes something different.</text>
+  <path d="M1000 740 C1062 740 1062 800 1004 800" class="acc" marker-end="url(#arrow-acc)"/>
+  <text x="1068" y="764" class="ta">back</text>
+  <text x="1068" y="780" class="s">an earlier result</text>
+  <text x="1068" y="794" class="s">waits again</text>
+  <path d="M250 730 H214" class="red" marker-end="url(#arrow-red)"/>
+  <text x="232" y="722" text-anchor="middle" class="tr">fails</text>
+  <path d="M250 835 H214" class="ink" marker-end="url(#arrow-ink)"/>
+  <text x="232" y="827" text-anchor="middle" class="s">stop</text>
+
+  <!-- 3. Safety, models, profile -->
+  <text x="30" y="1054" class="h2">3. Safety, the model of each step, and the profile</text>
+
+  <rect x="30" y="1070" width="360" height="252" rx="12" class="safety"/>
+  <text x="46" y="1096" class="h3" fill="#B3261A">Safety first, then accuracy</text>
+  <text x="46" y="1120" class="b">Unsafe words are steered to the closest safe</text>
+  <text x="46" y="1136" class="b">need, and the step explains it in a safety note.</text>
+  <text x="46" y="1156" class="b">Real hard needs (a doctor, the police, an</text>
+  <text x="46" y="1172" class="b">emergency) are helped, not refused.</text>
+  <text x="46" y="1192" class="b">A safety note always waits; Gallito stays calm.</text>
+  <text x="46" y="1212" class="b">The small model never writes a safety note: it</text>
+  <text x="46" y="1228" class="b">hands anything unsafe or unclear to the writer.</text>
+  <text x="46" y="1248" class="b">A session with a safety note in any step is not</text>
+  <text x="46" y="1264" class="b">sent to the profile update. The profile keeps</text>
+  <text x="46" y="1280" class="b">only its id and date: { id, date,</text>
+  <text x="46" y="1296" class="b">safety_redirect: true }. The note's text is</text>
+  <text x="46" y="1312" class="b">never stored.</text>
+
+  <rect x="420" y="1070" width="360" height="252" rx="12" class="model"/>
+  <text x="436" y="1096" class="h3" fill="#3B5BA9">Which model runs each step</text>
+  <text x="436" y="1120" class="b">The app chooses; the module runs what it is told.</text>
+  <text x="436" y="1140" class="tm">Small model (BERT pack, model.lpack)</text>
+  <text x="436" y="1156" class="b">Understanding only, in the module's own Kotlin</text>
+  <text x="436" y="1172" class="b">engine on the phone. Needs no writer to start.</text>
+  <text x="436" y="1192" class="tm">Writer</text>
+  <text x="436" y="1208" class="b">Gemma 4 E2B on the phone (LiteRT-LM), or a</text>
+  <text x="436" y="1224" class="b">free online model with the learner's own key</text>
+  <text x="436" y="1240" class="b">(Groq, Google Gemini, OpenRouter).</text>
+  <text x="436" y="1260" class="b">Translate and profile update use the provider's</text>
+  <text x="436" y="1276" class="b">second model; the phrase set follows translate.</text>
+  <text x="436" y="1296" class="b">Demo (scripted replies): debug builds only.</text>
+  <text x="436" y="1312" class="s">A model change applies from the next step.</text>
+
+  <rect x="810" y="1070" width="360" height="252" rx="12" class="profile"/>
+  <text x="826" y="1096" class="h3" fill="#2F7048">What goes to the profile</text>
+  <text x="826" y="1120" class="b">The writer only proposes additions to 11</text>
+  <text x="826" y="1136" class="b">allowed lists (APPENDABLE); the code checks</text>
+  <text x="826" y="1152" class="b">and adds them, and never edits or deletes what</text>
+  <text x="826" y="1168" class="b">the learner set.</text>
+  <text x="826" y="1188" class="b">Each session adds an entry to the history (the</text>
+  <text x="826" y="1204" class="b">last 30 are kept; an online step sees the last 5).</text>
+  <text x="826" y="1224" class="tp">Never kept</text>
+  <text x="826" y="1240" class="b">A safety note's text, the answers to follow-up</text>
+  <text x="826" y="1256" class="b">questions, addresses, names of other people,</text>
+  <text x="826" y="1272" class="b">sensitive categories (health, religion, ...).</text>
+  <text x="826" y="1296" class="b">Deleting a check-in removes what only it added.</text>
+</svg>

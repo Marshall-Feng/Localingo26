@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  strings_settings.xml: the words of the Settings screen: the languages, goals and roles, the daily reminder and quiet
+  mode, and
+  what is wrong with a text in plain words (the words about adding and removing a language are in
+  strings_languages.xml). The notification texts are in strings_core.xml.
+-->
+<resources>
+    <string name="settings_title">Settings</string>
+    <!-- The row that opens Developer options. Shown in debug builds only. -->
+    <string name="settings_developer">Developer options</string>
+    <!-- The supporting line of the row that opens Personalize. -->
+    <string name="settings_version">Localingo %1$s</string>
+    <string name="settings_version_description">Version %1$s</string>
+
+    <!-- Languages: the group's title. -->
+    <string name="settings_languages">Languages</string>
+    <!--
+      The language of the app's own words: the row, the title of its list, and the choice that follows the phone. The
+      other choices are the languages' own names.
+    -->
+    <string name="settings_ui_language">App language: %1$s</string>
+    <string name="settings_ui_language_title">App language</string>
+    <string name="settings_ui_language_phone">Same as the phone</string>
+
+    <!-- Goals and roles. %1$s is the role, %2$s the place of the role. -->
+    <string name="settings_goals">Goals</string>
+    <string name="settings_goal_add">Add a goal</string>
+    <string name="settings_goal_title">Your goal, for example talk with my partner\'s parents</string>
+    <string name="settings_roles">Roles</string>
+    <string name="settings_role_add">Add a role</string>
+    <string name="settings_role_title">Add a role</string>
+    <string name="settings_role_hint">Role, for example front desk staff</string>
+    <string name="settings_where_hint">Where? For example hotel (optional)</string>
+    <string name="settings_role_at">%1$s, %2$s</string>
+
+    <!-- The AI model. A model on this phone sends nothing; an online writer, which the learner connects with their
+         own key, is sent what is written. -->
+    <!-- The switch for downloads. It is off until the learner turns it on. -->
+
+    <!--
+      The model file. %1$s is the model name, %2$s its file, %3$s the size in GB (one decimal), %4$s the host it comes
+      from, %5$d the size on the phone in MB.
+    -->
+    <!-- %1$s is how much arrived and %2$s the whole size, both in GB. -->
+    <string name="settings_reminder_title">Daily reminder</string>
+    <string name="settings_reminder_on">Reminder at %1$s</string>
+    <string name="settings_reminder_none">Reminder: off</string>
+    <string name="settings_reminder_off">Turn the reminder off</string>
+    <string name="settings_reminder_why">A short note at the time you choose. Android asks first to let Localingo show notifications. It never shows what you wrote.</string>
+    <string name="settings_reminder_blocked">Notifications are off for Localingo. Turn them on in the phone\'s settings to get the reminder.</string>
+
+    <!-- Quiet mode and the ways on. -->
+    <string name="settings_quiet_title">Quiet mode</string>
+    <string name="settings_quiet_description">No microphone, and nothing plays by itself, when you start a practice.</string>
+    <string name="settings_vibration_title">Vibration</string>
+    <string name="settings_vibration_description">Short vibrations when you answer. Your phone\'s touch feedback setting also applies.</string>
+    <!-- The switch "Hear it slower" (Reminder and sound, and the quick sheet): Hear it at three quarters of the speed -->
+    <string name="settings_hear_slower_title">Hear it slower</string>
+    <string name="settings_hear_slower_description">Hear it speaks phrases at three quarters of the speed.</string>
+    <string name="settings_places_on">%1$s: on</string>
+    <string name="settings_places_off">%1$s: off</string>
+
+    <!-- What is wrong with a text, in plain words. -->
+    <string name="settings_error_missing">Please write something there.</string>
+    <string name="settings_error_too_long_name">Please use 40 letters or fewer.</string>
+    <string name="settings_error_bad_name">Please use letters only. Spaces and - ( ) \' . are fine.</string>
+    <string name="settings_error_too_long_goal">Please use 120 characters or fewer.</string>
+    <string name="settings_error_bad_goal">Please leave out the marks # { } &lt; &gt; and the backtick.</string>
+
+    <!-- The AI models section: the models on this phone, the switches for the internet. -->
+    <string name="settings_internet_title">Use the internet</string>
+    <string name="settings_internet_description">Allows the downloads you ask for and the online writer you choose. While it is off, the app uses only models on this phone.</string>
+    <string name="settings_mobile_title">Allow mobile data</string>
+    <string name="settings_mobile_description">Without it, a download waits for Wi-Fi.</string>
+    <string name="settings_file_present">%1$s is on this phone (%5$d MB). You can delete it in My data.</string>
+    <string name="settings_file_offer_wifi">Get the model file once: it is about %3$s, comes from %4$s and downloads over Wi-Fi. Nothing you write or say is sent.</string>
+    <string name="settings_file_offer_mobile">Get the model file once: it is about %3$s and comes from %4$s. It may use mobile data. Nothing you write or say is sent.</string>
+    <string name="settings_file_download">Download the model (%3$s)</string>
+    <string name="settings_file_cable">To get the model file without the internet, copy %2$s with a cable into the folder Android/data/com.localingo/files/models on this phone. Or turn on \"Use the internet\" below to download it (about %3$s).</string>
+    <string name="settings_file_running">Downloading the model: %1$s of %2$s</string>
+    <string name="settings_file_waiting">Waiting for Wi-Fi. The download goes on by itself when the phone has it.</string>
+    <string name="settings_file_checking">Checking the file...</string>
+    <string name="settings_file_cancel">Cancel the download</string>
+    <string name="settings_file_retry">Try again</string>
+    <string name="settings_file_failed_space">There is not enough free space on this phone for the model (about %3$s).</string>
+    <string name="settings_file_failed_connection">The phone could not reach %4$s. Check the connection and try again.</string>
+    <string name="settings_file_failed_bad">The file that arrived was not the right one, so it was deleted. Try again.</string>
+    <string name="settings_file_failed">The download did not work. Try again.</string>
+    <string name="settings_models_note">The small model and the language models you download run on this phone. An online writer is an option you choose yourself; see its privacy note when you set it up.</string>
+    <string name="settings_file_reason">%1$s: %2$s</string>
+    <string name="settings_file_name">%1$s (%2$s)</string>
+    <!-- The choice of models in the AI models section. -->
+    <string name="settings_writer_title">Writer</string>
+    <string name="settings_writer_none">None chosen</string>
+    <string name="settings_step_understand">Understanding</string>
+    <string name="settings_step_conversation">Conversation</string>
+    <string name="settings_step_translate">Translation</string>
+    <string name="settings_step_profile_update">Profile update</string>
+    <string name="settings_step_phrase_set">Phrase sets</string>
+    <string name="settings_step_own">%1$s (own choice)</string>
+    <string name="settings_step_follows">Same as the writer</string>
+    <string name="settings_step_nothing">Not ready</string>
+    <string name="settings_choice_with_reason">%1$s - %2$s</string>
+    <string name="settings_reason_needs_key">needs your free key</string>
+    <string name="settings_reason_not_downloaded">not downloaded yet</string>
+    <string name="settings_reason_memory">this phone has too little memory</string>
+    <string name="settings_reason_no_address">cannot be downloaded yet</string>
+    <string name="settings_reason_not_checked">not checked yet</string>
+    <string name="settings_reason_no_runtime">this app cannot run it on the phone</string>
+    <string name="settings_small_title">Small model first</string>
+    <string name="settings_small_description">The small model on this phone reads your words first. The writer takes over when it is unsure or the words need care.</string>
+    <string name="settings_key_connected">Key connected</string>
+    <string name="settings_key_test">Test key from this build (it comes back at the next start)</string>
+    <string name="settings_key_none">No key: tap to connect</string>
+    <string name="settings_key_forget">Forget your %1$s key? It is removed from this phone.</string>
+    <string name="settings_key_forget_yes">Forget</string>
+    <string name="settings_setup_button">Set up Gallito</string>
+    <!--
+      The tiles of "How Gallito thinks": the titles of the pages a tile opens, and the
+      lines under the tiles. %1$d of settings_files_present is how many model files are on this phone and %2$d how
+      many there are; settings_steps_own_count counts the steps that have a model of their own.
+    -->
+    <string name="settings_models_steps">Each step</string>
+    <string name="settings_models_keys">Online keys</string>
+    <string name="settings_models_files">Model files</string>
+    <plurals name="settings_steps_own_count">
+        <item quantity="one">%1$d step with its own model</item>
+        <item quantity="other">%1$d steps with their own model</item>
+    </plurals>
+    <string name="settings_keys_none">No key yet</string>
+    <string name="settings_files_present">%1$d of %2$d on this phone</string>
+    <string name="settings_switch_on">On</string>
+    <string name="settings_switch_off">Off</string>
+    <!--
+      The list of Settings (the redesign of): the titles of the groups that open a page of their own, and the
+      line under a row that says what is set (%1$s and %2$s are the learner's own language and the one they learn; the
+      goals and roles are two counts; the reminder's time).
+    -->
+    <string name="settings_group_lists">Goals and roles</string>
+    <string name="settings_group_models">How Gallito thinks</string>
+    <string name="settings_group_preferences">Reminder and sound</string>
+    <string name="settings_group_languages_line">%1$s, learning %2$s</string>
+    <string name="settings_group_lists_line">%1$s, %2$s</string>
+    <string name="settings_group_reminder_on">Daily reminder at %1$s</string>
+    <string name="settings_group_reminder_off">No daily reminder</string>
+    <plurals name="settings_goals_count">
+        <item quantity="one">%1$d goal</item>
+        <item quantity="other">%1$d goals</item>
+    </plurals>
+    <plurals name="settings_roles_count">
+        <item quantity="one">%1$d role</item>
+        <item quantity="other">%1$d roles</item>
+    </plurals>
+    <!-- The question before a goal or a role is removed (its yes is red). -->
+    <string name="settings_goal_remove_question">Remove this goal?</string>
+    <string name="settings_role_remove_question">Remove this role?</string>
+    <string name="settings_remove_yes">Remove</string>
+    <!--
+      The look of the app (Settings, Look, added with the themes): the group's title, the five themes'
+      names, and Match the phone with the line under it.
+    -->
+    <string name="settings_group_look">Look</string>
+    <string name="theme_clay">Clay</string>
+    <string name="theme_night">Night</string>
+    <string name="theme_galaxy">Galaxy</string>
+    <string name="theme_comic">Comic</string>
+    <string name="theme_notebook">Notebook</string>
+    <string name="theme_match_phone">Match the phone</string>
+    <string name="theme_match_phone_line">Clay when the phone is light, Night when it is dark</string>
+    <!-- The switch on Look for the keyword colors: the phrases to notice, the words of the
+         language being learned and the buttons Gallito names. Title only, no line under it. -->
+    <string name="look_highlights">Highlight key words</string>
+    <!--
+      The tiles of Languages: the words under the one practiced now on the page
+      I am learning, and the line of that tile (%1$s is the language practiced now, %2$d how many others are learned).
+    -->
+    <string name="settings_practicing_now">Practicing now</string>
+    <string name="settings_learning_more">%1$s and %2$d more</string>
+</resources>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  strings_ui.xml (Spanish): the translation of values/strings_ui.xml. The same names and the same placeholders as the
+  English file;
+  plurals have the quantities of the language. Names such as Localingo and Gallito are not translated. Written by the
+  build session; a native speaker's review is still to come.
+-->
+<resources>
+    <string name="ui_delete">Eliminar</string>
+    <string name="ui_phrase_tip">Consejo: %1$s</string>
+    <string name="ui_day_today">%1$s, hoy</string>
+    <string name="ui_day_checked_in">%1$s, con registro</string>
+    <string name="ui_day_used">%1$s, usó una frase</string>
+    <string name="ui_day_nothing">%1$s, aún nada</string>
+    <!-- The description of the back arrow of a top bar. -->
+    <string name="ui_back">Atrás</string>
+    <string name="ui_safety_note_title">Una nota de Gallito</string>
+    <string name="ui_setup_title">Primero configura a Gallito</string>
+    <string name="ui_setup_text">Gallito necesita un modelo antes de poder ayudarte. Elegir uno lleva unos 2 minutos: un modelo pequeño en este teléfono, Gemma o un escritor en línea gratuito.</string>
+    <string name="ui_more">Más</string>
+    <string name="ui_page_of">Página %1$d de %2$d</string>
+    <string name="ui_page_previous">Página anterior</string>
+    <string name="ui_page_next">Página siguiente</string>
+</resources>

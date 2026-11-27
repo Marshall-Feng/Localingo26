@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ui_gallito_says.xml: Gallito small in his disc with one line he says beside him, in a white bubble (the chat voice of
+  the check-in's confirmations). A page includes it with its own id, picks Gallito's mood (says_gallito) and fills the
+  line (says_text). There is no Figma frame: it is derived from the "Gallito asks" card of "Interface 1.3.1" (node
+  97:12501) and the disc of the Diary.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="@dimen/gap_s"
+    android:gravity="center_vertical"
+    android:orientation="horizontal">
+
+    <!-- Gallito's line leads into what it is about: on a card that turns pages it stays with it (page_lead) -->
+    <tag
+        android:id="@id/page_lead"
+        android:value="1" />
+
+    <!-- Gallito: the tag "perch" has StageFrame.kt stand him on the top edge of the card -->
+    <com.localingo.view.ui.GallitoView
+        android:id="@+id/says_gallito"
+        android:tag="perch"
+        android:layout_width="@dimen/disc_small"
+        android:layout_height="@dimen/disc_small"
+        tools:src="@drawable/ic_splash_icon" />
+
+    <TextView
+        android:id="@+id/says_text"
+        style="@style/Text.Body"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/gap_m"
+        android:layout_weight="1"
+        android:background="@drawable/bg_card"
+        android:padding="@dimen/card_padding"
+        tools:text="Here is what I understood. Is it right?" />
+</LinearLayout>

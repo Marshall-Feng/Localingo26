@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ic_check.xml: the Material icon "check", Filled style, copied from Google's Material Icons (Apache License 2.0), file images/material/icons/materialicons/check/baseline_check_24.xml of Android Studio's
+  plugins/android/lib/android.jar. Tinted with a color name; a screen that needs another color tints it where it is used.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24"
+    android:tint="@color/text">
+  <path
+      android:fillColor="@android:color/white"
+      android:pathData="M9,16.17L4.83,12l-1.42,1.41L9,19 21,7l-1.41,-1.41z"/>
+</vector>

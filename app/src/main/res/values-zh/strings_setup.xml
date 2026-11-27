@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setup_title">Gallito 该怎样思考？</string>
+    <string name="setup_intro">Gallito 至少需要这部手机上的一个模型才能运行。请选择小型模型、Gemma，或两者都选。另一个以后可以在“设置”中添加。</string>
+    <string name="setup_recommended">推荐</string>
+    <string name="setup_skip">暂时跳过</string>
+    <string name="setup_small_title">小型模型</string>
+    <string name="setup_small_text">理解你写的内容，这样 Gallito 能选出情境和你觉得难的地方。它不能编写练习对话。体积小，速度快。</string>
+    <string name="setup_installed">已在这部手机上。</string>
+    <string name="setup_memory_needed">需要约 %1$s 的内存。</string>
+    <string name="setup_models_total">Gallito 现在会下载你选择的模型：共 %1$s。</string>
+    <string name="setup_models_hint">请至少选择一个模型才能继续：应用需要这部手机上有一个模型。</string>
+    <string name="setup_internet_title">使用互联网吗？</string>
+    <string name="setup_internet_text">互联网是可选的，只用于两件事：免费的在线写作模型（使用你自己的免费密钥），以及你以后要求的下载。除了你选择的在线写作模型，不会向任何人发送任何内容。</string>
+    <string name="setup_internet_switch">使用互联网</string>
+    <string name="setup_internet_switch_text">允许使用免费的在线写作模型和以后的下载。你可以随时在“设置”中更改。</string>
+    <string name="setup_internet_models">你选择的模型无论如何都会下载：这是你在上一页要求的，所以不需要这个开关。</string>
+    <string name="setup_internet_needed">没有互联网也没有 Gemma，Gallito 就无法编写你的练习：写作步骤需要免费的在线写作模型（需要互联网）或 Gemma。你可以先继续，以后在“设置”中再设置。</string>
+    <string name="setup_key_off">连接密钥需要互联网。请先打开“使用互联网”：之后 Gallito 只会把你的密钥发送给服务商一次，用于检查。</string>
+    <string name="setup_key_allow">打开“使用互联网”</string>
+    <string name="setup_key_later">暂不</string>
+    <string name="setup_downloads_text">Gallito 现在会下载你选择的模型。这是你在第一页要求的，所以即使互联网关闭也能下载。下载完成后，它们在这部手机上运行，无需互联网。</string>
+    <string name="setup_done_no_writer">Gallito 已设置好，但还不能编写你的练习。请在“设置”中打开互联网并连接免费密钥，或下载 Gemma。</string>
+    <string name="setup_phone_title">Gemma</string>
+    <string name="setup_phone_text">在这部手机上编写你的练习对话和短语，无需联网，任何内容都不会离开手机。体积较大，需要内存充足的手机。</string>
+    <string name="setup_downloads_size">只需下载一次，约 %1$s。</string>
+    <string name="setup_too_little_memory">这部手机的内存不足，无法使用 Gemma。</string>
+    <string name="setup_key_title">你的免费密钥</string>
+    <string name="setup_get_key">获取免费密钥</string>
+    <string name="setup_privacy">当 Gallito 使用这个服务商来写作时，每一步都会把你写的内容和你的资料的简短摘要（不是全部）发送给你选择的服务商。你的密钥加密保存在这部手机上。点“连接”时，密钥会发送给该服务商一次，用于检查。不会发送到其他任何地方。</string>
+    <string name="setup_key_hint">在此粘贴你的密钥</string>
+    <string name="setup_key_empty">请先把密钥粘贴到输入框里。</string>
+    <string name="setup_key_malformed">这看起来不像密钥。请只粘贴密钥，不要有空格。</string>
+    <string name="setup_key_rejected">服务商没有接受这个密钥。请确认已完整复制，或重新创建一个。</string>
+    <string name="setup_key_no_connection">没有网络<annotation mark="key">连接</annotation>。请检查网络后再点“连接”。</string>
+    <string name="setup_key_rate_limit">服务商现在很忙。请稍后再试。</string>
+    <string name="setup_key_other">现在无法检查这个密钥。请稍后再试。</string>
+    <string name="setup_key_checking">正在检查密钥……</string>
+    <string name="setup_connect">连接</string>
+    <string name="setup_back">返回</string>
+    <string name="setup_provider_connected">%1$s（已连接）</string>
+    <string name="setup_downloads_title">下载</string>
+    <string name="setup_download">下载</string>
+    <string name="setup_continue">继续</string>
+    <string name="setup_done_title">设置完成</string>
+    <string name="setup_done_text">Gallito 已准备好。你可以随时在“设置”中更改。</string>
+    <string name="setup_finish">完成</string>
+</resources>

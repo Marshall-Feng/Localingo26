@@ -1,0 +1,176 @@
+{
+ "version": 1,
+ "note": "Reviewed data. The English is the plan's draft. The Spanish and Chinese were drafted and need a native speaker before learners see them.",
+ "review": {
+  "en": "plan draft",
+  "es": "needs a native speaker",
+  "zh": "needs a native speaker"
+ },
+ "languages": {
+  "en": [
+   "english"
+  ],
+  "es": [
+   "spanish",
+   "espa\u00f1ol",
+   "espanol"
+  ],
+  "zh": [
+   "chinese",
+   "mandarin",
+   "simplified chinese",
+   "chinese (simplified)",
+   "\u4e2d\u6587",
+   "\u666e\u901a\u8bdd"
+  ]
+ },
+ "texts": {
+  "en": {
+   "situation": {
+    "gym": "At the gym.",
+    "food": "At a cafe or restaurant.",
+    "shop": "At a shop.",
+    "work": "At work.",
+    "study": "At school.",
+    "health": "At a doctor or pharmacy.",
+    "transport": "Getting around town.",
+    "phone": "On the phone.",
+    "social": "With friends or new people.",
+    "errands": "Running errands."
+   },
+   "situation_short": {
+    "gym": "at the gym",
+    "food": "at a cafe or restaurant",
+    "shop": "at a shop",
+    "work": "at work",
+    "study": "at school",
+    "health": "at a doctor or pharmacy",
+    "transport": "getting around town",
+    "phone": "on the phone",
+    "social": "with friends or new people",
+    "errands": "running errands"
+   },
+   "issue": {
+    "vocabulary": "You did not know some of the words.",
+    "grammar": "You were not sure how to build the sentence.",
+    "listening": "You did not understand what the other person said.",
+    "pronunciation": "You were not sure how to say it out loud.",
+    "register": "You were not sure how polite or casual to be.",
+    "culture": "You were not sure what people usually say there.",
+    "confidence": "You knew some of it but could not say it in the moment.",
+    "other": "Something made it hard to say."
+   },
+   "place": "At {place}.",
+   "place_short": "at {place}",
+   "role": "At work, as {role}.",
+   "role_short": "at work, as {role}",
+   "role_where": "At {where}, as {role}.",
+   "role_where_short": "at {where}, as {role}",
+   "unsure": "Something happened that was hard to say.",
+   "guess": "I guessed this was {situation}.",
+   "own_words": "I kept your own words as what you wanted to say.",
+   "not_sure": "I was not sure where this happened, so I kept it general.",
+   "safety": "This sounds serious. If you or someone else is in danger, please contact local emergency services or someone you trust.",
+   "safety_reminder": "A reminder: this practice may still contain words that could hurt someone. Please read it before you practice, and leave out anything that does not feel kind or safe.",
+   "generated": "In my own words: {sentence}"
+  },
+  "es": {
+   "situation": {
+    "gym": "En el gimnasio.",
+    "food": "En una cafeter\u00eda o un restaurante.",
+    "shop": "En una tienda.",
+    "work": "En el trabajo.",
+    "study": "En la escuela.",
+    "health": "En el m\u00e9dico o la farmacia.",
+    "transport": "Movi\u00e9ndote por la ciudad.",
+    "phone": "Por tel\u00e9fono.",
+    "social": "Con amigos o gente nueva.",
+    "errands": "Haciendo tr\u00e1mites."
+   },
+   "situation_short": {
+    "gym": "en el gimnasio",
+    "food": "en una cafeter\u00eda o un restaurante",
+    "shop": "en una tienda",
+    "work": "en el trabajo",
+    "study": "en la escuela",
+    "health": "en el m\u00e9dico o la farmacia",
+    "transport": "movi\u00e9ndote por la ciudad",
+    "phone": "por tel\u00e9fono",
+    "social": "con amigos o gente nueva",
+    "errands": "haciendo tr\u00e1mites"
+   },
+   "issue": {
+    "vocabulary": "No sab\u00edas algunas de las palabras.",
+    "grammar": "No estabas seguro de c\u00f3mo armar la frase.",
+    "listening": "No entendiste lo que dijo la otra persona.",
+    "pronunciation": "No estabas seguro de c\u00f3mo decirlo en voz alta.",
+    "register": "No estabas seguro de qu\u00e9 tan formal o informal ser.",
+    "culture": "No estabas seguro de lo que suele decir la gente all\u00ed.",
+    "confidence": "Sab\u00edas una parte, pero no pudiste decirlo en el momento.",
+    "other": "Algo te hizo dif\u00edcil decirlo."
+   },
+   "place": "En {place}.",
+   "place_short": "en {place}",
+   "role": "En el trabajo, como {role}.",
+   "role_short": "en el trabajo, como {role}",
+   "role_where": "En {where}, como {role}.",
+   "role_where_short": "en {where}, como {role}",
+   "unsure": "Pas\u00f3 algo que fue dif\u00edcil de decir.",
+   "guess": "Supuse que fue {situation}.",
+   "own_words": "Dej\u00e9 tus propias palabras como lo que quer\u00edas decir.",
+   "not_sure": "No estaba seguro de d\u00f3nde pas\u00f3 esto, as\u00ed que lo dej\u00e9 general.",
+   "safety": "Esto suena serio. Si t\u00fa o alguien m\u00e1s est\u00e1 en peligro, contacta a los servicios de emergencia locales o a alguien de confianza.",
+   "safety_reminder": "Un recordatorio: esta pr\u00e1ctica todav\u00eda puede tener palabras que podr\u00edan herir a alguien. L\u00e9ela antes de practicar y deja fuera lo que no te parezca amable o seguro.",
+   "generated": "Con mis palabras: {sentence}"
+  },
+  "zh": {
+   "situation": {
+    "gym": "\u5728\u5065\u8eab\u623f\u3002",
+    "food": "\u5728\u5496\u5561\u9986\u6216\u9910\u5385\u3002",
+    "shop": "\u5728\u5546\u5e97\u3002",
+    "work": "\u5728\u5de5\u4f5c\u4e2d\u3002",
+    "study": "\u5728\u5b66\u6821\u3002",
+    "health": "\u5728\u533b\u751f\u6216\u836f\u623f\u3002",
+    "transport": "\u5728\u57ce\u91cc\u51fa\u884c\u3002",
+    "phone": "\u5728\u7535\u8bdd\u91cc\u3002",
+    "social": "\u548c\u670b\u53cb\u6216\u65b0\u8ba4\u8bc6\u7684\u4eba\u5728\u4e00\u8d77\u3002",
+    "errands": "\u5728\u529e\u4e8b\u3002"
+   },
+   "situation_short": {
+    "gym": "\u5728\u5065\u8eab\u623f",
+    "food": "\u5728\u5496\u5561\u9986\u6216\u9910\u5385",
+    "shop": "\u5728\u5546\u5e97",
+    "work": "\u5728\u5de5\u4f5c\u4e2d",
+    "study": "\u5728\u5b66\u6821",
+    "health": "\u5728\u533b\u751f\u6216\u836f\u623f",
+    "transport": "\u5728\u57ce\u91cc\u51fa\u884c",
+    "phone": "\u5728\u7535\u8bdd\u91cc",
+    "social": "\u548c\u670b\u53cb\u6216\u65b0\u8ba4\u8bc6\u7684\u4eba\u5728\u4e00\u8d77",
+    "errands": "\u5728\u529e\u4e8b"
+   },
+   "issue": {
+    "vocabulary": "\u4f60\u4e0d\u77e5\u9053\u5176\u4e2d\u4e00\u4e9b\u8bcd\u3002",
+    "grammar": "\u4f60\u4e0d\u786e\u5b9a\u8fd9\u53e5\u8bdd\u600e\u4e48\u7ec4\u5408\u3002",
+    "listening": "\u4f60\u6ca1\u6709\u542c\u61c2\u5bf9\u65b9\u8bf4\u7684\u8bdd\u3002",
+    "pronunciation": "\u4f60\u4e0d\u786e\u5b9a\u600e\u4e48\u8bf4\u51fa\u53e3\u3002",
+    "register": "\u4f60\u4e0d\u786e\u5b9a\u8be5\u7528\u591a\u5ba2\u6c14\u6216\u591a\u968f\u610f\u7684\u8bf4\u6cd5\u3002",
+    "culture": "\u4f60\u4e0d\u786e\u5b9a\u90a3\u91cc\u7684\u4eba\u901a\u5e38\u600e\u4e48\u8bf4\u3002",
+    "confidence": "\u4f60\u4f1a\u4e00\u90e8\u5206\uff0c\u4f46\u5f53\u65f6\u8bf4\u4e0d\u51fa\u6765\u3002",
+    "other": "\u6709\u4e9b\u539f\u56e0\u8ba9\u4f60\u5f88\u96be\u5f00\u53e3\u3002"
+   },
+   "place": "\u5728{place}\u3002",
+   "place_short": "\u5728{place}",
+   "role": "\u5728\u5de5\u4f5c\u4e2d\uff0c\u4f5c\u4e3a{role}\u3002",
+   "role_short": "\u5728\u5de5\u4f5c\u4e2d\uff0c\u4f5c\u4e3a{role}",
+   "role_where": "\u5728{where}\uff0c\u4f5c\u4e3a{role}\u3002",
+   "role_where_short": "\u5728{where}\uff0c\u4f5c\u4e3a{role}",
+   "unsure": "\u53d1\u751f\u4e86\u4e00\u4ef6\u5f88\u96be\u5f00\u53e3\u7684\u4e8b\u3002",
+   "guess": "\u6211\u731c\u8fd9\u662f{situation}\u3002",
+   "own_words": "\u6211\u4fdd\u7559\u4e86\u4f60\u81ea\u5df1\u7684\u8bdd\uff0c\u4f5c\u4e3a\u4f60\u60f3\u8bf4\u7684\u5185\u5bb9\u3002",
+   "not_sure": "\u6211\u4e0d\u786e\u5b9a\u8fd9\u662f\u5728\u54ea\u91cc\u53d1\u751f\u7684\uff0c\u6240\u4ee5\u5199\u5f97\u6bd4\u8f83\u7b3c\u7edf\u3002",
+   "safety": "\u8fd9\u542c\u8d77\u6765\u5f88\u4e25\u91cd\u3002\u5982\u679c\u4f60\u6216\u522b\u4eba\u6709\u5371\u9669\uff0c\u8bf7\u8054\u7cfb\u5f53\u5730\u7684\u7d27\u6025\u670d\u52a1\u6216\u4f60\u4fe1\u4efb\u7684\u4eba\u3002",
+   "safety_reminder": "\u63d0\u9192\u4e00\u4e0b\uff1a\u8fd9\u6bb5\u7ec3\u4e60\u91cc\u53ef\u80fd\u8fd8\u6709\u4f1a\u4f24\u5bb3\u522b\u4eba\u7684\u8bcd\u8bed\u3002\u7ec3\u4e60\u524d\u8bf7\u5148\u8bfb\u4e00\u904d\uff0c\u628a\u4e0d\u53cb\u5584\u6216\u4e0d\u5b89\u5168\u7684\u5185\u5bb9\u53bb\u6389\u3002",
+   "generated": "\u7528\u6211\u81ea\u5df1\u7684\u8bdd\u8bf4\uff1a{sentence}"
+  }
+ }
+}

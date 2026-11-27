@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  gallito_bubble.xml: Gallito's speech bubble (Today includes it): a white card as wide as its place. On
+  the living stage he stands on the top edge of the card, so the bubble has no tail; on Today it is the first part of
+  Today's card, under big Gallito in the middle of the sky. It holds
+  his one line: a tag in words (on Today, where an open check-in is: "Waiting for you", "Working", "Paused"; never
+  color alone; a model problem is never told here), a title (two lines at most, its lines balanced so a Chinese title
+  never leaves one character alone), a line under it (three at most, balanced too), and
+  words the learner said. The screen that includes it fills it and shows only the parts it needs (TodayBubble.kt).
+  Its frame (BubbleFrame.kt) keeps the bubble in a room when one is given: a big title drops to the card title size
+  when it would not fit there, and the learner's words then take one line, or are left out. Today's
+  card gives it no room any more (StageFrame.kt places no bubble on the scene), so its title stays big. The tail
+  (bubble_tail) stays hidden: the bubble no longer stands beside Gallito on the scene, so it keeps no room for it
+  under the card either (only the card's own small gap, gap_s, before the date).
+-->
+<com.localingo.view.ui.BubbleFrame xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/bubble_frame"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content">
+
+    <LinearLayout
+        android:id="@+id/bubble"
+        style="@style/Card"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/gap_s"
+        android:gravity="center_horizontal"
+        android:paddingHorizontal="@dimen/card_padding_roomy">
+
+        <TextView
+            android:id="@+id/bubble_tag"
+            style="@style/Tag"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/gap_s"
+            android:visibility="gone"
+            tools:text="Waiting for you"
+            tools:visibility="visible" />
+
+        <TextView
+            android:id="@+id/bubble_title"
+            style="@style/Text.Question"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:breakStrategy="balanced"
+            android:ellipsize="end"
+            android:gravity="center_horizontal"
+            android:lineBreakWordStyle="phrase"
+            android:maxLines="2"
+            tools:text="What did you try to say today and could not?" />
+
+        <TextView
+            android:id="@+id/bubble_line"
+            style="@style/Text.Small.Soft"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/gap_xs"
+            android:breakStrategy="balanced"
+            android:ellipsize="end"
+            android:gravity="center_horizontal"
+            android:maxLines="3"
+            android:visibility="gone"
+            tools:text="Gallito is waiting for you to look at what he made."
+            tools:visibility="visible" />
+
+        <TextView
+            android:id="@+id/bubble_words"
+            style="@style/Text.Small.Soft"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/gap_s"
+            android:ellipsize="end"
+            android:gravity="center_horizontal"
+            android:maxLines="2"
+            android:visibility="gone"
+            tools:text="&quot;At the gym I wanted to ask if anyone was using the squat rack&quot;"
+            tools:visibility="visible" />
+    </LinearLayout>
+
+    <!--
+      The tail: a small square turned on its corner (bg_bubble_tail: a white face on the card's sand ledge), at the
+      card's height so it casts the same soft shadow; its upper half lies on the card. Hidden unless StageFrame.kt places
+      the bubble beside Gallito.
+    -->
+    <View
+        android:id="@+id/bubble_tail"
+        android:layout_width="@dimen/gap_l"
+        android:layout_height="@dimen/gap_l"
+        android:layout_gravity="bottom|center_horizontal"
+        android:background="@drawable/bg_bubble_tail"
+        android:elevation="@dimen/card_elevation"
+        android:importantForAccessibility="no"
+        android:rotation="45"
+        android:visibility="gone" />
+</com.localingo.view.ui.BubbleFrame>

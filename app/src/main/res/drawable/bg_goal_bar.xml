@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  bg_goal_bar.xml: the real-use goal bar of Today (a ProgressBar's progressDrawable). The empty bar is pressed into the
+  card (a darker band along its top); the filled part is goal yellow, lighter at its top, on a darker line.
+-->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@android:id/background">
+        <layer-list>
+            <item>
+                <shape android:shape="rectangle">
+                    <solid android:color="@color/sunk" />
+                    <corners android:radius="@dimen/radius_round" />
+                </shape>
+            </item>
+            <item android:top="@dimen/sunk_band">
+                <shape android:shape="rectangle">
+                    <solid android:color="@color/quote" />
+                    <corners android:radius="@dimen/radius_round" />
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+    <item android:id="@android:id/progress">
+        <clip>
+            <layer-list>
+                <item>
+                    <shape android:shape="rectangle">
+                        <solid android:color="@color/goal_ledge" />
+                        <corners android:radius="@dimen/radius_round" />
+                    </shape>
+                </item>
+                <item android:bottom="@dimen/sunk_band">
+                    <shape android:shape="rectangle">
+                        <gradient
+                            android:angle="270"
+                            android:endColor="@color/goal"
+                            android:startColor="@color/goal_top" />
+                        <corners android:radius="@dimen/radius_round" />
+                    </shape>
+                </item>
+            </layer-list>
+        </clip>
+    </item>
+</layer-list>

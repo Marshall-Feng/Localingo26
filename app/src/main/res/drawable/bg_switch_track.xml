@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  bg_switch_track.xml: the track of a switch (the style Switch), 56 by 32 dp, pressed into the page (a darker band
+  along its top): green while on, the pale track color while off, flat gray when it cannot be used. Its padding
+  keeps the thumb 4 dp from its ends.
+-->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_enabled="false">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/off_fill" />
+            <corners android:radius="@dimen/radius_round" />
+            <size android:width="@dimen/size_switch_width" android:height="@dimen/size_switch_height" />
+            <padding android:left="@dimen/gap_xs" android:right="@dimen/gap_xs" />
+        </shape>
+    </item>
+    <item android:state_checked="true">
+        <layer-list>
+            <item>
+                <shape android:shape="rectangle">
+                    <solid android:color="@color/success_ledge" />
+                    <corners android:radius="@dimen/radius_round" />
+                    <size android:width="@dimen/size_switch_width" android:height="@dimen/size_switch_height" />
+                    <padding android:left="@dimen/gap_xs" android:right="@dimen/gap_xs" />
+                </shape>
+            </item>
+            <item android:top="@dimen/sunk_band">
+                <shape android:shape="rectangle">
+                    <solid android:color="@color/success" />
+                    <corners android:radius="@dimen/radius_round" />
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+    <item>
+        <layer-list>
+            <item>
+                <shape android:shape="rectangle">
+                    <solid android:color="@color/track_sunk" />
+                    <corners android:radius="@dimen/radius_round" />
+                    <size android:width="@dimen/size_switch_width" android:height="@dimen/size_switch_height" />
+                    <padding android:left="@dimen/gap_xs" android:right="@dimen/gap_xs" />
+                </shape>
+            </item>
+            <item android:top="@dimen/sunk_band">
+                <shape android:shape="rectangle">
+                    <solid android:color="@color/track" />
+                    <corners android:radius="@dimen/radius_round" />
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+</selector>

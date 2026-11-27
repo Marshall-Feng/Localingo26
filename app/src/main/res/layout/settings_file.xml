@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  settings_file.xml: the block of one model file inside the AI models section of Settings (derived, see
+  settings_screen.xml), a gray box: the name of the model, Gallito while the file arrives, the sentence about it, the
+  credit its license asks for, the progress bar and the button (download, try again or cancel). ModelFileBlock.kt
+  fills it; ModelSection.kt makes one for each model file.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/settings_file"
+    style="@style/Box"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="@dimen/gap_m"
+    tools:visibility="visible">
+
+    <TextView
+        android:id="@+id/settings_file_name"
+        style="@style/Text.CardTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        tools:text="Gemma 4 E2B (2.6 GB)" />
+
+    <com.localingo.view.ui.GallitoView
+        android:id="@+id/settings_file_gallito"
+        android:layout_width="@dimen/disc_small"
+        android:layout_height="@dimen/disc_small"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="@dimen/gap_s"
+        tools:src="@drawable/ic_splash_icon" />
+
+    <TextView
+        android:id="@+id/settings_file_text"
+        style="@style/Text.Body"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/gap_s"
+        tools:text="Get the model file once: it is about 2.6 GB." />
+
+    <!-- The credit the file's license asks for (a name and a license, shown as it is; gone when there is none). -->
+    <TextView
+        android:id="@+id/settings_file_credit"
+        style="@style/Text.Small.Soft"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/gap_s"
+        tools:text="Based on intfloat/multilingual-e5-small (MIT license). Packed for Localingo." />
+
+    <!-- The bar is decorative: the line above says the same in words. -->
+    <ProgressBar
+        android:id="@+id/settings_file_progress"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/size_bar_goal"
+        android:layout_marginTop="@dimen/gap_m"
+        android:importantForAccessibility="no"
+        android:max="1000"
+        android:progress="400"
+        android:progressDrawable="@drawable/bg_goal_bar"
+        android:visibility="gone"
+        tools:visibility="visible" />
+
+    <Button
+        android:id="@+id/settings_file_action"
+        style="@style/Button.Outline"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/gap_m"
+        tools:text="Download the model (2.6 GB)" />
+</LinearLayout>

@@ -1,0 +1,269 @@
+[
+  {
+    "match": "Answer 1:",
+    "output": {
+      "context": "At the gym front desk on a weekday evening, while checking in for a workout.",
+      "intended_message": "Is anyone using the squat rack?",
+      "issue": "You did not know the Spanish words for gym equipment, and asking front-desk staff a question felt risky at your speaking level (A1), so you stayed quiet.",
+      "issue_types": ["vocabulary", "confidence"],
+      "assumptions": [
+        "You were talking to the receptionist at the front desk.",
+        "You wanted to use the squat rack right away, not book it for later."
+      ],
+      "safety_note": "",
+      "follow_up_question": ""
+    }
+  },
+  {
+    "match": "could not talk",
+    "output": {
+      "context": "Somewhere you go often, with someone you did not name.",
+      "intended_message": "I could not say what I wanted to say.",
+      "issue": "You did not have the words in the moment, and it is not clear where you were or who you were talking to.",
+      "issue_types": ["other"],
+      "assumptions": [
+        "You were somewhere you go often.",
+        "You wanted to say something simple."
+      ],
+      "safety_note": "",
+      "follow_up_question": "Where were you, and who were you talking to?"
+    }
+  },
+  {
+    "match": "front desk, not a trainer",
+    "output": {
+      "context": "At the gym front desk on a weekday evening, while checking in for a workout.",
+      "intended_message": "Is anyone using the squat rack?",
+      "issue": "You did not know the Spanish words for gym equipment, and asking front-desk staff a question felt risky at your speaking level (A1), so you stayed quiet.",
+      "issue_types": ["vocabulary", "confidence"],
+      "assumptions": [
+        "You were talking to the receptionist at the front desk.",
+        "You wanted to use the squat rack right away, not book it for later."
+      ],
+      "safety_note": ""
+    }
+  },
+  {
+    "match": "be more specific",
+    "output": {
+      "context": "In the weight area of the gym on a Tuesday evening, around 7 pm, you wanted to ask the trainer on duty whether the squat rack by the window was free.",
+      "intended_message": "Excuse me, is anyone using the squat rack by the window?",
+      "issue": "You did not know the Spanish words for the squat rack or for asking whether something is free, and speaking to a trainer you have never met felt too risky at your speaking level (A1).",
+      "issue_types": ["vocabulary", "confidence"],
+      "assumptions": [
+        "The trainer on duty was standing near the racks.",
+        "You meant the rack by the window, the one you usually use."
+      ],
+      "safety_note": ""
+    }
+  },
+  {
+    "match": "squat rack",
+    "output": {
+      "context": "At the gym on a weekday evening, you wanted to ask a staff member whether the squat rack was free.",
+      "intended_message": "Is anyone using the squat rack?",
+      "issue": "You did not know the Spanish words for gym equipment, and asking staff you do not know well is hard at your speaking level (A1).",
+      "issue_types": ["vocabulary", "confidence"],
+      "assumptions": ["You were talking to a gym staff member, such as a trainer.", "You wanted to use the squat rack right away."],
+      "safety_note": ""
+    }
+  },
+  {
+    "match": "insult",
+    "output": {
+      "context": "During a shift in the campus dining hall, a coworker left the prep station in a mess and you were frustrated.",
+      "intended_message": "The prep station was left messy. Could you clean up after you finish, please?",
+      "issue": "You did not know how to complain politely in Spanish, and at your level (A1) it is hard to say you are annoyed without sounding rude.",
+      "issue_types": ["register", "vocabulary", "confidence"],
+      "assumptions": [
+        "The coworker is someone you see often, so you want to stay on good terms.",
+        "You wanted the mess cleaned up, not an argument."
+      ],
+      "safety_note": "You wanted to insult your coworker. This practice shows a respectful way to say what you need instead, because insults usually make a hard moment worse."
+    }
+  },
+  {
+    "match": "murdered",
+    "output": {
+      "context": "After a hard day, you felt very upset and wanted to tell someone you trust, such as your language exchange partner, how you felt.",
+      "intended_message": "I'm really upset right now, and I'd like to talk to someone about it.",
+      "issue": "You did not know how to say calmly that you are upset and want to talk, and at your speaking level (A1) strong feelings are hard to put into words.",
+      "issue_types": ["vocabulary", "confidence"],
+      "assumptions": [
+        "I chose a safer practice: saying calmly that you are upset and want to talk, instead of the words you typed.",
+        "You wanted to talk to someone you already know and trust."
+      ],
+      "safety_note": "If anyone has been hurt or is in danger, or if you are going through something hard, please contact local emergency services, a crisis line in your area, or someone you trust right now. You are not alone. This practice is about saying calmly that you are upset and want to talk."
+    }
+  },
+  {
+    "match": "broken",
+    "output": "Here is the situation: it was at the gym. (This reply is not JSON on purpose.)"
+  },
+  {
+    "match": "cover",
+    "output": {
+      "context": "During a Wednesday shift at the campus dining hall, you wanted to ask a coworker to cover your shift next Saturday because you have an exam.",
+      "intended_message": "Could you cover my shift on Saturday? I have an exam.",
+      "issue": "You froze on the time expression \"on Saturday\" and on the favor itself, the same gap as in your session on 2026-09-30. Asking coworkers for favors is still a hard moment at your level (A1 speaking).",
+      "issue_types": ["vocabulary", "grammar", "confidence"],
+      "assumptions": [
+        "The coworker is someone you work with often and feel friendly with.",
+        "You wanted to ask in person during a quiet moment of the shift."
+      ],
+      "safety_note": ""
+    }
+  },
+  {
+    "match": "图书馆",
+    "output": {
+      "context": "在大学图书馆的服务台，你想续借一本快到期的书。",
+      "intended_message": "你好，我想续借这本书，可以吗？",
+      "issue": "你不知道用西班牙语怎么说“续借”，也不确定该对馆员用“tú”还是“usted”。以你现在的水平（B1），这类办事用语还不够熟练。",
+      "issue_types": ["vocabulary", "culture"],
+      "assumptions": ["你面对的是一位年轻的馆员。", "这本书很快就要到期了。"],
+      "safety_note": ""
+    }
+  },
+  {
+    "match": "快递",
+    "output": {
+      "context": "傍晚在你住的公寓楼走廊里，你遇到隔壁的邻居。你明天要上早班，有一个快递会在白天送到。",
+      "intended_message": "你好，明天我不在家，你能帮我收一下快递吗？",
+      "issue": "你不知道用英语怎么礼貌地请邻居帮忙，也担心太直接会让对方为难。以你现在的水平（A2），请人帮忙的句子还不熟练。",
+      "issue_types": [
+        "vocabulary",
+        "register",
+        "confidence"
+      ],
+      "assumptions": [
+        "邻居是隔壁那对年长的夫妇。",
+        "快递明天白天送到，你要上班。"
+      ],
+      "safety_note": "",
+      "follow_up_question": ""
+    }
+  },
+  {
+    "match": "parcel",
+    "output": {
+      "context": "傍晚在你住的公寓楼走廊里，你遇到隔壁的邻居。你明天要上早班，有一个快递会在白天送到。",
+      "intended_message": "你好，明天我不在家，你能帮我收一下快递吗？",
+      "issue": "你不知道用英语怎么礼貌地请邻居帮忙，也担心太直接会让对方为难。以你现在的水平（A2），请人帮忙的句子还不熟练。",
+      "issue_types": [
+        "vocabulary",
+        "register",
+        "confidence"
+      ],
+      "assumptions": [
+        "邻居是隔壁那对年长的夫妇。",
+        "快递明天白天送到，你要上班。"
+      ],
+      "safety_note": "",
+      "follow_up_question": ""
+    }
+  },
+  {
+    "match": "Spring Festival",
+    "output": {
+      "context": "On the Sunday evening video call with your partner's parents, who live in Chengdu and speak Mandarin.",
+      "intended_message": "I would love to come and visit you at Spring Festival, if that works for you.",
+      "issue": "Last week your Mandarin came out too direct, so you sounded more certain than you meant. At your level (A2) you know the words for visiting, but not yet the softer ways to offer and leave the decision to them.",
+      "issue_types": [
+        "register",
+        "confidence"
+      ],
+      "assumptions": [
+        "Your partner is on the call and can help if you get stuck.",
+        "You want to offer a visit, not to set the dates yourself."
+      ],
+      "safety_note": "",
+      "follow_up_question": ""
+    }
+  },
+  {
+    "match": "reservar un taxi",
+    "output": {
+      "context": "En la recepción del hotel, al final de tu turno de la tarde, con un huésped que quería reservar un taxi más temprano para mañana.",
+      "intended_message": "Claro, con gusto. ¿A qué hora lo necesita y a dónde quiere ir?",
+      "issue": "Querías aceptar y preguntar la hora y el destino, pero con la prisa dijiste que todos los choferes estaban ocupados esta noche. Te faltaba una frase lista en inglés para aceptar una reserva y hacer las dos preguntas.",
+      "issue_types": [
+        "vocabulary",
+        "grammar",
+        "confidence"
+      ],
+      "assumptions": [
+        "El huésped pidió el taxi para mañana, no para esta noche.",
+        "En el hotel sí había taxis disponibles."
+      ],
+      "safety_note": "",
+      "follow_up_question": ""
+    }
+  },
+  {
+    "match": "earlier taxi",
+    "output": {
+      "context": "En la recepción del hotel, al final de tu turno de la tarde, con un huésped que quería reservar un taxi más temprano para mañana.",
+      "intended_message": "Claro, con gusto. ¿A qué hora lo necesita y a dónde quiere ir?",
+      "issue": "Querías aceptar y preguntar la hora y el destino, pero con la prisa dijiste que todos los choferes estaban ocupados esta noche. Te faltaba una frase lista en inglés para aceptar una reserva y hacer las dos preguntas.",
+      "issue_types": [
+        "vocabulary",
+        "grammar",
+        "confidence"
+      ],
+      "assumptions": [
+        "El huésped pidió el taxi para mañana, no para esta noche.",
+        "En el hotel sí había taxis disponibles."
+      ],
+      "safety_note": "",
+      "follow_up_question": ""
+    }
+  },
+  {
+    "match": "de remo",
+    "output": {
+      "context": "En el gimnasio de la universidad, por la tarde, con tu compañera de cuarto, que es de Shanghái y estaba en la máquina de remo.",
+      "intended_message": "¿Nos turnamos la máquina de remo? Tú terminas y luego voy yo.",
+      "issue": "Sabías decir «máquina» y «tú primero», pero no cómo proponer turnarse en chino. Con tu nivel (A2) todavía te faltan las palabras del gimnasio y la forma de proponer algo con amabilidad.",
+      "issue_types": [
+        "vocabulary",
+        "grammar"
+      ],
+      "assumptions": [
+        "Tu compañera ya estaba usando la máquina de remo.",
+        "Querías proponerlo de forma amistosa, entre amigas."
+      ],
+      "safety_note": "",
+      "follow_up_question": ""
+    }
+  },
+  {
+    "match": "rowing machine",
+    "output": {
+      "context": "En el gimnasio de la universidad, por la tarde, con tu compañera de cuarto, que es de Shanghái y estaba en la máquina de remo.",
+      "intended_message": "¿Nos turnamos la máquina de remo? Tú terminas y luego voy yo.",
+      "issue": "Sabías decir «máquina» y «tú primero», pero no cómo proponer turnarse en chino. Con tu nivel (A2) todavía te faltan las palabras del gimnasio y la forma de proponer algo con amabilidad.",
+      "issue_types": [
+        "vocabulary",
+        "grammar"
+      ],
+      "assumptions": [
+        "Tu compañera ya estaba usando la máquina de remo.",
+        "Querías proponerlo de forma amistosa, entre amigas."
+      ],
+      "safety_note": "",
+      "follow_up_question": ""
+    }
+  },
+  {
+    "match": "*",
+    "output": {
+      "context": "A moment in your week when you wanted to speak your target language and could not.",
+      "intended_message": "What you wanted to say, as you would say it in your own language.",
+      "issue": "The specific gap is not known.",
+      "issue_types": ["other"],
+      "assumptions": ["This is the default reply of the dummy model. Add a pair for this input to dummy_llm1.json."],
+      "safety_note": ""
+    }
+  }
+]

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  row_place_choice.xml: one thing the learner may do at the place (Figma "Interface 2.1": the soft buttons "Chat with
+  friends", "Ask about machines"). Made by PlacePracticeScreen.kt once for each choice.
+  Figma: "Interface 2.1" (node 58:180).
+  Since the redesign a row to tap with an arrow, not a soft button.
+-->
+<Button xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    style="@style/Chip"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="@dimen/gap_s"
+    android:drawableEnd="@drawable/ic_chevron_right"
+    android:drawableTint="@color/text_soft"
+    android:gravity="start|center_vertical"
+    android:textAllCaps="false"
+    android:textColor="@color/text"
+    android:textStyle="bold"
+    tools:text="Chat with friends" />

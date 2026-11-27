@@ -1,0 +1,290 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  checkin_focus.xml: the page where the learner confirms what the first step understood, "Did I get it right?". Figma: "Interface 1.3.5 Choose focus" (node 153:2840), made clearer.
+  The header (step 2 of 4, Focus), Gallito small with his question in a bubble (ui_gallito_says), the safety note when
+  there is one (ui_safety_note), the line that says what changed after the learner's note, and a card with three labeled
+  rows, each with a small icon (what the learner wants to say first and biggest, where, what makes it hard; redesign
+  approved) and the guesses as chips (a tap opens "Not quite" with
+  that guess named). On a card too short for the page the guesses fold away. Under the card, the versions the learner turned down, folded. The buttons are
+  pinned under the page: "Yes, write my practice talk" (the learner's yes) and "Not quite", which opens the reason sheet in their place.
+  While the sheet is open the page is the sheet alone (focus_scroll is hidden), so a short card measures only the sheet.
+  FocusPage.kt fills it.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <com.localingo.view.ui.AppHeader
+        android:id="@+id/focus_header"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:caption="@string/checkin_caption"
+        app:done="1"
+        app:steps="4"
+        app:title="@string/checkin_title_focus" />
+
+    <ScrollView
+        android:id="@+id/focus_scroll"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <com.localingo.view.core.PagedColumn
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="@dimen/page_margin"
+            android:paddingBottom="@dimen/gap_s">
+
+            <!--
+              Gallito's ask leads into the card (page_lead) and is never alone on a page; on a card too short for the ask
+              and the first row together it is left out (value 2), since the title asks the same.
+            -->
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <tag
+                    android:id="@id/page_lead"
+                    android:value="2" />
+
+                <include
+                    android:id="@+id/focus_says"
+                    layout="@layout/ui_gallito_says" />
+            </FrameLayout>
+
+            <include
+                android:id="@+id/focus_note"
+                layout="@layout/ui_safety_note"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/gap_m" />
+
+            <TextView
+                android:id="@+id/focus_changed"
+                style="@style/Box"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/gap_m"
+                android:textAppearance="@style/Text.Small"
+                android:visibility="gone"
+                tools:text="Changed after your note: &quot;They speak English, with a little Spanish.&quot;"
+                tools:visibility="visible" />
+
+            <!--
+              What Gallito understood, one row each with a small icon: what the learner wants to say first and biggest,
+              then where, then what makes it hard.
+            -->
+            <com.localingo.view.core.PagedColumn
+                style="@style/Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/gap_s">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="@dimen/size_touch"
+                        android:layout_height="@dimen/size_touch"
+                        android:background="@drawable/bg_tag"
+                        android:importantForAccessibility="no"
+                        android:padding="@dimen/gap_m"
+                        android:src="@drawable/ic_record_voice_over"
+                        android:tint="@color/accent_strong" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/gap_m"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            style="@style/Text.Caption"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/checkin_focus_wanted"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/focus_wanted"
+                            style="@style/Text.CardTitle"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            tools:text="&quot;Is anyone using the squat rack?&quot;" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <View
+                    style="@style/Divider"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/border"
+                    android:layout_marginVertical="@dimen/gap_s" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="@dimen/size_touch"
+                        android:layout_height="@dimen/size_touch"
+                        android:background="@drawable/bg_tag"
+                        android:importantForAccessibility="no"
+                        android:padding="@dimen/gap_m"
+                        android:src="@drawable/ic_place"
+                        android:tint="@color/accent_strong" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/gap_m"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            style="@style/Text.Caption"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/checkin_focus_where"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/focus_context"
+                            style="@style/Text.Body"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            tools:text="At the gym front desk on a weekday evening." />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <View
+                    style="@style/Divider"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/border"
+                    android:layout_marginVertical="@dimen/gap_s" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="@dimen/size_touch"
+                        android:layout_height="@dimen/size_touch"
+                        android:background="@drawable/bg_tag"
+                        android:importantForAccessibility="no"
+                        android:padding="@dimen/gap_m"
+                        android:src="@drawable/ic_lightbulb"
+                        android:tint="@color/accent_strong" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/gap_m"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            style="@style/Text.Caption"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/checkin_focus_hard"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/focus_hard"
+                            style="@style/Text.Body"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            tools:text="You did not know the words for gym equipment." />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!--
+                  The guesses, as plain lines: "Not quite" offers each one as a quick reason (one way to say no). On a
+                  card too short for the page they fold away: "Not quite" still offers each of them, one tap away, so
+                  the page needs no chip "More"
+                -->
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <tag
+                        android:id="@id/fold_hide"
+                        android:value="1" />
+
+                    <LinearLayout
+                        android:id="@+id/focus_guesses_part"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <View
+                            style="@style/Divider"
+                            android:layout_width="match_parent"
+                            android:layout_height="@dimen/border"
+                            android:layout_marginVertical="@dimen/gap_s" />
+
+                        <TextView
+                            style="@style/Text.Caption"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/checkin_focus_guesses"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/focus_guesses"
+                            style="@style/Text.Body"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content" />
+                    </LinearLayout>
+                </FrameLayout>
+            </com.localingo.view.core.PagedColumn>
+
+            <include
+                android:id="@+id/focus_earlier"
+                layout="@layout/ui_turned_down" />
+        </com.localingo.view.core.PagedColumn>
+    </ScrollView>
+
+    <LinearLayout
+        style="@style/BottomBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <LinearLayout
+            android:id="@+id/focus_buttons"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <Button
+                android:id="@+id/focus_build"
+                style="@style/Button.Main"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/checkin_build" />
+
+            <Button
+                android:id="@+id/focus_not_quite"
+                style="@style/Button.Outline"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/gap_s"
+                android:text="@string/checkin_not_quite" />
+        </LinearLayout>
+
+        <com.localingo.view.checkin.ReasonPanel
+            android:id="@+id/focus_reason"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:visibility="gone" />
+    </LinearLayout>
+</LinearLayout>

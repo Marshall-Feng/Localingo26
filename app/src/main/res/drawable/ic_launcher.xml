@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ic_launcher.xml: the app's icon, an adaptive icon (Android 8 and later; the app needs 12): a cream background layer, Gallito's blue head as the foreground layer and a
+  monochrome layer that Android 13's themed icons use. The launcher masks it as it likes (a circle, a squircle) and animates the layers. The three layers have their colors
+  written out, and are the files with written-out colors that the color check allows, because a launcher icon is not themed by the app.
+-->
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@drawable/ic_launcher_background" />
+    <foreground android:drawable="@drawable/ic_launcher_foreground" />
+    <monochrome android:drawable="@drawable/ic_launcher_monochrome" />
+</adaptive-icon>

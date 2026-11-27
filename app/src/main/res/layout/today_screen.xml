@@ -1,0 +1,255 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  today_screen.xml: Today, the card of the living stage's home (the chosen design "C. Living stage"). Big
+  Gallito stands on the scene above the card, in the middle (he is marked here, android:tag "perch", and StageFrame.kt
+  lifts him out of the card onto the scene). The card holds, from top to bottom: Gallito's one line in a box; the weekday over the date; the week strip (the seven days of Figma's
+  "Primary Interface", flat: they open nothing); the real-use goal with its bar and the line that says how it grows
+  (flat too); then, at the bottom, the one main button for what comes next and at most two small shortcuts that show
+  only when they have something (a place, then the phrases due). On a card too short for all of it, the hint's room,
+  the week strip, the goal's line and the weekday fold away; the shortcuts never fold.
+  The gaps are the small ones (gap_m, and gap_s above the shortcuts), so the card fits a mid-size phone (411 x 914 dp)
+  without scrolling, with the hint's room kept. The column never scrolls: on a card too short
+  even after the folds (a very large text size) it turns pages (PagedColumn.kt). TodayScreen.kt fills it.
+-->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <com.localingo.view.core.PagedColumn
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="@dimen/page_margin"
+        android:paddingBottom="@dimen/gap_s"
+        android:paddingTop="@dimen/gap_s">
+
+        <!--
+          Gallito's words, at the top of the card: big Gallito stands in
+          the middle of the sky, between the Review key and the settings key, with no room beside him for a bubble. The
+          box is Gallito's speech bubble (gallito_bubble.xml, filled by TodayBubble.kt) as the card's first part; it
+          leads into the rest (page_lead), so it never stands alone on a page.
+        -->
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <tag
+                android:id="@id/page_lead"
+                android:value="1" />
+
+            <include
+                layout="@layout/gallito_bubble"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+        </FrameLayout>
+
+        <!-- The weekday over the date (Settings is the window's key over the sky, main_activity.xml) -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <!--
+                  The weekday folds fourth on a card too short for all of Today (the date under it stays), so the
+                  places stay on the first page in every language. The fold mark is on the frame around it.
+                -->
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <tag
+                        android:id="@id/fold_hide"
+                        android:value="4" />
+
+                    <TextView
+                        android:id="@+id/today_weekday"
+                        style="@style/Text.Small.Soft"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        tools:text="Thursday" />
+                </FrameLayout>
+
+                <TextView
+                    android:id="@+id/today_date"
+                    style="@style/Text.Title"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    tools:text="Nov 21" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!--
+          The seven days of this week (WeekStrip.kt: flat days, each with its own spoken description; not buttons). On a
+          card too short for all of Today it folds second, after the hint's room, so the shortcuts (the places, "Add a
+          place") stay on Today: they are its quick way to a place. The fold mark is on the frame around it.
+        -->
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/gap_m">
+
+            <tag
+                android:id="@id/fold_hide"
+                android:value="2" />
+
+            <com.localingo.view.ui.WeekStrip
+                android:id="@+id/today_week_strip"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+        </FrameLayout>
+
+        <!--
+          The real-use goal: flat text and a bar, not a button; the line under the bar
+          says how the goal grows. A screen reader reads its words as they are.
+        -->
+        <LinearLayout
+            android:id="@+id/today_goal_card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/gap_m"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <TextView
+                    style="@style/Text.Body"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/today_goal_title"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/today_goal_progress"
+                    style="@style/Text.Small.Soft"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    tools:text="1 of 3 this week" />
+            </LinearLayout>
+
+            <ProgressBar
+                android:id="@+id/today_goal_bar"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/size_bar_goal"
+                android:layout_marginTop="@dimen/gap_m"
+                android:importantForAccessibility="no"
+                android:max="3"
+                android:progress="1"
+                android:progressDrawable="@drawable/bg_goal_bar" />
+
+            <!--
+              The line that says how the goal grows folds third on a card too short for all of Today, after the hint's
+              room and the week strip, so the shortcuts (the places) stay on the first page. The fold mark is on the frame around it.
+            -->
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/gap_s">
+
+                <tag
+                    android:id="@id/fold_hide"
+                    android:value="3" />
+
+                <TextView
+                    android:id="@+id/today_goal_how"
+                    style="@style/Text.Caption"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/today_goal_how" />
+            </FrameLayout>
+        </LinearLayout>
+
+        <!--
+          The room Gallito's hint needs to peek out from behind the main key without covering the goal's words. On a
+          card too short for all of Today it folds first (the hint then stands beside the key, as it does where there is
+          no room); FoldingParts.kt reads the tag on the frame around it (a tag inside a Space is not read).
+        -->
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <tag
+                android:id="@id/fold_hide"
+                android:value="1" />
+
+            <Space
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/hint_room_today" />
+        </FrameLayout>
+
+        <!-- The room that is left, between the goal and the buttons at the bottom of the card -->
+        <Space
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+
+        <!-- Gallito: the tag "perch" has StageFrame.kt stand him on the scene, on the top edge of the card -->
+        <com.localingo.view.ui.GallitoView
+            android:id="@+id/today_gallito"
+            android:tag="perch"
+            android:layout_width="@dimen/disc_diary"
+            android:layout_height="@dimen/disc_diary"
+            tools:src="@drawable/ic_splash_icon" />
+
+        <!-- The one main button: what comes next (TodayScreen.kt names it and hides it when there is nothing) -->
+        <!-- The main key stays at the bottom of every page when the card turns pages (page_pin, PagedColumn.kt) -->
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <tag
+                android:id="@id/page_pin"
+                android:value="1" />
+
+            <Button
+                android:id="@+id/today_main"
+                style="@style/Button.Main"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/gap_s"
+                tools:text="@string/today_start_check_in" />
+        </FrameLayout>
+
+        <!--
+          The shortcuts: only the ones that have something (TodayScreen.kt adds them from row_icon_chip.xml), and "Add a
+          place" while the learner has none, with the line
+          that says what is wrong with a place name under them. They never fold: with Talk gone they are Today's quick
+          way to a place, so on a short card the hint's room and then the week strip fold first; when even that is not enough (a large text size), the
+          card turns pages with the main key pinned.
+        -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <com.localingo.view.ui.ChipRow
+                android:id="@+id/today_shortcuts"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/gap_s" />
+
+            <TextView
+                android:id="@+id/today_place_error"
+                style="@style/Text.Small"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/gap_xs"
+                android:textColor="@color/danger"
+                android:visibility="gone" />
+        </LinearLayout>
+    </com.localingo.view.core.PagedColumn>
+</ScrollView>

@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  checkin_ask_actions.xml: the bottom of the first page of the check-in (Figma "Interface 1.3.1 to 1.3.4",
+  node 97:12501): the speech pack offer, the line of what was heard, the microphone, the chip "Type instead". "Skip for today" is at the top right of the
+  page's header. AskPage.kt fills it; it is included by checkin_ask.xml.
+-->
+<merge xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <com.localingo.view.ui.SpeechPackBox
+        android:id="@+id/ask_pack"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/gap_l"
+        android:visibility="gone" />
+
+    <!--
+      The words heard, the microphone and "Type instead" stay at the bottom of every page when the card turns pages
+      (page_pin, PagedColumn.kt)
+    -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <tag
+            android:id="@id/page_pin"
+            android:value="1" />
+
+        <!-- The words heard so far, and why a hold gave nothing -->
+        <TextView
+            android:id="@+id/ask_heard"
+            style="@style/Text.Body"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/gap_l"
+            android:gravity="center_horizontal"
+            android:visibility="gone"
+            tools:text="Video call with my partner's parents" />
+
+        <com.localingo.view.ui.MicDock
+            android:id="@+id/ask_mic"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/gap_l" />
+
+        <!-- Type instead, and Something that worked: two chips side by side (they wrap on a narrow phone) -->
+        <com.localingo.view.ui.ChipRow
+            android:id="@+id/ask_choices"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="@dimen/gap_s">
+
+            <TextView
+                android:id="@+id/ask_type"
+                style="@style/Chip"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:drawablePadding="@dimen/gap_s"
+                android:drawableStart="@drawable/ic_keyboard"
+                android:drawableTint="@color/accent_strong"
+                android:paddingStart="@dimen/gap_m"
+                android:text="@string/checkin_type_instead"
+                android:textAppearance="@style/Text.Small"
+                android:textStyle="bold" />
+        </com.localingo.view.ui.ChipRow>
+    </LinearLayout>
+
+</merge>

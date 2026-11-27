@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  strings_settings.xml (Spanish): the translation of values/strings_settings.xml. The same names and the same
+  placeholders as the English file;
+  plurals have the quantities of the language. Names such as Localingo and Gallito are not translated. Written by the
+  build session; a native speaker's review is still to come.
+-->
+<resources>
+    <string name="settings_title">Ajustes</string>
+    <string name="settings_developer">Opciones de desarrollador</string>
+    <string name="settings_version">Localingo %1$s</string>
+    <string name="settings_version_description">Versión %1$s</string>
+    <string name="settings_languages">Idiomas</string>
+    <string name="settings_ui_language">Idioma de la app: %1$s</string>
+    <string name="settings_ui_language_title">Idioma de la app</string>
+    <string name="settings_ui_language_phone">Igual que el teléfono</string>
+    <string name="settings_goals">Metas</string>
+    <string name="settings_goal_add">Agregar una meta</string>
+    <string name="settings_goal_title">Tu meta, por ejemplo hablar con los padres de mi pareja</string>
+    <string name="settings_roles">Roles</string>
+    <string name="settings_role_add">Agregar un rol</string>
+    <string name="settings_role_title">Agregar un rol</string>
+    <string name="settings_role_hint">Rol, por ejemplo recepcionista</string>
+    <string name="settings_where_hint">¿Dónde? Por ejemplo, hotel (opcional)</string>
+    <string name="settings_role_at">%1$s, %2$s</string>
+    <string name="settings_reminder_title">Recordatorio diario</string>
+    <string name="settings_reminder_on">Recordatorio a las %1$s</string>
+    <string name="settings_reminder_none">Recordatorio: desactivado</string>
+    <string name="settings_reminder_off">Desactivar el recordatorio</string>
+    <string name="settings_reminder_why">Una nota breve a la hora que elijas. Android te pregunta primero si dejas que Localingo muestre notificaciones. Nunca muestra lo que escribiste.</string>
+    <string name="settings_reminder_blocked">Las notificaciones están desactivadas para Localingo. Actívalas en los ajustes del teléfono para recibir el recordatorio.</string>
+    <string name="settings_quiet_title">Modo silencioso</string>
+    <string name="settings_quiet_description">Sin micrófono y nada se reproduce solo cuando empiezas una práctica.</string>
+    <string name="settings_vibration_title">Vibración</string>
+    <string name="settings_vibration_description">Vibraciones cortas cuando respondes. También se aplica el ajuste de respuesta táctil de tu teléfono.</string>
+    <string name="settings_hear_slower_title">Escuchar más despacio</string>
+    <string name="settings_hear_slower_description">Escuchar dice las frases a tres cuartos de la velocidad.</string>
+    <string name="settings_places_on">%1$s: activado</string>
+    <string name="settings_places_off">%1$s: desactivado</string>
+    <string name="settings_error_missing">Escribe algo ahí.</string>
+    <string name="settings_error_too_long_name">Usa 40 letras o menos.</string>
+    <string name="settings_error_bad_name">Usa solo letras. Se permiten espacios y - ( ) \' .</string>
+    <string name="settings_error_too_long_goal">Usa 120 caracteres o menos.</string>
+    <string name="settings_error_bad_goal">Evita los signos # { } &lt; &gt; y el acento grave.</string>
+
+    <!-- The AI models section: the models on this phone, the switches for the internet. -->
+    <string name="settings_internet_title">Usar internet</string>
+    <string name="settings_internet_description">Permite las descargas que tú pides y el escritor en línea que elijas. Mientras esté desactivado, la app usa solo modelos de este teléfono.</string>
+    <string name="settings_mobile_title">Permitir datos móviles</string>
+    <string name="settings_mobile_description">Sin esto, una descarga espera a tener Wi-Fi.</string>
+    <string name="settings_file_present">%1$s está en este teléfono (%5$d MB). Puedes eliminarlo en Mis datos.</string>
+    <string name="settings_file_offer_wifi">Obtén el archivo del modelo una sola vez: pesa unos %3$s, viene de %4$s y se descarga por Wi-Fi. No se envía nada de lo que escribes o dices.</string>
+    <string name="settings_file_offer_mobile">Obtén el archivo del modelo una sola vez: pesa unos %3$s y viene de %4$s. Puede usar datos móviles. No se envía nada de lo que escribes o dices.</string>
+    <string name="settings_file_download">Descargar el modelo (%3$s)</string>
+    <string name="settings_file_cable">Para obtener el archivo del modelo sin internet, copia %2$s con un cable a la carpeta Android/data/com.localingo/files/models de este teléfono. O activa \"Usar internet\" abajo para descargarlo (unos %3$s).</string>
+    <string name="settings_file_running">Descargando el modelo: %1$s de %2$s</string>
+    <string name="settings_file_waiting">Esperando Wi-Fi. La descarga continúa sola cuando el teléfono tenga.</string>
+    <string name="settings_file_checking">Comprobando el archivo...</string>
+    <string name="settings_file_cancel">Cancelar la descarga</string>
+    <string name="settings_file_retry">Intentar otra vez</string>
+    <string name="settings_file_failed_space">No hay suficiente espacio libre en este teléfono para el modelo (unos %3$s).</string>
+    <string name="settings_file_failed_connection">El teléfono no pudo conectarse con %4$s. Revisa la conexión e inténtalo de nuevo.</string>
+    <string name="settings_file_failed_bad">El archivo que llegó no era el correcto, así que se eliminó. Inténtalo de nuevo.</string>
+    <string name="settings_file_failed">La descarga no funcionó. Inténtalo de nuevo.</string>
+    <string name="settings_models_note">El modelo pequeño y los modelos de lenguaje que descargas funcionan en este teléfono. Un escritor en línea es una opción que eliges tú; mira su nota de privacidad al configurarlo.</string>
+    <string name="settings_file_reason">%1$s: %2$s</string>
+    <string name="settings_file_name">%1$s (%2$s)</string>
+    <string name="settings_writer_title">Escritor</string>
+    <string name="settings_writer_none">Ninguno elegido</string>
+    <string name="settings_step_understand">Comprensión</string>
+    <string name="settings_step_conversation">Conversación</string>
+    <string name="settings_step_translate">Traducción</string>
+    <string name="settings_step_profile_update">Actualización del perfil</string>
+    <string name="settings_step_phrase_set">Conjuntos de frases</string>
+    <string name="settings_step_own">%1$s (elección propia)</string>
+    <string name="settings_step_follows">Igual que el escritor</string>
+    <string name="settings_step_nothing">No está listo</string>
+    <string name="settings_choice_with_reason">%1$s - %2$s</string>
+    <string name="settings_reason_needs_key">necesita tu clave gratuita</string>
+    <string name="settings_reason_not_downloaded">todavía no descargado</string>
+    <string name="settings_reason_memory">este teléfono tiene muy poca memoria</string>
+    <string name="settings_reason_no_address">todavía no se puede descargar</string>
+    <string name="settings_reason_not_checked">todavía no comprobado</string>
+    <string name="settings_reason_no_runtime">esta app no puede ejecutarlo en el teléfono</string>
+    <string name="settings_small_title">Primero el modelo pequeño</string>
+    <string name="settings_small_description">El modelo pequeño de este teléfono lee primero tus palabras. El escritor toma el relevo cuando no está seguro o las palabras requieren cuidado.</string>
+    <string name="settings_key_connected">Clave conectada</string>
+    <string name="settings_key_test">Clave de prueba de esta compilación (vuelve en el próximo inicio)</string>
+    <string name="settings_key_none">Sin clave: toca para conectar</string>
+    <string name="settings_key_forget">¿Olvidar tu clave de %1$s? Se elimina de este teléfono.</string>
+    <string name="settings_key_forget_yes">Olvidar</string>
+    <string name="settings_setup_button">Configurar a Gallito</string>
+    <!-- The tiles of "How Gallito thinks": the titles of their pages and the lines under the tiles. -->
+    <string name="settings_models_steps">Cada paso</string>
+    <string name="settings_models_keys">Claves en línea</string>
+    <string name="settings_models_files">Archivos de modelos</string>
+    <plurals name="settings_steps_own_count">
+        <item quantity="one">%1$d paso con su propio modelo</item>
+        <item quantity="other">%1$d pasos con su propio modelo</item>
+    </plurals>
+    <string name="settings_keys_none">Aún no hay clave</string>
+    <string name="settings_files_present">%1$d de %2$d en este teléfono</string>
+    <string name="settings_switch_on">Activado</string>
+    <string name="settings_switch_off">Desactivado</string>
+    <string name="settings_group_lists">Metas y roles</string>
+    <string name="settings_group_models">Cómo piensa Gallito</string>
+    <string name="settings_group_preferences">Recordatorio y sonido</string>
+    <string name="settings_group_languages_line">%1$s, aprendiendo %2$s</string>
+    <string name="settings_group_lists_line">%1$s, %2$s</string>
+    <string name="settings_group_reminder_on">Recordatorio diario a las %1$s</string>
+    <string name="settings_group_reminder_off">Sin recordatorio diario</string>
+    <plurals name="settings_goals_count">
+        <item quantity="one">%1$d meta</item>
+        <item quantity="other">%1$d metas</item>
+    </plurals>
+    <plurals name="settings_roles_count">
+        <item quantity="one">%1$d rol</item>
+        <item quantity="other">%1$d roles</item>
+    </plurals>
+    <string name="settings_goal_remove_question">¿Quitar esta meta?</string>
+    <string name="settings_role_remove_question">¿Quitar este rol?</string>
+    <string name="settings_remove_yes">Quitar</string>
+    <string name="settings_group_look">Aspecto</string>
+    <string name="theme_clay">Arcilla</string>
+    <string name="theme_night">Noche</string>
+    <string name="theme_galaxy">Galaxia</string>
+    <string name="theme_comic">Cómic</string>
+    <string name="theme_notebook">Cuaderno</string>
+    <string name="theme_match_phone">Igual que el teléfono</string>
+    <string name="theme_match_phone_line">Arcilla cuando el teléfono está claro, Noche cuando está oscuro</string>
+    <!-- The switch on Look for the keyword colors: the phrases to notice, the words of the
+         language being learned and the buttons Gallito names. Title only, no line under it. -->
+    <string name="look_highlights">Resaltar palabras clave</string>
+    <!-- The tiles of Languages: the words under the language practiced now, and that tile's line. -->
+    <string name="settings_practicing_now">Practicando ahora</string>
+    <string name="settings_learning_more">%1$s y %2$d más</string>
+</resources>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ui_pager.xml: the keys that turn pages, for a card too short for its page (PagedColumn.kt) and for a long list opened
+  with "See all" (FoldingList.kt): a round key back, "Page 1 of 3", a round key on. A key that leads
+  nowhere is off. Figma: derived (the round keys of the header).
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="@dimen/gap_s"
+    android:gravity="center_vertical"
+    android:orientation="horizontal">
+
+    <ImageButton
+        android:id="@+id/pager_previous"
+        style="@style/RoundButton"
+        android:layout_width="@dimen/size_touch"
+        android:layout_height="@dimen/size_touch"
+        android:contentDescription="@string/ui_page_previous"
+        android:scaleX="-1"
+        android:src="@drawable/ic_chevron_right" />
+
+    <TextView
+        android:id="@+id/pager_line"
+        style="@style/Text.Small.Soft"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:accessibilityLiveRegion="polite"
+        android:gravity="center" />
+
+    <ImageButton
+        android:id="@+id/pager_next"
+        style="@style/RoundButton"
+        android:layout_width="@dimen/size_touch"
+        android:layout_height="@dimen/size_touch"
+        android:contentDescription="@string/ui_page_next"
+        android:src="@drawable/ic_chevron_right" />
+</LinearLayout>

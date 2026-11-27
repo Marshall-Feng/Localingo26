@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  strings_onboarding.xml: the words of the first launch: the welcome, the languages page and the goals page. The
+  language
+  names of the chips are data: the table's English names are what is saved in the profile and read by the model, so that
+  array is
+  not translated (the chips show the names in the app language, LanguageNames.kt). The goal chips are the learner's own
+  words: the
+  text of the chip the learner taps is saved as the goal, so they are translated with the rest and saved as shown.
+-->
+<resources>
+    <!-- Welcome. -->
+    <string name="onboarding_welcome_title">Welcome to Localingo</string>
+    <string name="onboarding_welcome_body">Localingo learns the places you go and the things you could not say, then makes short practice conversations that fit your real week.</string>
+    <string name="onboarding_privacy">What you write and say stays on this phone, unless you choose an online writer.</string>
+    <string name="onboarding_start">Get started</string>
+
+    <!-- Buttons of the pages. -->
+    <string name="onboarding_next">Next</string>
+    <string name="onboarding_back">Back</string>
+    <string name="onboarding_finish">Finish</string>
+
+    <!-- Languages. -->
+    <string name="onboarding_languages_title">Your languages</string>
+    <string name="onboarding_own_label">I speak</string>
+    <string name="onboarding_target_label">I am learning</string>
+
+    <!-- What is wrong with a text, in plain words. -->
+    <string name="onboarding_error_target_missing">Please say which language you are learning.</string>
+    <string name="onboarding_error_already_learned">You already learn this language.</string>
+    <string name="onboarding_error_missing">Please write something here.</string>
+    <string name="onboarding_error_too_long_name">Please use 40 letters or fewer.</string>
+    <string name="onboarding_error_bad_name">Please use letters only. Spaces and - ( ) \' . are fine.</string>
+    <string name="onboarding_error_too_long_goal">Please use 120 characters or fewer.</string>
+    <string name="onboarding_error_bad_goal">Please leave out the marks # { } &lt; &gt; and the backtick.</string>
+
+    <!-- The title of the language page when one more language is added. -->
+    <string name="addlanguage_title">Add a language</string>
+
+    <!--
+      The languages offered as chips, for both "I speak" and "I am learning": English, Spanish and Chinese, the only
+      languages of this version. These are the
+      English names of the languages of the table, which are what is saved and read by the model: they are not
+      translated (the chips show them in the app language, LanguageNames.kt).
+    -->
+    <string-array name="onboarding_languages" translatable="false">
+        <item>English</item>
+        <item>Spanish</item>
+        <item>Chinese</item>
+    </string-array>
+
+    <!-- Goals and roles. -->
+    <string name="onboarding_goals_title">What do you want to do?</string>
+    <string name="onboarding_goals_hint">Pick any that fit, or write your own.</string>
+    <string name="onboarding_goal_own_hint">For example talk with my partner\'s parents</string>
+    <string name="onboarding_goal_add">Add</string>
+    <string name="onboarding_role_title">Your role (optional)</string>
+    <string name="onboarding_role_hint">For example front desk staff</string>
+    <string name="onboarding_where_hint">Where? For example hotel</string>
+
+    <!-- The goals offered as chips. The text of the chip is saved as the goal. -->
+    <string-array name="onboarding_goals">
+        <item>Talk with family</item>
+        <item>Campus life</item>
+        <item>Work</item>
+        <item>Travel</item>
+        <item>Everyday errands</item>
+    </string-array>
+    <!-- Common roles, as chips over the role box (first launch and Settings): a tap chooses or adds the role at once. -->
+    <string-array name="role_choices">
+        <item>student</item>
+        <item>front desk staff</item>
+        <item>nurse</item>
+        <item>cook</item>
+        <item>office worker</item>
+        <item>driver</item>
+        <item>teacher</item>
+    </string-array>
+</resources>

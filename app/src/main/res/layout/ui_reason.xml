@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ui_reason.xml: the inside of the ReasonPanel component, the sheet that opens when the learner says "Not quite" (or
+  taps a guess that is wrong): "What should change?", a line that says Gallito will not repeat this version, quick
+  reasons as chips (a tap puts its words in the box, where the learner may change them), the box, and the buttons that
+  send the reason, ask again without one, or cancel. Shared by the pages of the situation, the talk and a place's set.
+  The later quick reasons (on "Did I get it right?" the guesses) stand in a part of their own, marked fold_hide: on a
+  card too short for the whole sheet they are left out.
+  Figma: derived from "Interface 1.3.5" (node 153:2840).
+-->
+<merge xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:orientation="vertical"
+    tools:parentTag="android.widget.LinearLayout">
+
+    <TextView
+        style="@style/Text.Title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/checkin_reason_title" />
+
+    <TextView
+        style="@style/Text.Small.Soft"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/gap_xs"
+        android:text="@string/checkin_reason_line" />
+
+    <com.localingo.view.ui.ChipRow
+        android:id="@+id/reason_chips"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/gap_s" />
+    <FrameLayout
+        android:id="@+id/reason_later_part"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/gap_s"
+        android:visibility="gone">
+        <tag
+            android:id="@id/fold_hide"
+            android:value="1" />
+        <com.localingo.view.ui.ChipRow
+            android:id="@+id/reason_later_chips"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+    </FrameLayout>
+
+    <EditText
+        android:id="@+id/reason_box"
+        style="@style/Field"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/gap_s"
+        android:gravity="top|start"
+        android:hint="@string/checkin_reason_hint"
+        android:inputType="textMultiLine|textCapSentences"
+        android:maxLines="4" />
+
+    <Button
+        android:id="@+id/reason_send"
+        style="@style/Button.Main"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/gap_m"
+        android:text="@string/checkin_reason_send" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/reason_again"
+            style="@style/Button.Quiet"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/checkin_just_again" />
+
+        <Button
+            android:id="@+id/reason_cancel"
+            style="@style/Button.Quiet"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/checkin_cancel" />
+    </LinearLayout>
+</merge>

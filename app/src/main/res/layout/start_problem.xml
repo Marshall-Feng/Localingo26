@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  start_problem.xml: the screen shown instead of the app when a saved file cannot be read. There is no Figma frame: it
+  is derived from the check-in's message page (Gallito sad in his disc, a card,
+  buttons). It says which file in plain words and offers two choices: close the app, or start fresh (the file is kept
+  aside, not deleted). The outer layout has no padding of its own, because
+  MainActivity pads it by the system bars (which replaces any padding it has); the inner one carries the page margin.
+-->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center_vertical"
+        android:orientation="vertical"
+        android:padding="@dimen/page_margin">
+
+        <!-- Gallito is sad, because the app's own file cannot be read (never cries: the learner may be worried) -->
+        <com.localingo.view.ui.GallitoView
+            android:id="@+id/problem_gallito"
+            android:layout_width="@dimen/disc_diary"
+            android:layout_height="@dimen/disc_diary"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginBottom="@dimen/gap_l"
+            tools:src="@drawable/ic_splash_icon" />
+
+        <LinearLayout
+            style="@style/Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <TextView
+                android:id="@+id/problem_title"
+                style="@style/Text.CardTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                tools:text="Localingo could not read profile.json." />
+
+            <TextView
+                style="@style/Text.Body"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/gap_s"
+                android:text="@string/start_problem_body" />
+        </LinearLayout>
+
+        <!-- Close is the main button, the safe choice; Start fresh puts the saved file aside (the chosen design) -->
+        <Button
+            android:id="@+id/problem_close"
+            style="@style/Button.Main"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/gap_xl"
+            android:text="@string/start_problem_close" />
+
+        <Button
+            android:id="@+id/problem_fresh"
+            style="@style/Button.Outline"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/gap_s"
+            android:text="@string/start_problem_fresh" />
+    </LinearLayout>
+</FrameLayout>

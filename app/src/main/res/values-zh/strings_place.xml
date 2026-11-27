@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  strings_place.xml (Simplified Chinese): the translation of values/strings_place.xml. The same names and the same
+  placeholders as the English file;
+  plurals have the quantities of the language. Names such as Localingo and Gallito are not translated. Written by the
+  build session; a native speaker's review is still to come.
+-->
+<resources>
+    <string name="place_settings_caption">设置</string>
+    <string name="place_practice_caption">练习组</string>
+    <string name="place_save_title">保存地点</string>
+    <string name="place_save_description">记住你在哪里练习，让卡片适合那个地点。</string>
+    <string name="place_exact_line">只使用地点的类型，从不使用你的精确位置。</string>
+    <string name="place_add_chip">+ 添加地点</string>
+    <string name="place_practice_label">练习</string>
+    <string name="place_translation">翻译</string>
+    <string name="place_likely_reply">可能的回答</string>
+    <string name="place_position">%1$d / %2$d</string>
+    <string name="place_profile_title">地点档案</string>
+    <string name="place_notify_off">这部手机上的通知已关闭。练习仍会显示在“今天”中。</string>
+    <!-- The app's own question before the phone asks for notifications (when the switch is turned on). -->
+    <string name="place_notify_title">练习准备好时提醒你？</string>
+    <string name="place_notify_body">某个地点的短语准备好时，Gallito 可以提醒你。接下来手机会询问你。提醒中不会显示你写的内容或你在哪里。</string>
+    <string name="place_notify_continue">继续</string>
+    <string name="place_notify_not_now">以后再说</string>
+    <!-- The list of the learner's places (a tap pauses one; a paused one is marked and its spoken name says "Paused"). -->
+    <string name="place_yours_title">你的地点</string>
+    <string name="place_yours_line">点一个地点即可在那里暂停练习。</string>
+    <string name="place_paused">已暂停</string>
+    <string name="place_add_title">添加地点类型</string>
+    <string name="place_add">添加</string>
+    <!-- The question of "Add a place" (Today, the place profile): its title and its line. -->
+    <string name="place_add_question_title">你常去哪里？</string>
+    <string name="place_add_question_line">地点的类型，比如健身房或办公室。不要写地址。</string>
+    <string name="place_add_error_missing">请写一种地点类型。</string>
+    <string name="place_add_error_long">请使用不超过 40 个字符。</string>
+    <string name="place_add_error_bad">请只使用文字，不要使用数字或地址。</string>
+    <string name="place_see">查看并删除地点</string>
+    <string name="place_at">在 %1$s 吗？</string>
+    <string name="place_fits">今天哪个合适？</string>
+    <string name="place_general">在那里可以说的话</string>
+    <string name="place_not_today">今天不了</string>
+    <!-- The quiet key under a place's choices: opens the place profile. -->
+    <string name="place_change_places">更改你的地点</string>
+    <string name="place_stop">停止</string>
+    <string name="place_try_again">重试</string>
+    <string name="place_pronunciation">读法：%1$s</string>
+    <string name="place_hear">听一听</string>
+    <string name="place_hear_none">你的手机上没有该语言的离线语音</string>
+    <string name="place_hear_starting">正在准备语音</string>
+    <string name="place_rehearse_hint">默默练习：输入你会说的话</string>
+    <string name="place_rehearse_send">检查</string>
+    <string name="place_tip_same">这样说就对了。</string>
+    <string name="place_tip_close">很接近。你也可以说：%1$s</string>
+    <string name="place_tip_other">一种说法：%1$s</string>
+    <string name="place_skip">跳过</string>
+    <!-- The main key of one phrase at a place: it keeps the phrase (it goes to Review); on the last phrase it also ends the visit. -->
+    <string name="place_keep_it">保留</string>
+    <string name="place_keep_finish">保留并完成</string>
+    <plurals name="place_end_kept">
+        <item quantity="other">已保留 %1$d 条短语</item>
+    </plurals>
+    <string name="place_end_none">没有保留任何短语。</string>
+    <string name="place_new_set">换一组</string>
+    <string name="place_done">完成</string>
+    <!-- Under "Kept N phrases" at the end of a visit: where they went. -->
+    <string name="place_end_review">它们已在\"复习\"中。</string>
+    <string name="place_dev_heading">到达某个地点</string>
+    <string name="place_dev_none">个人资料里没有地点。</string>
+    <string name="place_dev_result_offered">已提供练习（一条通知）。</string>
+    <string name="place_dev_result_switch_off">地点档案已关闭。</string>
+    <string name="place_dev_result_unknown">该地点不在个人资料中。</string>
+    <string name="place_dev_result_paused">该地点已暂停。</string>
+    <string name="place_dev_result_today">今天已在那里提供过练习。</string>
+    <string name="place_dev_result_notifications">手机不允许显示通知。</string>
+    <string name="talk_places">在某个地点的短语</string>
+    <string name="place_busy_title">Gallito 正在为 %1$s 写短语</string>
+    <string name="place_practice_these">练习这些</string>
+    <string name="place_different">换一组</string>
+    <string name="place_quick_not_here">不适合这个地方</string>
+    <plurals name="place_overview_title">
+        <item quantity="other">这里有 %1$d 个适合 %2$s 的短语。练习这些吗？</item>
+    </plurals>
+    <!-- Add a place: the box's placeholder. -->
+    <string name="place_add_hint">例如：健身房</string>
+    <!-- Common places, as chips over the add-a-place box: a tap adds the place at once. -->
+    <string-array name="place_choices">
+        <item>健身房</item>
+        <item>办公室</item>
+        <item>咖啡馆</item>
+        <item>超市</item>
+        <item>学校</item>
+        <item>酒店</item>
+        <item>诊所</item>
+        <item>公交站</item>
+    </string-array>
+</resources>

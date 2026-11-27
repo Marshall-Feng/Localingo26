@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  review_round_screen.xml: a round of the spaced review. There is no Figma frame: it is derived from the practice card
+  (Figma "Interface 2.3") and the practice result. The header ("Review / Review", the
+  card count and a bar of the round), Gallito in his disc, and one of three parts: the card before Show (what the phrase
+  means, what it is used for, where it came from, the box to type it first, and
+  Show), the card after Show (what was typed, the phrase, its labels and tip, how to say it, Hear it, Again and Got it)
+  and the summary of the round (Another round and Done).
+  ReviewRoundScreen.kt shows the part the state names.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <com.localingo.view.ui.AppHeader
+        android:id="@+id/round_bar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:caption="@string/tab_review"
+        app:done="3"
+        app:step="@string/round_position_example"
+        app:steps="10"
+        app:title="@string/round_title" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <com.localingo.view.core.PagedColumn
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="@dimen/page_margin"
+            android:paddingBottom="@dimen/gap_l">
+
+            <include layout="@layout/review_round_card" />
+
+            <include layout="@layout/review_round_summary" />
+        </com.localingo.view.core.PagedColumn>
+    </ScrollView>
+</LinearLayout>

@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  checkin_ask.xml: the first page of the check-in. Figma: "Interface 1.3.1 to 1.3.4 Check-in ask 1 and 2 (idle,
+  listening)" (nodes 97:12501, 153:2813, 153:2822, 153:2831). The header
+  ("Daily check-in / What's coming up?" with its bar of named steps), Gallito's question and an example in a speech
+  bubble over his disc, what the learner said before as a pale bubble (when there is something), the microphone with
+  its words and the chip "Type instead". "Skip for today" is at the
+  top right of the header. On a card too short for the page, the suggestions and then the example fold into the chip
+  "More", which opens them in a sheet. The box to type in and the
+  suggestions take their places in the card when the state asks for them. While no
+  model can run the first step, the setup card (ui_setup_card) takes the place of the microphone and the box. AskPage.kt
+  shows the parts the state needs.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <com.localingo.view.ui.AppHeader
+        android:id="@+id/ask_header"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:caption="@string/checkin_caption"
+        app:done="0"
+        app:steps="4"
+        app:title="@string/checkin_title_ask" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true">
+
+        <com.localingo.view.core.PagedColumn
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="@dimen/page_margin"
+            android:paddingBottom="@dimen/gap_s">
+
+            <!--
+              Gallito's question: a speech bubble. Its small tail (bg_bubble_tail) is hidden on the living stage, where
+              he stands on the top edge of the card and not under the bubble.
+            -->
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/gap_s"
+                android:paddingBottom="@dimen/gap_xs">
+
+                <LinearLayout
+                    style="@style/Card.Roomy"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/gap_s">
+
+                    <TextView
+                        android:id="@+id/ask_question"
+                        style="@style/Text.Question"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        tools:text="Anything coming up this week where you'll speak Spanish?" />
+
+                    <!--
+                      An example the learner can tap. On a card too short for the page it folds into "More", after the
+                      suggestions
+                    -->
+                    <FrameLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+
+                        <tag
+                            android:id="@id/fold_more"
+                            android:value="2" />
+
+                        <LinearLayout
+                            android:id="@+id/ask_example_box"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical">
+
+                            <View
+                                style="@style/Divider"
+                                android:layout_width="match_parent"
+                                android:layout_height="@dimen/border"
+                                android:layout_marginVertical="@dimen/gap_m" />
+
+                            <TextView
+                                style="@style/Text.Caption"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="@string/checkin_example"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/ask_example"
+                                style="@style/Text.Body"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="@dimen/gap_s"
+                                tools:text="Video call with my partner's parents on Sunday." />
+                        </LinearLayout>
+                    </FrameLayout>
+                </LinearLayout>
+
+                <View
+                    android:layout_width="@dimen/gap_l"
+                    android:layout_height="@dimen/gap_l"
+                    android:layout_gravity="bottom|center_horizontal"
+                    android:background="@drawable/bg_bubble_tail"
+                    android:elevation="@dimen/card_elevation"
+                    android:importantForAccessibility="no"
+                    android:rotation="45"
+                    android:visibility="gone" />
+            </FrameLayout>
+
+            <!-- Gallito: the tag "perch" has StageFrame.kt stand him on the top edge of the card -->
+            <com.localingo.view.ui.GallitoView
+                android:id="@+id/ask_gallito"
+                android:tag="perch"
+                android:layout_width="@dimen/disc_page"
+                android:layout_height="@dimen/disc_page"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="@dimen/gap_xs"
+                tools:src="@drawable/ic_splash_icon" />
+
+            <!-- What the learner said before, when there is something -->
+            <TextView
+                android:id="@+id/ask_bubble"
+                style="@style/Text.Body"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="end"
+                android:layout_marginStart="@dimen/gap_xxl"
+                android:layout_marginTop="@dimen/gap_m"
+                android:background="@drawable/bg_bubble_learner"
+                android:padding="@dimen/gap_l"
+                android:textColor="@color/text"
+                android:visibility="gone"
+                tools:text="Video call with my partner's parents on Sunday"
+                tools:visibility="visible" />
+
+            <TextView
+                android:id="@+id/ask_demo_note"
+                style="@style/Text.Caption"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/gap_s"
+                android:text="@string/checkin_demo_note"
+                android:visibility="gone" />
+
+            <!--
+              The suggestions of the profile, as chips. On a card too short for the page they fold into "More" first,
+              and the chip "More" shows under the question
+            -->
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <tag
+                    android:id="@id/fold_more"
+                    android:value="1" />
+
+                <com.localingo.view.ui.ChipRow
+                    android:id="@+id/ask_chips"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/gap_m"
+                    android:visibility="gone" />
+            </FrameLayout>
+
+            <include layout="@layout/ui_more_key" />
+
+            <!-- The box to type in, and its button -->
+            <!-- The box and Send stay at the bottom of every page when the card turns pages (page_pin) -->
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <tag
+                    android:id="@id/page_pin"
+                    android:value="1" />
+
+                <!---->
+                <LinearLayout
+                    android:id="@+id/ask_typing"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/gap_m"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:visibility="gone">
+
+                    <EditText
+                        android:id="@+id/ask_box"
+                        style="@style/Field"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="top|start"
+                        android:hint="@string/checkin_box_hint"
+                        android:inputType="textMultiLine|textCapSentences"
+                        android:maxLines="4" />
+
+                    <ImageButton
+                        android:id="@+id/ask_send"
+                        android:layout_width="@dimen/size_button"
+                        android:layout_height="@dimen/size_button"
+                        android:layout_marginStart="@dimen/gap_s"
+                        android:background="@drawable/bg_button_main"
+                        android:contentDescription="@string/checkin_send"
+                        android:src="@drawable/ic_send"
+                        android:tint="@color/on_accent" />
+                </LinearLayout>
+            </FrameLayout>
+
+            <!-- No model can run the first step yet: the setup is offered before the learner speaks -->
+            <include
+                android:id="@+id/ask_setup"
+                layout="@layout/ui_setup_card" />
+
+            <include layout="@layout/checkin_ask_actions" />
+        </com.localingo.view.core.PagedColumn>
+    </ScrollView>
+</LinearLayout>

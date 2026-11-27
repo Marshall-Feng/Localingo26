@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ic_download.xml: the Material icon "download", Outlined style, copied from Google's Material Icons (Apache License 2.0), file images/material/icons/materialiconsoutlined/download/outline_download_24.xml of Android Studio's
+  plugins/android/lib/android.jar. Tinted with a color name; a screen that needs another color tints it where it is used.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24"
+    android:tint="@color/text">
+  <path
+      android:fillColor="@android:color/white"
+      android:pathData="M19,9h-4L15,3L9,3v6L5,9l7,7 7,-7zM11,11L11,5h2v6h1.17L12,13.17 9.83,11L11,11zM5,18h14v2L5,20z"/>
+</vector>

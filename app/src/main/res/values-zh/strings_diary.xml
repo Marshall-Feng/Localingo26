@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  strings_diary.xml (Simplified Chinese): the translation of values/strings_diary.xml. The same names and the same
+  placeholders as the English file. Written by the build session; a native
+  speaker's review is still to come.
+-->
+<resources>
+    <!-- Settings: the row that opens My data. -->
+    <string name="diary_saved">Localingo 保存的内容</string>
+
+    <!-- Where an open check-in's run is (RunWords.kt): a short tag. -->
+    <string name="diary_state_waiting">等你确认</string>
+    <string name="diary_state_working">处理中</string>
+    <string name="diary_state_retry">需要重试</string>
+    <string name="diary_state_paused">已暂停</string>
+</resources>

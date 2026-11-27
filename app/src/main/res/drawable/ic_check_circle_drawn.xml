@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ic_check_circle_drawn.xml: Notebook's check in a filled circle, drawn by hand for Localingo: an uneven round blot with a
+  pen tick left open inside it (the two shapes are filled "even-odd", so the tick is a hole). Tinted with a color name
+  like the clean one (ic_check_circle_clean.xml).
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24"
+    android:tint="@color/text">
+    <path
+        android:fillColor="@android:color/white"
+        android:fillType="evenOdd"
+        android:pathData="M12.1,2.2 C17.8,2.0 22.0,6.6 21.8,12.3 C21.6,17.7 17.3,21.9 11.8,21.8 C6.2,21.7 2.1,17.3 2.3,11.8 C2.5,6.4 6.6,2.4 12.1,2.2 Z M6.4,12.6 L9.9,15.8 L17.0,7.8 L18.7,9.3 L10.0,19.0 L4.9,14.2 Z" />
+</vector>

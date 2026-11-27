@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ic_check_drawn.xml: Notebook's check mark, drawn by hand for Localingo: a quick pen tick with round ends, a little
+  uneven. Tinted with a color name like the clean one (ic_check_clean.xml).
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24"
+    android:tint="@color/text">
+    <path
+        android:pathData="M4.4,12.9 C5.9,13.8 7.6,15.6 9.3,18.4 C11.6,12.9 15.1,8.1 19.9,4.4"
+        android:strokeWidth="2.6"
+        android:strokeColor="@android:color/white"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>

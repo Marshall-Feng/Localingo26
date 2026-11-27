@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  bg_sheet.xml: the background of the sheet that the "At a place" shortcut opens: a white card with rounded top corners.
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/card" />
+    <corners
+        android:topLeftRadius="?attr/cornerCard"
+        android:topRightRadius="?attr/cornerCard" />
+</shape>

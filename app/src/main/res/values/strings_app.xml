@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  strings_app.xml: the words that belong to the app as a whole and to no feature. Every feature has a strings file of
+  its own (strings_<feature>.xml), so two developers working on two features never edit the same file.
+-->
+<resources>
+    <!-- The name under the launcher icon and the title of the first screen. -->
+    <string name="app_name" translatable="false">Localingo</string>
+</resources>

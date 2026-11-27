@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  dev_screen.xml: Developer options (debug builds only), so there is no Figma frame. As Settings since the redesign
+: a short list of groups (row_settings_group.xml): the sample learner and the tools (dev_tools), the
+  prompts (dev_prompts), the simulations (dev_simulate) and the model attempts (dev_logs), each opening on its own page,
+  and the red text button that deletes everything (it asks first). The page of one model attempt (dev_attempt) takes
+  the place of the list while it is open. The classes are in src/view/dev/.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:id="@+id/dev_page"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <com.localingo.view.ui.AppHeader
+            android:id="@+id/dev_header"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:title="@string/dev_title" />
+
+        <ScrollView
+            android:id="@+id/dev_scroll"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <com.localingo.view.core.PagedColumn
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingHorizontal="@dimen/page_margin"
+                android:paddingBottom="@dimen/gap_xl">
+
+
+                <!-- The list of groups, and Delete everything (red, asked first) -->
+                <LinearLayout
+                    android:id="@+id/dev_list"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <LinearLayout
+                        style="@style/Card"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/gap_s"
+                        android:paddingTop="@dimen/gap_xs">
+
+                        <include
+                            android:id="@+id/dev_open_tools"
+                            layout="@layout/row_settings_group" />
+
+                        <include layout="@layout/row_divider" />
+
+                        <include
+                            android:id="@+id/dev_open_prompts"
+                            layout="@layout/row_settings_group" />
+
+                        <include layout="@layout/row_divider" />
+
+                        <include
+                            android:id="@+id/dev_open_simulate"
+                            layout="@layout/row_settings_group" />
+
+                        <include layout="@layout/row_divider" />
+
+                        <include
+                            android:id="@+id/dev_open_logs"
+                            layout="@layout/row_settings_group" />
+                    </LinearLayout>
+
+                    <Button
+                        android:id="@+id/dev_reset"
+                        style="@style/Button.Discard"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/gap_l"
+                        android:drawableStart="@drawable/ic_delete"
+                        android:text="@string/dev_reset" />
+                </LinearLayout>
+
+                <!-- One group on its own page: DeveloperScreen.kt shows only the one that is open -->
+                <include
+                    android:id="@+id/dev_group_tools"
+                    layout="@layout/dev_tools"
+                    android:visibility="gone" />
+
+                <include
+                    android:id="@+id/dev_group_prompts"
+                    layout="@layout/dev_prompts"
+                    android:visibility="gone" />
+
+                <include
+                    android:id="@+id/dev_group_simulate"
+                    layout="@layout/dev_simulate"
+                    android:visibility="gone" />
+
+                <include
+                    android:id="@+id/dev_group_logs"
+                    layout="@layout/dev_logs"
+                    android:visibility="gone" />
+            </com.localingo.view.core.PagedColumn>
+        </ScrollView>
+    </LinearLayout>
+
+    <!-- The page of one attempt, over the list while it is open -->
+    <ScrollView
+        android:id="@+id/dev_attempt_page"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone"
+        tools:visibility="gone">
+
+        <com.localingo.view.core.PagedColumn
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/page_margin">
+
+            <include layout="@layout/dev_attempt" />
+        </com.localingo.view.core.PagedColumn>
+    </ScrollView>
+</LinearLayout>

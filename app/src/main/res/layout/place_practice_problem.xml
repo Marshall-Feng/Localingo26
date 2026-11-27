@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  place_practice_problem.xml: the problem card of a visit to a place (design 09): a title in plain words for the kind of
+  problem, a line on why it happened and what helps, "Try again", "Set up Gallito" when the setup mends it and "Open
+  Settings" when an unreachable model is most likely the internet switch being off. The
+  choices stay under it, so the learner can choose something else. place_practice_screen includes it. There is no Figma
+  frame: it is derived from the cards of "Interface 2.1" (node 58:180).
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/place_problem"
+    style="@style/Card"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="@dimen/gap_l"
+    android:visibility="gone">
+
+    <TextView
+        android:id="@+id/place_problem_title"
+        style="@style/Text.CardTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        tools:text="Gallito could not reach the model" />
+
+    <TextView
+        android:id="@+id/place_problem_text"
+        style="@style/Text.Small.Soft"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/gap_xs"
+        tools:text="This phone seems to be offline, or the model's server did not answer." />
+
+    <Button
+        android:id="@+id/place_try_again"
+        style="@style/Button.Main"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/gap_m"
+        android:text="@string/place_try_again" />
+
+    <Button
+        android:id="@+id/place_setup"
+        style="@style/Button.Outline"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/gap_s"
+        android:text="@string/checkin_open_setup"
+        android:visibility="gone" />
+
+    <Button
+        android:id="@+id/place_settings"
+        style="@style/Button.Outline"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/gap_s"
+        android:text="@string/checkin_open_settings"
+        android:visibility="gone" />
+</LinearLayout>

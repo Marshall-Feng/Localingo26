@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  mic_press.xml: how the microphone key moves (ui_mic_dock.xml). Held, it goes down by key_press onto its 6 dp ledge
+  and its shadow gets lower; let go, it comes back up. The moves are short (70 ms down, 120 ms up) and end at once
+  when the phone's "Remove animations" is on. The background drawable shows the held key at the same time.
+-->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_enabled="true" android:state_pressed="true">
+        <set>
+            <objectAnimator
+                android:duration="70"
+                android:propertyName="translationY"
+                android:valueTo="@dimen/key_press"
+                android:valueType="floatType" />
+            <objectAnimator
+                android:duration="70"
+                android:propertyName="translationZ"
+                android:valueTo="@dimen/mic_press_z"
+                android:valueType="floatType" />
+        </set>
+    </item>
+    <item android:state_enabled="true">
+        <set>
+            <objectAnimator
+                android:duration="120"
+                android:propertyName="translationY"
+                android:valueTo="0dp"
+                android:valueType="floatType" />
+            <objectAnimator
+                android:duration="120"
+                android:propertyName="translationZ"
+                android:valueTo="0dp"
+                android:valueType="floatType" />
+        </set>
+    </item>
+    <item>
+        <set>
+            <objectAnimator
+                android:duration="0"
+                android:propertyName="translationY"
+                android:valueTo="0dp"
+                android:valueType="floatType" />
+            <objectAnimator
+                android:duration="0"
+                android:propertyName="translationZ"
+                android:valueTo="@dimen/mic_off_z"
+                android:valueType="floatType" />
+        </set>
+    </item>
+</selector>
