@@ -15,7 +15,11 @@ a moment the learner could not say. Gallito, a small animated rooster, is the ap
 - **Five themes**: Clay (the default), Night, Galaxy, Comic and Notebook, plus "Match the phone" (Settings > Look).
 - Every page is drawn with Jetpack Compose (its foundation library only, version 1.12.1; no Material library).
 
-Team, video and Figma links: added by the team.
+**Team:** Marshall Feng, Xinwei Yu, Yugandhara Rajesh Shinde and Sotheara Veng
+
+**Figma prototype:** https://www.figma.com/design/locallingo
+
+Video link: added by the team.
 
 ## Run it
 
