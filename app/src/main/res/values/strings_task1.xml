@@ -61,7 +61,7 @@
 
     <!-- Done: checkin_title_done, checkin_done_say_it, place_end_kept, place_end_none, checkin_back_today. -->
     <string name="task1_done_title">Nice work!</string>
-    <string name="task1_done_say_it">Now you can say it</string>
+    <string name="task1_done_say_it">Your phrases</string>
     <plurals name="task1_kept">
         <item quantity="one">Kept %1$d phrase</item>
         <item quantity="other">Kept %1$d phrases</item>
