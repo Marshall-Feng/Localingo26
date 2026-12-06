@@ -140,10 +140,10 @@ object Task1Story {
                 TranslatedLine(
                     speaker = Speaker.PARTNER,
                     english = storyWords(R.string.story1_line4_english),
-                    spanish = "¿Y cuándo lo sabes?",
-                    pronunciation = "¿ee KWAHN-doh loh SAH-behs?",
-                    literal = "and when it know-you?",
-                    notes = "She speaks to you with \"tú\": \"sabes\" is the tú form.",
+                    spanish = "¿Y cuándo lo van a saber?",
+                    pronunciation = "¿ee KWAHN-doh loh BAHN ah sah-BEHR?",
+                    literal = "and when it go-you-all to know?",
+                    notes = "She asks both of you, with \"ustedes\": \"van a saber\" is the ustedes form, like \"vienen\" in her first question.",
                 ),
                 TranslatedLine(
                     speaker = Speaker.LEARNER,
@@ -188,7 +188,7 @@ object Task1Story {
                     region = "general",
                 ),
                 KeyPhrase(
-                    spanish = "¿Y cuándo lo sabes?",
+                    spanish = "¿Y cuándo lo van a saber?",
                     meaning = storyWords(R.string.story1_phrase2_meaning),
                     usage = storyWords(R.string.story1_phrase2_usage),
                     function = "understand a follow-up question",
