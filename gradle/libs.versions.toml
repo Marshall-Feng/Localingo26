@@ -3,47 +3,48 @@
 # entry into a name the build files use: "libs.plugins.<name>" for a plugin and "libs.<name>" for a library.
 #
 # The rules for a library:
-#   When     A library only for what a mature, maintained library does well and our own code would not. Not for what
-#            the Android framework or a few lines of our code do (speech to text, JSON, HTTP, file downloads, widgets).
+#   Which    One library only: Jetpack Compose's foundation (all Compose, no other library).
 #   Where    From Google's Maven repository (google()), then Maven Central (mavenCentral()). Nothing else.
-#   Module   In the ":app" module only, used only in view/platform, behind a port the controller declares. The ":core"
-#            and ":AI_architecture" modules have no library. The one exception is a test-only library of
-#            ":AI_architecture" (testImplementation), which never reaches the app.
 #   Listed   One entry per library in [libraries] below, with an exact version (no "+", no "latest", no range) and a
-#            comment line right above it that says why it is used and from which page its version was taken. The team
-#            approves every new entry and runs the first online Gradle sync.
+#            comment line right above it that says why it is used and from which page its version was taken.
 #   Privacy  No library may send anything about the learner off the phone. No analytics, crash-reporting or advertising
 #            library.
 
 [versions]
 # The Android Gradle plugin.
 agp = "9.4.0"
-# The Kotlin version of the whole build: ":app" and ":core" are compiled by the same compiler. Android Gradle Plugin
-# 9.4.0 carries Kotlin 2.2.10 inside itself; LiteRT-LM 0.18.1 is compiled with Kotlin 2.4, which 2.2.10 cannot read
-# ("the binary version of its metadata is 2.4.0, expected version is 2.2.0"), so the root build.gradle.kts raises the
-# plugin to this version with a classpath entry (the route of the AGP 9.0 release notes, "Upgrade to a higher KGP
-# version"). Change it only there and here together.
+# The Kotlin version of the build. Android Gradle Plugin 9.4.0 carries Kotlin 2.2.10 inside itself; the root
+# build.gradle.kts raises the plugin to this version with a classpath entry (the route of the AGP 9.0 release notes,
+# "Upgrade to a higher KGP version"), so Kotlin and the Compose compiler plugin below have the same version. Change it
+# only there and here together.
 kotlin = "2.4.20"
+# Jetpack Compose. 1.12.1 is the newest stable version of the 1.12 line in Google's Maven repository listing for
+# androidx.compose.ui:ui (https://dl.google.com/android/maven2/androidx/compose/ui/ui/maven-metadata.xml). The newer
+# 1.13.1 is not used: its libraries ask for compileSdk 37.1 (an online build stopped at checkDebugAarMetadata), and the
+# project builds with SDK platform 37.0, the one installed. A move to 1.13 needs the SDK platform 37.1 installed,
+# compileSdk raised in app/build.gradle.kts, and one online build.
+compose = "1.12.1"
+# kotlinx-coroutines, which Compose brings (Compose 1.12.1 asks for 1.9.0). It is raised to 1.11.0, the version in this
+# computer's offline Gradle cache, so an offline build finds every file. Not a new library: the same one at a newer
+# version (app/build.gradle.kts, constraints).
+coroutines = "1.11.0"
 
 [libraries]
-# LiteRT-LM: Google's open-source runtime that runs a language model file (a Gemma 4 .litertlm file) on the phone, so
-# the learner's model needs no server. It is used only in view/platform (GemmaEngine.kt). The version 0.18.1 is the
-# "release" of Google's Maven repository listing for com.google.ai.edge.litertlm:litertlm-android
-# (https://dl.google.com/android/maven2/com/google/ai/edge/litertlm/litertlm-android/maven-metadata.xml, read on
-#).
-litertlm-android = { module = "com.google.ai.edge.litertlm:litertlm-android", version = "0.18.1" }
-# Test only (":AI_architecture"): LiteRT-LM's desktop build ("LiteRT-LM Desktop API", Apache-2.0), the same engine and
-# version as litertlm-android above, so the model tests run the phone's own Gemma file on a computer, with no other
-# app. Its version is the one of the Android library; the listing it is in is
-# https://dl.google.com/android/maven2/com/google/ai/edge/litertlm/litertlm-jvm/maven-metadata.xml (read).
-litertlm-jvm = { module = "com.google.ai.edge.litertlm:litertlm-jvm", version = "0.18.1" }
-# Test only (":AI_architecture"): kotlin.test on JUnit 5, JetBrains' own test library, at the Kotlin version of the
-# build. It brings JUnit 5.10.1 and the JUnit platform launcher 1.10.1 that Gradle and Android Studio run tests with
-# (its POM on Maven Central, read).
-kotlin-test-junit5 = { module = "org.jetbrains.kotlin:kotlin-test-junit5", version.ref = "kotlin" }
+# Jetpack Compose's foundation (the only library): BasicText, Row, Column, Box, Canvas and the
+# touch handling of every page. It brings, at the same version, the rest of Compose the app uses: ui (layout, drawing,
+# the semantics tree, ComposeView), runtime (remember, mutableStateOf), animation (AnimatedContent, the page change and
+# the key press) and kotlinx-coroutines (delay, for the scripted AI). No Material library, no tooling and no AndroidX
+# Activity: the pages draw with the app's own theme files, and the window gives Compose its lifecycle itself
+# (ComposeHost.kt).
+compose-foundation = { module = "androidx.compose.foundation:foundation", version.ref = "compose" }
+# Not a library of its own: the version kotlinx-coroutines is raised to (see coroutines above). Compose already brings
+# kotlinx-coroutines; app/build.gradle.kts names this entry only as a constraint.
+kotlinx-coroutines-android = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-android", version.ref = "coroutines" }
 
 [plugins]
 # The Android application plugin (":app"). Kotlin support is built into it since version 9.
 android-application = { id = "com.android.application", version.ref = "agp" }
-# The Kotlin JVM plugin (":core"). settings.gradle.kts maps it to its real artifact for an offline build.
-kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
+# The Compose compiler plugin (":app"). It is part of Kotlin and always has Kotlin's version (Maven Central lists it as
+# org.jetbrains.kotlin:compose-compiler-gradle-plugin 2.4.20). settings.gradle.kts maps it to that artifact for an
+# offline build.
+kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }

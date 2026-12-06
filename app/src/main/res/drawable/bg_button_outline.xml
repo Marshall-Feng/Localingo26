@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  bg_button_outline.xml: the second choice (the style Button.Outline): a white key with a hairline, on a sand ledge,
+  bg_button_outline.xml: the second choice (KeyKind.SECOND in ui/ClayKey.kt): a white key with a hairline, on a sand ledge,
   with terracotta words. Pressed, it moves down onto its ledge. It cannot be used while disabled.
 -->
 <selector xmlns:android="http://schemas.android.com/apk/res/android">

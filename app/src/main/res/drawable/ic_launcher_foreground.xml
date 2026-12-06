@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  ic_launcher_foreground.xml: the foreground layer of the app's adaptive icon: Gallito's head in blue. Its colors are written out on purpose: a launcher icon is not themed by the app.
+  ic_launcher_foreground.xml: the foreground layer of the app's adaptive icon: Gallito's head in blue (from Gallito_assets v5.2, app_icon/android_res). Its colors are written out on purpose: a launcher icon is not themed by the app.
 -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">

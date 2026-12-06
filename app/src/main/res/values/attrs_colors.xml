@@ -3,7 +3,7 @@
   attrs_colors.xml: the names of the app's colors and the job each one does. A color's value is not here: each theme
   gives every name its own value (theme_clay.xml, theme_night.xml, theme_galaxy.xml, theme_comic.xml,
   theme_notebook.xml), and res/color/<name>.xml hands the chosen theme's value to anything that says @color/<name>.
-  So a layout, a style or a drawable keeps saying @color/accent and follows the learner's theme. Color never carries
+  So a drawable or a page keeps saying @color/accent and follows the learner's theme. Color never carries
   meaning alone, and every text color over the color it is drawn on is at least 4.5 to 1 in every theme.
 -->
 <resources>
@@ -32,113 +32,8 @@
     <!-- Discard and delete: danger is for red words and icons, on_danger for the words on the red key. -->
     <attr name="danger" format="color" />
     <attr name="on_danger" format="color" />
-    <!--
-      Done and kept: success is for marks and the switch, success_text for words, success_soft for the box behind them.
-    -->
-    <attr name="success" format="color" />
-    <attr name="success_text" format="color" />
-    <attr name="success_soft" format="color" />
-    <!--
-      Keyword highlights, each also drawn with its own cue so color never works alone:
-      mark_new, a key phrase of this talk (a solid underline); mark_known, a phrase the learner keeps (a dotted
-      underline); mark_word, a word of the language learned inside the learner's own language (slanted, or a dashed
-      underline in Chinese and Japanese); mark_key, a button named in the app's words (sunk into the page on the pale key color).
-    -->
-    <attr name="mark_new" format="color" />
-    <attr name="mark_known" format="color" />
-    <attr name="mark_word" format="color" />
-    <attr name="mark_key" format="color" />
-    <!-- The darker band along the top of a button mention, which sits sunk into the page on accent_soft. -->
-    <attr name="mark_key_band" format="color" />
-    <!-- The real-use goal bar, and the disc behind Gallito. -->
+    <!-- The real-use goal bar and a day with a real use. -->
     <attr name="goal" format="color" />
-    <attr name="gallito_disc" format="color" />
-    <!-- The puffs of dust when Gallito lands on a part or digs into it: a sand tone at 75 percent. -->
-    <attr name="gallito_dust" format="color" />
-    <!--
-      The humming's music-note bubbles, drawn by the app over the sky while Gallito hums
-      (NotePainter.kt): the bubble's round, the thin ring that keeps its edge on every sky, and the note in his blue.
-    -->
-    <attr name="gallito_note_fill" format="color" />
-    <attr name="gallito_note_ring" format="color" />
-    <attr name="gallito_note" format="color" />
-    <!--
-      The critters of Gallito's distractions: the
-      butterfly, the leaf, the ladybug, the soap bubble, and the little stars that circle his head when he is dizzy. Drawn
-      by the app (CritterDrawing.kt, DizzyStars.kt), not from his clips. Their own colors, the same in every theme for
-      now; a theme may give a critter a color of its own where it would vanish on its sky.
-    -->
-    <attr name="gallito_critter_butterfly_upper" format="color" />
-    <attr name="gallito_critter_butterfly_lower" format="color" />
-    <attr name="gallito_critter_butterfly_edge" format="color" />
-    <attr name="gallito_critter_ink" format="color" />
-    <attr name="gallito_critter_white" format="color" />
-    <attr name="gallito_critter_leaf" format="color" />
-    <attr name="gallito_critter_leaf_vein" format="color" />
-    <attr name="gallito_critter_leaf_stem" format="color" />
-    <attr name="gallito_critter_ladybug_shell" format="color" />
-    <attr name="gallito_critter_ladybug_edge" format="color" />
-    <attr name="gallito_critter_ladybug_black" format="color" />
-    <attr name="gallito_critter_ladybug_wing" format="color" />
-    <attr name="gallito_critter_ladybug_wing_edge" format="color" />
-    <attr name="gallito_critter_bubble_pink" format="color" />
-    <attr name="gallito_critter_bubble_blue" format="color" />
-    <attr name="gallito_critter_bubble_violet" format="color" />
-    <attr name="gallito_critter_bubble_inside" format="color" />
-    <attr name="gallito_critter_bubble_light" format="color" />
-    <attr name="gallito_critter_bubble_edge" format="color" />
-    <attr name="gallito_critter_bubble_drop" format="color" />
-    <attr name="gallito_critter_star" format="color" />
-    <attr name="gallito_critter_star_edge" format="color" />
-    <!--
-      The worm snack: the inchworm Gallito catches when the app
-      sits idle, drawn by the app (WormDrawing.kt), not from his clips; the crumbs are the puff where his beak takes it.
-      Its own colors, the same in every theme for now.
-    -->
-    <attr name="gallito_worm_light" format="color" />
-    <attr name="gallito_worm_dark" format="color" />
-    <attr name="gallito_worm_blush" format="color" />
-    <attr name="gallito_worm_eye" format="color" />
-    <attr name="gallito_worm_glint" format="color" />
-    <attr name="gallito_worm_crumb" format="color" />
-    <!--
-      What Gallito holds and throws in his reactions to the learner: the confetti of a
-      milestone, the notepad and pencil while the learner types, the small burst of a high five. Drawn by the app at
-      his attach points (ConfettiMove, NotesMove, WingFiveMove), not from his clips. The confetti, the pad's strip, the
-      pencil and the burst take each theme's accent, goal and success; the rest are their own colors in every theme.
-    -->
-    <attr name="gallito_confetti_1" format="color" />
-    <attr name="gallito_confetti_2" format="color" />
-    <attr name="gallito_confetti_3" format="color" />
-    <attr name="gallito_confetti_4" format="color" />
-    <attr name="gallito_confetti_5" format="color" />
-    <attr name="gallito_confetti_6" format="color" />
-    <attr name="gallito_pad_paper" format="color" />
-    <attr name="gallito_pad_edge" format="color" />
-    <attr name="gallito_pad_strip" format="color" />
-    <attr name="gallito_pad_ink" format="color" />
-    <attr name="gallito_pencil" format="color" />
-    <attr name="gallito_pencil_eraser" format="color" />
-    <attr name="gallito_pencil_wood" format="color" />
-    <attr name="gallito_pencil_lead" format="color" />
-    <attr name="gallito_burst_1" format="color" />
-    <attr name="gallito_burst_2" format="color" />
-    <!--
-      Gallito's playful extras that the app draws itself: the knock marks where his beak meets
-      the screen's glass (a light ring over a thin dark edge, so it reads over any color, and a breath of fog), and the
-      shade and light of the clay sun in the morning crow's bubble (the sun itself is the stage's morning sun,
-      StageColors). The same in every theme for now.
-    -->
-    <attr name="gallito_knock_ring" format="color" />
-    <attr name="gallito_knock_edge" format="color" />
-    <attr name="gallito_knock_fog" format="color" />
-    <attr name="gallito_sun_shade" format="color" />
-    <attr name="gallito_sun_light" format="color" />
-    <!--
-      The backing of the words heard so far when they are drawn again over Gallito's close-up: the screen color at 92
-      percent. In Clay, even over his darkest blue, the text color on it keeps 14 to 1 and the soft text color 4.6 to 1.
-    -->
-    <attr name="heard_words_backing" format="color" />
     <!-- The rings of a microphone that listens: the accent at about 20 and 10 percent. -->
     <attr name="accent_halo" format="color" />
     <attr name="accent_halo_faint" format="color" />
@@ -149,8 +44,6 @@
     <attr name="off_fill" format="color" />
     <attr name="off_text" format="color" />
     <attr name="ripple" format="color" />
-    <!-- What dims the screen behind Gallito's close-up: dark in every theme (in Clay the text color, as before). -->
-    <attr name="scrim" format="color" />
     <!--
       The keys (the "Clay keys" look): a key's face is a gentle gradient from top to bottom, with a thin light rim on
       top; it sits on a ledge, and a darker line runs under the ledge. The top of a face is the lightest place of a
@@ -184,28 +77,19 @@
     <!-- The line around a key's colored face, as wide as the theme's keyOutline (none in Clay, Night and Galaxy). -->
     <attr name="key_outline" format="color" />
     <!--
-      The words of the second (white) key and of a dialog's "no": the theme's accent words in most themes, black in
-      Comic, so they never look like the red key beside them.
+      The words of the second (white) key: the theme's accent words in most themes, black in Comic, so they never look
+      like the red key beside them.
     -->
     <attr name="key_second_text" format="color" />
-    <!--
-      The tab bar: its fill, the line along its top, the outline of a tab's icon, and the chosen tab's name. In most
-      themes the card, the line, the quiet text and the accent words; black, red and white in Comic.
-    -->
-    <attr name="tab_bar" format="color" />
-    <attr name="tab_bar_line" format="color" />
-    <attr name="tab_icon" format="color" />
-    <attr name="tab_label" format="color" />
     <!-- The dark key of the microphone. -->
     <attr name="key_ink_top" format="color" />
     <attr name="key_ink_rim" format="color" />
     <attr name="key_ink_ledge" format="color" />
     <attr name="key_ink_ledge_deep" format="color" />
-    <!-- The ledges of a key that cannot be used, of the goal (a real-use day, the goal bar) and of the switch. -->
+    <!-- The ledges of a key that cannot be used and of the goal (a real-use day, the goal bar). -->
     <attr name="key_off_ledge" format="color" />
     <attr name="goal_top" format="color" />
     <attr name="goal_ledge" format="color" />
-    <attr name="success_ledge" format="color" />
     <!-- A card is a tile on a thin ledge (white on sand in Clay), with a hairline around its face. -->
     <attr name="card_edge" format="color" />
     <attr name="card_ledge" format="color" />
@@ -214,32 +98,11 @@
     -->
     <attr name="sunk" format="color" />
     <attr name="track_sunk" format="color" />
-    <attr name="success_sunk" format="color" />
-    <attr name="field_sunk" format="color" />
-    <attr name="field_sunk_focus" format="color" />
     <!-- A quiet button and a list row while pressed: a pale pill pressed into the page. -->
     <attr name="pressed_fill" format="color" />
-    <attr name="pressed_edge" format="color" />
-    <!-- The soft shadows under keys and cards (Android tints the real shadow with these;
-         warm brown and terracotta in Clay, violet in Galaxy). -->
-    <attr name="shadow_warm" format="color" />
-    <attr name="shadow_accent" format="color" />
-    <attr name="shadow_danger" format="color" />
-    <!--
-      The living stage (StageScene.kt): the one scene every screen's card floats over, the "Clay shelf". Its colors follow the phone's clock: morning, day and evening. Only the scene changes; the cards and
-      every word on them stay the same. Each theme has its own scene colors. sky_top fades into sky_mid and then sky_low toward the shelf; the sun and the
-      clay clouds sit on their own small ledges; the shelf has a lit rim, a front and a darker ledge, and the ground
-      below it lies behind the cards.
-    -->
-    <attr name="stage_morning_sky_top" format="color" />
-    <attr name="stage_morning_sky_mid" format="color" />
-    <attr name="stage_morning_sky_low" format="color" />
-    <attr name="stage_morning_sun" format="color" />
-    <attr name="stage_morning_cloud_ledge" format="color" />
-    <attr name="stage_morning_shelf_rim" format="color" />
-    <attr name="stage_morning_shelf" format="color" />
-    <attr name="stage_morning_shelf_ledge" format="color" />
-    <attr name="stage_morning_ground" format="color" />
+    <!-- The living stage (the scene behind the cards: sky, sun, clouds, shelf, ground, pot and leaves), the green
+      of a finished thing (success), a text field's sunk well, the dim behind a close-up (scrim), the edge of a
+      pressed quiet key, and Gallito's pale disc (the bottom book on the shelf). Copied from the old app. -->
     <attr name="stage_day_sky_top" format="color" />
     <attr name="stage_day_sky_mid" format="color" />
     <attr name="stage_day_sky_low" format="color" />
@@ -249,18 +112,18 @@
     <attr name="stage_day_shelf" format="color" />
     <attr name="stage_day_shelf_ledge" format="color" />
     <attr name="stage_day_ground" format="color" />
-    <attr name="stage_evening_sky_top" format="color" />
-    <attr name="stage_evening_sky_mid" format="color" />
-    <attr name="stage_evening_sky_low" format="color" />
-    <attr name="stage_evening_sun" format="color" />
-    <attr name="stage_evening_cloud_ledge" format="color" />
-    <attr name="stage_evening_shelf_rim" format="color" />
-    <attr name="stage_evening_shelf" format="color" />
-    <attr name="stage_evening_shelf_ledge" format="color" />
-    <attr name="stage_evening_ground" format="color" />
-    <!-- The little things on the shelf, the same at every hour: a clay pot with two leaves, and three books. -->
     <attr name="stage_pot" format="color" />
     <attr name="stage_pot_rim" format="color" />
     <attr name="stage_leaf" format="color" />
     <attr name="stage_leaf_dark" format="color" />
+    <attr name="success" format="color" />
+    <attr name="success_soft" format="color" />
+    <attr name="success_text" format="color" />
+    <attr name="success_ledge" format="color" />
+    <attr name="success_sunk" format="color" />
+    <attr name="field_sunk" format="color" />
+    <attr name="field_sunk_focus" format="color" />
+    <attr name="scrim" format="color" />
+    <attr name="pressed_edge" format="color" />
+    <attr name="gallito_disc" format="color" />
 </resources>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   attrs_fonts.xml: the fonts of a theme. Each theme (theme_*.xml) names its title, body and button fonts (font families in
-  res/font) and whether its button labels are in capitals; the text styles of type.xml use them, so a layout never names
+  res/font) and whether its button labels are in capitals; the text styles of type.xml use them, so a page never names
   a font. Chinese has no font file: it falls back to the phone's own Chinese font, bold where the style is bold.
 -->
 <resources>

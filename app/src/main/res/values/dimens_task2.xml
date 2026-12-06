@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  dimens_task2.xml: the sizes of Task 2's own parts (the place profile's switch, a phrase's tone tag, the in-app
+  notification's badge). The shared sizes are in dimens.xml.
+-->
+<resources>
+    <!-- The switch of the place profile: a 56 by 32 dp track with a 24 dp knob, 4 dp from the track's ends. -->
+    <dimen name="place_switch_width">56dp</dimen>
+    <dimen name="place_switch_height">32dp</dimen>
+    <dimen name="place_switch_knob">24dp</dimen>
+    <dimen name="place_switch_inset">4dp</dimen>
+
+    <!-- A tone tag's room under its word, over its thin ledge (the old app's tag). -->
+    <dimen name="place_tag_padding_bottom">10dp</dimen>
+
+    <!-- The round badge of the in-app notification. -->
+    <dimen name="notice_badge">40dp</dimen>
+</resources>

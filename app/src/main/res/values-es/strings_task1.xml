@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  strings_task1.xml: the words of Task 1, the daily check-in to get ready for a conversation (task1/). Its first step,
+  Tell, which the check-in shares with Task 3, has its words in strings_checkin.xml.
+  The words are the translations of the old app, copied unchanged, except task1_for_sunday, which is new.
+-->
+<resources>
+    <string name="task1_caption">Registro diario</string>
+
+    <string name="task1_understanding">Entendiendo lo que me contaste</string>
+    <string name="task1_thinking_body">Con lo que me contaste y las metas que fijaste</string>
+    <string name="task1_what_you_said">Lo que dijiste: %1$s</string>
+
+    <string name="task1_focus_title">¿Lo entendí bien?</string>
+    <string name="task1_focus_says">Esto es lo que entendí. ¿Es correcto?</string>
+    <string name="task1_focus_says_again">Gracias. ¿Así está mejor?</string>
+    <string name="task1_focus_wanted">Quieres decir</string>
+    <string name="task1_focus_where">Dónde</string>
+    <string name="task1_yes_phrases">Sí, haz mis frases</string>
+    <string name="task1_not_quite">No exactamente</string>
+    <string name="task1_changed">Cambiado según tu nota: «%1$s»</string>
+
+    <string name="task1_reason_title">¿Qué debería cambiar?</string>
+    <string name="task1_reason_line">Gallito lo intentará de nuevo y no repetirá esta versión.</string>
+    <string name="task1_quick_else">Quise decir otra cosa</string>
+    <string name="task1_quick_place">El lugar o la persona no es correcto</string>
+    <string name="task1_reason_hint">¿Qué es diferente?</string>
+    <string name="task1_reason_send">Intentar de nuevo con esto</string>
+    <string name="task1_reason_join">%1$s. %2$s</string>
+
+    <string name="task1_phrases_title">Tus frases</string>
+    <string name="task1_progress_talk">Escribiendo tu charla de práctica</string>
+    <string name="task1_progress_talk_done">Tu charla: %1$s</string>
+    <string name="task1_progress_phrases">Creando tus frases</string>
+    <string name="task1_progress_phrases_done">Tus frases están listas</string>
+
+    <!-- New: the title over the phrase cards. -->
+    <string name="task1_for_sunday">Para la llamada del domingo</string>
+    <string name="task1_card_number">%1$d de %2$d</string>
+    <string name="task1_keep_it">Guardarla</string>
+    <string name="task1_skip">Omitir</string>
+
+    <string name="task1_try_saying">Intenta decir</string>
+    <string name="task1_you">Tú</string>
+    <string name="task1_skip_practice">Omitir la práctica</string>
+    <string name="task1_well_done">Muy bien.</string>
+    <string name="task1_tip_same">Eso lo dice.</string>
+    <string name="task1_go_on">Seguir</string>
+
+    <string name="task1_done_title">¡Buen trabajo!</string>
+    <string name="task1_done_say_it">Ahora puedes decirlo</string>
+    <plurals name="task1_kept">
+        <item quantity="one">Se conservó %1$d frase</item>
+        <item quantity="many">Se conservaron %1$d frases</item>
+        <item quantity="other">Se conservaron %1$d frases</item>
+    </plurals>
+    <string name="task1_kept_none">No se conservó ninguna frase.</string>
+    <string name="task1_back_today">Volver a Hoy</string>
+
+    <!-- Words of the old app's screens, brought back with its look (the same words in the old app). -->
+    <string name="task1_title_your_focus">Tu enfoque</string>
+    <string name="task1_busy_understanding">Gallito está entendiendo lo que pasó...</string>
+    <string name="task1_busy_talk">Gallito está escribiendo una conversación de práctica...</string>
+    <string name="task1_busy_phrases">Gallito está preparando tus frases...</string>
+    <string name="task1_practice_title">Practica con Gallito</string>
+    <!-- A sentence in quotes (old practice_quoted). -->
+    <string name="task1_quoted">\"%1$s\"</string>
+</resources>

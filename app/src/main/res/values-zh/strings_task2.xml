@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  strings_task2.xml (Chinese): the translation of values/strings_task2.xml. The same names and the same placeholders
+  as the English file; plurals have the quantities of the language.
+  Most words are the translations of the old app, copied unchanged. The words marked NEW are new for this demo.
+-->
+<resources>
+    <string name="place_gym">健身房</string>
+
+    <!-- NEW -->
+    <string name="notice_new_card">1 张新卡片</string>
+    <!-- NEW -->
+    <string name="notice_place_cards">适合你常去地点的短语</string>
+    <!-- NEW -->
+    <string name="notice_dismiss">关闭</string>
+
+    <string name="place_at">在 %1$s 吗？</string>
+    <string name="place_fits">今天哪个合适？</string>
+    <string name="place_not_today">今天不了</string>
+
+    <string name="place_busy_title">Gallito 正在为 %1$s 写短语</string>
+    <plurals name="place_overview_title">
+        <item quantity="other">这里有 %1$d 个适合 %2$s 的短语。练习这些吗？</item>
+    </plurals>
+    <string name="place_practice_these">练习这些</string>
+    <string name="place_different">换一组</string>
+
+    <string name="place_position">%1$d / %2$d</string>
+    <string name="place_practice_label">练习</string>
+    <string name="place_translation">翻译</string>
+    <string name="place_pronunciation">读法：%1$s</string>
+    <string name="place_keep_it">保留</string>
+    <string name="place_keep_finish">保留并完成</string>
+    <string name="place_skip">跳过</string>
+
+    <string name="place_tone_casual">随意</string>
+    <string name="place_tone_neutral">中性</string>
+    <string name="place_tone_polite">礼貌</string>
+    <string name="place_tone_formal">正式</string>
+
+    <plurals name="place_end_kept">
+        <item quantity="other">已保留 %1$d 条短语</item>
+    </plurals>
+    <string name="place_end_none">没有保留任何短语。</string>
+    <string name="place_done">完成</string>
+
+    <!-- Words of the old app's screens, brought back with its look (the same words in the old app). -->
+    <string name="place_practice_caption">练习组</string>
+    <!-- Gallito writes the set: the working page's soft line and its two rows (old checkin_thinking_body,
+         checkin_progress_understood, checkin_progress_phrases). -->
+    <string name="place_busy_line">根据你告诉我的内容和你设定的目标</string>
+    <string name="place_progress_choice">已理解：%1$s</string>
+    <string name="place_progress_phrases">正在生成你的短语</string>
+</resources>

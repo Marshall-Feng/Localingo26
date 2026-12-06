@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  strings_stories.xml: the story lines the pages show, in the learner's language. The demo has no real language model:
+  each task follows a fixed story (app/src/main/java/com/localingo/stories/), and the story files read these lines
+  through stories/StoryWords.kt, in the language the phone uses. They are what Sam says, what Gallito understood, the
+  practice talk's lines and the meanings and tips of the phrases. The Spanish phrases Sam learns stay in the story
+  files: they are sample data in the language being learned, the same in every language of the app.
+  The English lines are the old app's Demo replies, copied unchanged; the sets after "Different ones" (Task 2) were
+  written for this demo. Some lines are not shown on any page today; they are here so that each answer of Gallito is
+  in one language.
+-->
+<resources>
+    <!-- Task 1, the check-in (Storyboard 1: a Sunday video call with a partner's parents). -->
+    <!-- Task 1 Tell: the words the record key hears; Writing: the done row "What you said: ..." (es and zh: the old
+      app's example sentence, strings_checkin.xml). -->
+    <string name="story1_learner_says">On Sunday\'s call I want to thank my partner\'s parents for the invitation, politely.</string>
+    <!-- Task 1 Focus: the Where row. -->
+    <string name="story1_understanding_context">On the Sunday video call with your partner\'s parents, who are from Mexico and invited you both to visit in December.</string>
+    <!-- Task 1 Focus: You want to say. -->
+    <string name="story1_understanding_message">Thank you so much for the invitation! It\'s not certain yet, but it looks good.</string>
+    <!-- Task 1 Focus after Not quite: the Where row. -->
+    <string name="story1_corrected_context">Later on the same Sunday video call with your partner\'s mother, when she asked whether your December visit is certain.</string>
+    <!-- Task 1 Focus after Not quite: You want to say. -->
+    <string name="story1_corrected_message">It\'s not certain yet, but it looks good. We\'ll know on Friday.</string>
+    <!-- Task 1 Writing: the done row "Your talk: ...". -->
+    <string name="story1_talk_title">Thanks for the December invitation</string>
+    <!-- Task 1 Practice: the partner's name over her bubble (first letter made capital). -->
+    <string name="story1_talk_partner">your partner\'s mother</string>
+    <!-- Not shown (the practice talk's line 1). -->
+    <string name="story1_line1_english">Thank you so much for the invitation for December!</string>
+    <!-- Task 1 Practice: the meaning under the partner's line. -->
+    <string name="story1_line2_english">So, is it certain that you\'re coming?</string>
+    <!-- Task 1 Practice: the meaning under Try saying and in the learner's bubble. -->
+    <string name="story1_line3_english">It\'s not certain yet, but it looks good.</string>
+    <!-- Not shown (the practice talk's line 4). -->
+    <string name="story1_line4_english">And when will you know?</string>
+    <!-- Not shown (the practice talk's line 5). -->
+    <string name="story1_line5_english">On Friday, I think. I\'ll let you know.</string>
+    <!-- Not shown (the practice talk's line 6). -->
+    <string name="story1_line6_english">Perfect! We hope to see you both.</string>
+    <!-- Task 1 phrase card 1 of 2 and Done: the meaning. -->
+    <string name="story1_phrase1_meaning">It\'s not certain yet, but it looks good.</string>
+    <!-- Task 1 phrase card 1 of 2: the tip under the divider. -->
+    <string name="story1_phrase1_usage">To give an honest, hopeful maybe about a plan.</string>
+    <!-- Task 1 phrase card 2 of 2 and Done: the meaning. -->
+    <string name="story1_phrase2_meaning">And when will you know?</string>
+    <!-- Task 1 phrase card 2 of 2: the tip under the divider. -->
+    <string name="story1_phrase2_usage">A question you will likely hear after a maybe.</string>
+    <!-- Not shown (key phrase 3). -->
+    <string name="story1_phrase3_meaning">On Friday, I think.</string>
+    <!-- Not shown (key phrase 3). -->
+    <string name="story1_phrase3_usage">To name a likely day without promising it.</string>
+    <!-- Not shown (key phrase 4). -->
+    <string name="story1_phrase4_meaning">I\'ll let you (all) know.</string>
+    <!-- Not shown (key phrase 4). -->
+    <string name="story1_phrase4_usage">To promise news to more than one person.</string>
+
+    <!-- Task 2, phrases at a place (Storyboard 2: at the gym). Each set has a title and three phrases. -->
+    <!-- Task 2 What fits today?: a choice; the writing row "Understood: ...". -->
+    <string name="story2_chat_title">Chat with friends</string>
+    <!-- Task 2 (Chat with friends set): a phrase's meaning on the overview, the phrase page and Done. -->
+    <string name="story2_chat_1_meaning">How many sets do you have left?</string>
+    <!-- Task 2 (Chat with friends set): the tip under a phrase's meaning on the phrase page. -->
+    <string name="story2_chat_1_usage">To chat with a friend between sets.</string>
+    <!-- Task 2 (Chat with friends set): a phrase's meaning on the overview, the phrase page and Done. -->
+    <string name="story2_chat_2_meaning">Come on, two more!</string>
+    <!-- Task 2 (Chat with friends set): the tip under a phrase's meaning on the phrase page. -->
+    <string name="story2_chat_2_usage">To cheer a friend on.</string>
+    <!-- Task 2 (Chat with friends set): a phrase's meaning on the overview, the phrase page and Done. -->
+    <string name="story2_chat_3_meaning">Shall we train together on Thursday?</string>
+    <!-- Task 2 (Chat with friends set): the tip under a phrase's meaning on the phrase page. -->
+    <string name="story2_chat_3_usage">To make a plan with a friend.</string>
+    <!-- Task 2 What fits today?: a choice; the writing row "Understood: ...". -->
+    <string name="story2_machines_title">Ask about machines</string>
+    <!-- Task 2 (Ask about machines set): a phrase's meaning on the overview, the phrase page and Done. -->
+    <string name="story2_machines_1_meaning">Is this machine free?</string>
+    <!-- Task 2 (Ask about machines set): the tip under a phrase's meaning on the phrase page. -->
+    <string name="story2_machines_1_usage">Before you use a machine.</string>
+    <!-- Task 2 (Ask about machines set): a phrase's meaning on the overview, the phrase page and Done. -->
+    <string name="story2_machines_2_meaning">How do you adjust the seat?</string>
+    <!-- Task 2 (Ask about machines set): the tip under a phrase's meaning on the phrase page. -->
+    <string name="story2_machines_2_usage">To ask staff how a machine works.</string>
+    <!-- Task 2 (Ask about machines set): a phrase's meaning on the overview, the phrase page and Done. -->
+    <string name="story2_machines_3_meaning">Can you show me how to use it?</string>
+    <!-- Task 2 (Ask about machines set): the tip under a phrase's meaning on the phrase page. -->
+    <string name="story2_machines_3_usage">To ask someone to show you.</string>
+    <!-- Not shown (the name of the first Different ones set after Chat with friends). -->
+    <string name="story2_smalltalk_title">Small talk at the gym</string>
+    <!-- Task 2 (Small talk at the gym set): a phrase's meaning on the overview, the phrase page and Done. -->
+    <string name="story2_smalltalk_1_meaning">How is your workout going today?</string>
+    <!-- Task 2 (Small talk at the gym set): the tip under a phrase's meaning on the phrase page. -->
+    <string name="story2_smalltalk_1_usage">To start a chat with a friend at the gym.</string>
+    <!-- Task 2 (Small talk at the gym set): a phrase's meaning on the overview, the phrase page and Done. -->
+    <string name="story2_smalltalk_2_meaning">You look stronger!</string>
+    <!-- Task 2 (Small talk at the gym set): the tip under a phrase's meaning on the phrase page. -->
+    <string name="story2_smalltalk_2_usage">To give a friend a compliment.</string>
+    <!-- Task 2 (Small talk at the gym set): a phrase's meaning on the overview, the phrase page and Done. -->
+    <string name="story2_smalltalk_3_meaning">Do you always come in the morning?</string>
+    <!-- Task 2 (Small talk at the gym set): the tip under a phrase's meaning on the phrase page. -->
+    <string name="story2_smalltalk_3_usage">To ask a friend about their routine.</string>
+    <!-- Not shown (the name of the second Different ones set after Chat with friends). -->
+    <string name="story2_workout_title">Chat after the workout</string>
+    <!-- Task 2 (Chat after the workout set): a phrase's meaning on the overview, the phrase page and Done. -->
+    <string name="story2_workout_1_meaning">What are you training today, legs or arms?</string>
+    <!-- Task 2 (Chat after the workout set): the tip under a phrase's meaning on the phrase page. -->
+    <string name="story2_workout_1_usage">To ask a friend about their workout.</string>
+    <!-- Task 2 (Chat after the workout set): a phrase's meaning on the overview, the phrase page and Done. -->
+    <string name="story2_workout_2_meaning">I am worn out, but it is worth it.</string>
+    <!-- Task 2 (Chat after the workout set): the tip under a phrase's meaning on the phrase page. -->
+    <string name="story2_workout_2_usage">To share how a hard workout feels.</string>
+    <!-- Task 2 (Chat after the workout set): a phrase's meaning on the overview, the phrase page and Done. -->
+    <string name="story2_workout_3_meaning">Good work today! See you on Monday.</string>
+    <!-- Task 2 (Chat after the workout set): the tip under a phrase's meaning on the phrase page. -->
+    <string name="story2_workout_3_usage">To say goodbye to a friend after training.</string>
+    <!-- Not shown (the name of the first Different ones set after Ask about machines). -->
+    <string name="story2_share_title">Share a machine</string>
+    <!-- Task 2 (Share a machine set): a phrase's meaning on the overview, the phrase page and Done. -->
+    <string name="story2_share_1_meaning">Will you be on this machine much longer?</string>
+    <!-- Task 2 (Share a machine set): the tip under a phrase's meaning on the phrase page. -->
+    <string name="story2_share_1_usage">To ask when a machine will be free.</string>
+    <!-- Task 2 (Share a machine set): a phrase's meaning on the overview, the phrase page and Done. -->
+    <string name="story2_share_2_meaning">Can I do a set while you rest?</string>
+    <!-- Task 2 (Share a machine set): the tip under a phrase's meaning on the phrase page. -->
+    <string name="story2_share_2_usage">To ask to share a machine between sets.</string>
+    <!-- Task 2 (Share a machine set): a phrase's meaning on the overview, the phrase page and Done. -->
+    <string name="story2_share_3_meaning">Sure, let\'s take turns.</string>
+    <!-- Task 2 (Share a machine set): the tip under a phrase's meaning on the phrase page. -->
+    <string name="story2_share_3_usage">To say yes when someone asks to share.</string>
+    <!-- Not shown (the name of the second Different ones set after Ask about machines). -->
+    <string name="story2_more_title">More about machines</string>
+    <!-- Task 2 (More about machines set): a phrase's meaning on the overview, the phrase page and Done. -->
+    <string name="story2_more_1_meaning">How much weight should I put on it?</string>
+    <!-- Task 2 (More about machines set): the tip under a phrase's meaning on the phrase page. -->
+    <string name="story2_more_1_usage">To ask how heavy to set a machine.</string>
+    <!-- Task 2 (More about machines set): a phrase's meaning on the overview, the phrase page and Done. -->
+    <string name="story2_more_2_meaning">Excuse me, does this machine work?</string>
+    <!-- Task 2 (More about machines set): the tip under a phrase's meaning on the phrase page. -->
+    <string name="story2_more_2_usage">To ask staff about a machine that seems broken.</string>
+    <!-- Task 2 (More about machines set): a phrase's meaning on the overview, the phrase page and Done. -->
+    <string name="story2_more_3_meaning">I am done, it is all yours.</string>
+    <!-- Task 2 (More about machines set): the tip under a phrase's meaning on the phrase page. -->
+    <string name="story2_more_3_usage">To tell someone the machine is free.</string>
+
+    <!-- Task 3, a missed moment (Storyboard 3: a hotel front desk). -->
+    <!-- Task 3: what the record key first hears on Tell, with one word misheard (Check Notes shows it). -->
+    <string name="story3_heard_words">I wanted to say the driver could come earlier if you confirm to fight.</string>
+    <!-- Task 3 Check Notes: the words the record key hears when the learner says them again (then the note's words) (es
+      and zh: the old app's example sentence, strings_checkin.xml). -->
+    <string name="story3_learner_says">I wanted to say the driver could come earlier if you confirm tonight.</string>
+    <!-- Task 3 Past notes: the note's title. -->
+    <string name="story3_note_title">Driver booking</string>
+    <!-- Not shown (the talk's line 1). -->
+    <string name="story3_line1_english">Good afternoon, how can I help you?</string>
+    <!-- Not shown (the talk's line 2). -->
+    <string name="story3_line2_english">Can the driver come earlier tomorrow?</string>
+    <!-- Task 3 Try to say and Done: the meaning. -->
+    <string name="story3_line3_english">Yes, if you confirm tonight.</string>
+    <!-- Not shown (the talk's line 4). -->
+    <string name="story3_line4_english">Great, then I confirm now. Seven o\'clock, please.</string>
+    <!-- Not shown (the talk's line 5). -->
+    <string name="story3_line5_english">Perfect. The driver will be here at seven.</string>
+    <!-- Not shown (the talk's line 6). -->
+    <string name="story3_line6_english">Thank you very much.</string>
+    <!-- Not shown (Task 3's key phrase 1). -->
+    <string name="story3_phrase1_meaning">Yes, if you confirm tonight.</string>
+    <!-- Not shown (Task 3's key phrase 1). -->
+    <string name="story3_phrase1_usage">To say yes with one condition, politely.</string>
+    <!-- Not shown (Task 3's key phrase 2). -->
+    <string name="story3_phrase2_meaning">Can the driver come earlier tomorrow?</string>
+    <!-- Not shown (Task 3's key phrase 2). -->
+    <string name="story3_phrase2_usage">The guest\'s request, so you know it when you hear it again.</string>
+    <!-- Not shown (Task 3's key phrase 3). -->
+    <string name="story3_phrase3_meaning">How can I help you?</string>
+    <!-- Not shown (Task 3's key phrase 3). -->
+    <string name="story3_phrase3_usage">To greet a guest at the desk.</string>
+    <!-- Not shown (Task 3's key phrase 4). -->
+    <string name="story3_phrase4_meaning">will be here at seven</string>
+    <!-- Not shown (Task 3's key phrase 4). -->
+    <string name="story3_phrase4_usage">To confirm the time of a pickup.</string>
+</resources>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  strings_task3.xml: the words of a missed moment (Task 3), step by step: the header's caption, Check Notes,
+  the practice ("Try to say"), Done and the past notes. Its first step, Tell, is the check-in's (its words are
+  in strings_checkin.xml).
+  The words are the translations of the old app, copied unchanged; the new words are marked "New".
+-->
+<resources>
+    <string name="moment_caption">每日打卡</string>
+    <string name="moment_check_title">检查笔记</string>
+    <string name="moment_no_audio">没有保存任何音频。</string>
+    <string name="moment_edit">编辑</string>
+    <string name="moment_save">保存并练习</string>
+    <string name="moment_discard">放弃</string>
+    <string name="moment_discard_question">要放弃这条笔记吗？</string>
+    <string name="moment_keep">保留</string>
+
+    <string name="moment_practice_title">和 Gallito 练习</string>
+    <string name="moment_working">Gallito 正在处理……</string>
+    <!-- New. -->
+    <string name="moment_try_to_say">试着说</string>
+    <string name="moment_how_to_say">读法：%1$s</string>
+
+    <string name="moment_done_title">做得好！</string>
+    <string name="moment_done">完成</string>
+    <!-- New. -->
+    <string name="moment_done_practiced">你已经练过了。下次你就能说出来。</string>
+    <string name="moment_now_you_can_say">现在你可以说出来了</string>
+
+    <!-- New. -->
+    <string name="moment_past_notes">过去的笔记</string>
+    <string name="moment_said_for_real">我真的说出来了</string>
+    <string name="moment_completed">已完成</string>
+    <string name="moment_back_today">返回“今天”</string>
+</resources>

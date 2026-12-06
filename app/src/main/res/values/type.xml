@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  type.xml: the nine text styles of the design (see docs/DESIGN.md). A layout picks one with style="@style/Text.Title"
-  and never sets a text size.
+  type.xml: the nine text styles of the design. A page reads them through ui/theme/AppText.kt and never
+  sets a text size.
   The size and the line height of each are in dimens.xml. Fonts come from the learner's theme (attrs_fonts.xml): the
   base style Text uses the theme's body font, the two page titles its title font and the button label its button font
   (Clay: Inter, Nunito; each theme_*.xml names its own). Chinese falls back to the phone's own Chinese font.
@@ -83,12 +83,17 @@
         <item name="android:textColor">@color/text_soft</item>
     </style>
 
-    <!-- The label of every button: the theme's button font, in capitals and spaced where the theme says so (Comic). -->
+    <!--
+      The label of every button: the theme's button font, in capitals and spaced where the theme says so (Comic). It is
+      bold: the button fonts draw their Latin letters at the same heavy weight either way (their 500 and 700 entries are
+      the same face), and bold makes a Chinese label, which comes from the phone's own Chinese font, bold as well.
+    -->
     <style name="Text.Button">
         <item name="android:fontFamily">?attr/fontButton</item>
         <item name="android:textAllCaps">?attr/buttonAllCaps</item>
         <item name="android:letterSpacing">?attr/buttonLetterSpacing</item>
         <item name="android:textSize">@dimen/text_button</item>
         <item name="android:lineHeight">@dimen/line_button</item>
+        <item name="android:textStyle">bold</item>
     </style>
 </resources>

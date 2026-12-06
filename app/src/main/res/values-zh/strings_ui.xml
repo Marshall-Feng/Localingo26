@@ -1,24 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  strings_ui.xml (Simplified Chinese): the translation of values/strings_ui.xml. The same names and the same
-  placeholders as the English file;
-  plurals have the quantities of the language. Names such as Localingo and Gallito are not translated. Written by the
-  build session; a native speaker's review is still to come.
+  strings_ui.xml: the words of the shared parts of ui/ and today/: the back key, the week strip's spoken
+  days, and the microphone (its words at rest and its timer, minutes and seconds such as 00:12).
+  The words are the translations of the old app, copied unchanged.
 -->
 <resources>
-    <string name="ui_delete">删除</string>
-    <string name="ui_phrase_tip">提示：%1$s</string>
-    <string name="ui_day_today">%1$s，今天</string>
-    <string name="ui_day_checked_in">%1$s，已打卡</string>
-    <string name="ui_day_used">%1$s，使用了一条短语</string>
-    <string name="ui_day_nothing">%1$s，暂无记录</string>
-    <!-- The description of the back arrow of a top bar. -->
     <string name="ui_back">返回</string>
-    <string name="ui_safety_note_title">Gallito 的提醒</string>
-    <string name="ui_setup_title">先设置 Gallito</string>
-    <string name="ui_setup_text">Gallito 需要一个模型才能帮你。选择一个大约需要 2 分钟：这部手机上的小模型、Gemma，或免费的在线写作模型。</string>
+    <string name="ui_day_nothing">%1$s，暂无记录</string>
+    <string name="ui_day_used">%1$s，使用了一条短语</string>
+    <string name="ui_day_checked_in">%1$s，已打卡</string>
+    <string name="ui_day_today">%1$s，今天</string>
+    <string name="mic_timer">%1$02d:%2$02d</string>
+
+    <!-- Words of the old app's screens, brought back with its look (the same words in the old app). -->
+    <string name="mic_tap_to_talk">点一下说话</string>
+    <string name="mic_listening">正在听……点一下停止</string>
+    <string name="ui_terminate">返回主界面</string>
     <string name="ui_more">更多</string>
-    <string name="ui_page_of">第 %1$d 页，共 %2$d 页</string>
-    <string name="ui_page_previous">上一页</string>
-    <string name="ui_page_next">下一页</string>
+    <string name="ui_all_done">全部完成</string>
 </resources>

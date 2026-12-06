@@ -4,12 +4,10 @@
 *.iml
 .gradle
 /local.properties
-/.idea/caches
-/.idea/libraries
-/.idea/modules.xml
-/.idea/workspace.xml
-/.idea/navEditor.xml
-/.idea/assetWizardSettings.xml
+# Android Studio's settings of the project, which it writes again on every computer.
+.idea/
+# The Java version Gradle's daemon runs on, written by one developer's Android Studio.
+gradle/gradle-daemon-jvm.properties
 .DS_Store
 build/
 /captures
@@ -21,31 +19,13 @@ local.properties
 # A signed build that Android Studio's "Generate Signed App Bundle / APK" saves next to the module.
 /app/release/
 
-# --- Keys: a provider key is typed in the app and kept only on the phone, never in a file of the project ---
+# --- Keys: never in a file of the project ---
 *_key.txt
 *_keys.txt
 .env
 .env.*
 
-# --- The release signing key ---
+# --- A signing key: the project signs no release, and a key file never belongs in it ---
 *.jks
 *.keystore
 keystore.properties
-
-# --- Model files: large binaries that the app downloads; they are never part of the repository ---
-/models/
-*.lpack
-*.litertlm
-*.gguf
-# The local test models (AI_models/README.md lists them): only the README and the manifest are committed.
-/AI_models/*
-!/AI_models/README.md
-!/AI_models/manifest.json
-
-# --- Local tool folders ---
-/.idea/
-/.claude/
-__pycache__/
-*.pyc
-*.apk
-*.aab

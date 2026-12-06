@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  bg_option.xml: an option card (the style Option): a white key on a 3 dp sand ledge. Chosen, it stays pressed in:
+  bg_option.xml: an option card (settings/OptionTile.kt): a white key on a 3 dp sand ledge. Chosen, it stays pressed in:
   pale terracotta with a terracotta edge, on a 1 dp ledge (and its check mark shows, so color is not the only sign).
   Pressed and not chosen, it is pressed in and white.
 -->

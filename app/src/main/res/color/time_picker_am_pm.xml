@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!--
-  time_picker_am_pm.xml: AM and PM in the time picker: the strong terracotta for the chosen one, the quiet color for the
-  other.
--->
-<selector xmlns:android="http://schemas.android.com/apk/res/android">
-    <item android:color="@color/accent_strong" android:state_activated="true" />
-    <item android:color="@color/text_soft" />
-</selector>

@@ -1,169 +1,31 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  strings_checkin.xml (Simplified Chinese): the translation of values/strings_checkin.xml. The same names and the same
-  placeholders as the English file;
-  plurals have the quantities of the language. Names such as Localingo and Gallito are not translated. Written by the
-  build session; a native speaker's review is still to come.
+  strings_checkin.xml: the words of the check-in's first step, Tell, which Task 1 and Task 3 share (checkin/): the
+  choice between something coming up (Task 1) and a moment the learner could not say (Task 3), Gallito's question for
+  each, and typing instead of the microphone.
+  The words are the translations of the old app, copied unchanged.
 -->
 <resources>
-    <string name="checkin_caption">每日打卡</string>
-    <string name="checkin_step_1">第 1 步，共 4 步</string>
-    <string name="checkin_step_2">第 2 步，共 4 步</string>
-    <string name="checkin_step_3">第 3 步，共 4 步</string>
+    <string name="checkin_choice_coming_up">接下来的事</string>
+    <string name="checkin_choice_missed">没说出口的话</string>
+
     <string name="checkin_title_ask">接下来有什么？</string>
-    <string name="checkin_title_win">什么有效？</string>
-    <string name="checkin_title_focus">我理解得对吗？</string>
-    <string name="checkin_title_conversation">你的对话</string>
-    <string name="checkin_title_translation">你的短语</string>
-    <string name="checkin_title_done">做得好！</string>
-    <string name="checkin_title_problem">这次没成功</string>
-    <string name="checkin_title_finished">全部完成</string>
     <string name="checkin_example">例如</string>
-    <!-- The example under the question: a sentence that shows what an answer looks like (only an example, not a button). -->
     <string name="checkin_example_sentence">“周日通话时，我想礼貌地感谢伴侣的父母邀请我。”</string>
-    <!-- The missed moment's example: Tell shows it or the one
-         above at random each time it opens. -->
-    <string name="checkin_example_missed_sentence">“我想说：如果您今晚确认，司机可以早点来。”</string>
+
+    <string name="checkin_missed_ask_title">你想说什么？</string>
+    <string name="checkin_missed_ask_body">但当时没能说好。</string>
+
     <string name="checkin_type_instead">改为输入</string>
-    <string name="checkin_skip">今天跳过</string>
-    <string name="checkin_build">对，写我的练习对话</string>
-    <string name="checkin_thinking_body">根据你告诉我的内容和你设定的目标</string>
-    <string name="checkin_seconds">%1$d 秒</string>
-    <string name="checkin_start_over">重新开始</string>
-    <string name="checkin_start_over_confirm">要删除这次打卡及其新短语，然后重新开始吗？</string>
-    <string name="gallito_ask">下次对话中有什么想说的吗？或者今天有什么没说好的？</string>
-    <string name="gallito_nothing_today_ok">没关系，有些日子就是很平静。明天我还在这里。</string>
-    <string name="gallito_win_ask">太棒了！你说了什么，在哪里说的？</string>
-    <string name="gallito_win_thanks">太好了。我已经把它加到你这一周了。</string>
-    <string name="gallito_translating">好的，我正在准备你的短语。你可以离开这个页面：它们会出现在“今天”里。</string>
-    <string name="gallito_phrases_ready">你的短语准备好了。</string>
-    <string name="gallito_profile_saved">完成。我已经保存了我们今天学到的内容。</string>
-    <string name="checkin_chose_nothing">今天没有</string>
-    <string name="checkin_demo_note">演示模型：只有示例句子会得到真实的回答。其他任何文字都会得到演示模型的默认回复。</string>
-    <string name="checkin_chose_worked">有效的表达</string>
     <string name="checkin_box_hint">你想说什么？</string>
-    <string name="checkin_win_hint">什么表达有效？</string>
-    <string name="checkin_reason_hint">有什么不同？</string>
     <string name="checkin_send">发送</string>
-    <string name="checkin_yes_conversation">好，生成我的短语</string>
-    <string name="checkin_yes_translation">看起来不错</string>
-    <string name="checkin_not_quite">不太对</string>
-    <string name="checkin_back_to_situation">回到你的重点</string>
-    <string name="checkin_another_translation">再翻译一次</string>
-    <string name="checkin_just_again">直接重试</string>
-    <string name="checkin_try_again">重试</string>
-    <!-- After a busy free model: write with the model on the phone instead, and go on. -->
-    <string name="checkin_use_phone_model">改用手机上的模型</string>
-    <string name="checkin_change">修改我说的话</string>
-    <!-- The done page's main button: the phrases of the check-in, then their practice. -->
-    <string name="checkin_see_your_phrases">查看你的短语</string>
-    <string name="checkin_back_today">返回“今天”</string>
-    <string name="checkin_cancel">取消</string>
-    <string name="checkin_busy_llm1">Gallito 正在弄清发生了什么……</string>
-    <string name="checkin_busy_llm2">Gallito 正在编写练习对话……</string>
-    <string name="checkin_busy_llm3">Gallito 正在制作你的短语……</string>
-    <string name="checkin_busy_llm4">Gallito 正在保存你学到的内容……</string>
-    <string name="checkin_busy_other">Gallito 正在处理……</string>
-    <string name="checkin_stop">停止</string>
-    <string name="conversation_you_and">你和%1$s</string>
-    <string name="conversation_points">你要练习的内容</string>
-    <plurals name="translation_count">
-        <item quantity="other">已制作 %1$d 条短语</item>
-    </plurals>
-    <string name="checkin_open_setup">设置 Gallito</string>
-    <string name="checkin_check_key">检查我的密钥</string>
-    <string name="checkin_step_4">第 4 步，共 4 步</string>
-    <string name="checkin_name_tell">讲述</string>
-    <string name="checkin_name_focus">重点</string>
-    <string name="checkin_name_talk">你的对话</string>
-    <string name="checkin_name_practice">练习</string>
-    <string name="checkin_title_your_focus">你的重点</string>
-    <string name="checkin_progress_understand">正在理解你说的话</string>
-    <string name="checkin_progress_understood">已理解：%1$s</string>
-    <string name="checkin_progress_talk">正在写你的练习对话</string>
-    <string name="checkin_progress_talk_done">你的对话：%1$s</string>
-    <string name="checkin_progress_phrases">正在生成你的短语</string>
-    <string name="checkin_progress_phrases_done">你的短语已生成</string>
-    <string name="checkin_progress_waiting">正在等待免费模型</string>
-    <string name="checkin_retry_title">免费模型正忙</string>
-    <string name="checkin_retry_body">时间一到，Gallito 会自己再试一次。你什么都不用做。</string>
-    <plurals name="checkin_retry_seconds">
-        <item quantity="other">秒</item>
-    </plurals>
-    <string name="checkin_focus_says">这是我理解的内容。对吗？</string>
-    <string name="checkin_focus_says_again">谢谢。这样更接近了吗？</string>
-    <string name="checkin_focus_where">在哪里</string>
-    <string name="checkin_focus_wanted">你想说</string>
-    <string name="checkin_focus_hard">难在哪里</string>
-    <string name="checkin_focus_guesses">我的推测</string>
-    <string name="checkin_changed">已按你的说明修改：“%1$s”</string>
-    <string name="checkin_turned_down">你拒绝过的版本：%1$d</string>
-    <string name="checkin_turned_down_item">%1$s 你的说明：%2$s</string>
-    <string name="checkin_reason_title">哪里需要改？</string>
-    <string name="checkin_reason_line">Gallito 会再试一次，不会重复这个版本。</string>
-    <string name="checkin_reason_send">按这个再试一次</string>
-    <string name="checkin_reason_join">%1$s；%2$s</string>
-    <string name="checkin_quick_else">我想说的是别的</string>
-    <string name="checkin_quick_place">地点或人物不对</string>
-    <string name="checkin_quick_guess">不对：%1$s</string>
-    <string name="checkin_title_check_phrases">检查你的短语</string>
-    <string name="checkin_translation_why">你之前改过一些内容，所以也请你检查一下这个。</string>
-    <string name="checkin_translation_why_note">我在这里加了一条提醒。继续之前请先看一下。</string>
-    <string name="checkin_translation_sentence">你的句子</string>
-    <string name="checkin_translation_simple">简单版</string>
-    <string name="checkin_translation_fuller">完整版</string>
-    <string name="checkin_translation_phrases">关键短语</string>
-    <string name="checkin_talk_language">现在先用你的语言。你确认后，Gallito 会把它翻译成你在学的语言。</string>
-    <string name="conversation_you">你</string>
-    <string name="conversation_line_spoken">%1$s：%2$s</string>
-    <string name="checkin_quick_formal">太正式了</string>
-    <string name="checkin_quick_casual">太随意了</string>
-    <string name="checkin_quick_person">人物不对</string>
-    <string name="checkin_quick_long">太长了</string>
-    <string name="checkin_problem_title_stopped">已停止</string>
-    <string name="checkin_problem_title_busy">免费模型需要歇一会儿</string>
-    <string name="checkin_problem_title_bad_reply">回答不太对</string>
-    <string name="checkin_problem_title_unreachable">Gallito 连不上模型</string>
-    <string name="checkin_problem_title_key">你的密钥没有被接受</string>
-    <string name="checkin_problem_title_not_found">找不到这个模型</string>
-    <string name="checkin_problem_title_not_ready">Gallito 还没有设置好</string>
-    <string name="checkin_problem_title_unexpected">出了点问题</string>
-    <string name="checkin_problem_title_saved">你的短语已准备好</string>
-    <string name="checkin_problem_body_stopped">你让 Gallito 停下了。这一步没有保留任何内容。</string>
-    <string name="checkin_problem_body_busy">你做好的内容都保留着。</string>
-    <string name="checkin_problem_body_bad_reply">Gallito 问了三次，都没法使用得到的回答。请稍后再试。</string>
-    <string name="checkin_problem_body_unreachable">这部手机好像没有联网，或者模型的服务器没有回应。</string>
-    <string name="checkin_problem_body_internet_off"><annotation mark="key">设置</annotation>里的“<annotation mark="key">使用互联网</annotation>”已关闭，所以 Gallito 连不上在线模型。</string>
-    <string name="checkin_problem_body_key">服务商没有接受保存在这部手机上的密钥。它可能已在服务商的网站上被删除。</string>
-    <string name="checkin_problem_body_not_found">服务商已经不认识这个模型了。请在设置 Gallito 时选择另一个。</string>
-    <string name="checkin_problem_body_not_ready">Gallito 这一步需要一个模型。请在设置 Gallito 时选择一个。</string>
-    <string name="checkin_problem_body_unexpected">请再试一次。如果还是这样，就重新开始。</string>
-    <string name="checkin_problem_body_saved">Gallito 没能保存今天学到的内容。你的短语已经准备好了，你可以再试着保存一次。</string>
-    <string name="checkin_kept">已保留</string>
-    <string name="checkin_kept_words">你说的话：%1$s</string>
-    <string name="checkin_kept_focus">你的重点：%1$s</string>
-    <string name="checkin_kept_talk">你的对话：%1$s</string>
-    <string name="checkin_kept_phrases">你的短语已准备好</string>
-    <string name="checkin_go_on">继续</string>
-    <string name="checkin_open_settings">打开设置</string>
-    <string name="checkin_try_saving">再试着保存一次</string>
-    <string name="checkin_back_to_talk">回到你的对话</string>
-    <string name="checkin_try_again_in">%1$d:%2$02d 后重试</string>
-    <string name="checkin_done_say_it">现在你可以说出来了</string>
-    <string name="checkin_done_says">你的短语准备好了。现在就试试吗？</string>
-    <string name="checkin_done_remember">Gallito 会记住</string>
-    <string name="checkin_done_remember_where">你可以在“我的数据”中查看和删除。</string>
-    <string name="checkin_done_not_kept">这次打卡不会加入你的个人资料。</string>
-    <string name="checkin_title_follow_up">再问一个问题</string>
-    <string name="checkin_follow_number">第 %1$d 个，共 %2$d 个</string>
-    <string name="checkin_follow_guess">如果你跳过，Gallito 会按这个继续：%1$s</string>
-    <string name="checkin_follow_hint">你的回答</string>
-    <string name="checkin_follow_answer">回答</string>
-    <string name="checkin_follow_skip">跳过这个问题</string>
-    <!-- Sentence starters on the check-in's question page: a tap starts the sentence in the box. The quotes keep the space at the end; %1$s is one of the learner's places. -->
-    <string name="checkin_starter_say">"我想说"</string>
-    <string name="checkin_starter_couldnt">"我没能说出"</string>
-    <string name="checkin_starter_place">"在%1$s我想问"</string>
-    <!-- Over a joke on the problem page while no model can write. -->
-    <string name="checkin_wait_joke_title">等待的时候</string>
+
+    <!-- Words of the old app's screens, brought back with its look (the same words in the old app). -->
+    <string name="checkin_question_coming_up">下次对话中有什么想说的吗？或者今天有什么没说好的？</string>
+    <string name="checkin_title_moment">记录一刻</string>
+    <string name="checkin_bar_tell">讲述</string>
+    <string name="checkin_bar_focus">重点</string>
+    <string name="checkin_bar_practice">练习</string>
+    <!-- The example of "Couldn't say it" in the More sheet (old checkin_example_missed_sentence). -->
+    <string name="checkin_example_missed_sentence">“我想说：如果您今晚确认，司机可以早点来。”</string>
 </resources>

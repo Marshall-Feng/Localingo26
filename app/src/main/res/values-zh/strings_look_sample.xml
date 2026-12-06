@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  strings_look_sample.xml (Chinese): the words of the two sample keys Gallito holds on Settings > Look. Both are the
+  translations of the old app (onboarding_next and the fourth of onboarding_goals), copied unchanged.
+-->
+<resources>
+    <string name="look_sample_next">下一步</string>
+    <string name="look_sample_travel">旅行</string>
+</resources>

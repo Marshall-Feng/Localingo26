@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   ic_splash_icon.xml: the icon of the system splash screen (Android 12 and later): Gallito's head on the cream rounded square, drawn on the 288 dp canvas the splash screen
-  expects. Its colors are written out on purpose: it is a
+  expects (from Gallito_assets v5.2, launch_screen/gallito_launch_icon_288dp.svg, converted path by path). Its colors are written out on purpose: it is a
   picture, and the same picture as the first frame of the launch animation.
 -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"

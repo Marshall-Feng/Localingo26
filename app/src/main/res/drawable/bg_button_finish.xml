@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  bg_button_finish.xml: the Finish key (the style Button.Finish), the Figma design's dark key for leaving a flow that is
+  bg_button_finish.xml: the Finish key (KeyKind.FINISH in ui/ClayKey.kt), the Figma design's dark key for leaving a flow that is
   done ("Back to Today"). It is the main key of a done page, never beside another main key. The microphone's colors:
   a dark face in Clay (cream in Night, starlight in Galaxy, yellow in Comic), on a ledge, 52 dp in all (a 48 dp face on
   a 4 dp ledge). Pressed, it moves down onto its ledge. Its words (on_ink) reach 4.5 to 1 in every theme.

@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   bg_bubble_learner.xml: the bubble of what the learner said (row_turn_learner.xml, checkin_ask.xml): a pale terracotta
-  tile on a slightly darker 3 dp ledge, with a smaller corner at the bottom end, for dark words. It is not a key: it does not press. A layout does not tint it: a tint paints the ledge the same color.
+  tile on a slightly darker 3 dp ledge, with a smaller corner at the bottom end, for dark words. It is not a key: it
+  does not press. A layout does not tint it: a tint paints the ledge the same color.
 -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item>

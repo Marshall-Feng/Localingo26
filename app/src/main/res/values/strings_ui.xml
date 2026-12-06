@@ -1,28 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  strings_ui.xml: the words the shared components (src/view/ui) speak by themselves: labels for the screen reader and
-  the
-  names of the kinds of label on a phrase.
+  strings_ui.xml: the words of the shared parts of ui/ and today/: the back key, the week strip's spoken
+  days, and the microphone (its words at rest and its timer, minutes and seconds such as 00:12).
+  The words are the words of the old app, copied unchanged (the new ones are marked).
 -->
 <resources>
-    <!-- The trash button of an item row, for the screen reader. -->
-    <string name="ui_delete">Delete</string>
-    <!-- The culture tip that goes with a phrase: %1$s is the note. -->
-    <string name="ui_phrase_tip">Tip: %1$s</string>
-    <!-- The week dots, for the screen reader: the day, then what happened. -->
-    <string name="ui_day_today">%1$s, today</string>
-    <string name="ui_day_checked_in">%1$s, checked in</string>
-    <string name="ui_day_used">%1$s, used a phrase</string>
-    <string name="ui_day_nothing">%1$s, nothing yet</string>
-    <!-- The description of the back arrow of a top bar. -->
     <string name="ui_back">Back</string>
-    <string name="ui_safety_note_title">A note from Gallito</string>
-    <string name="ui_setup_title">Set up Gallito first</string>
-    <string name="ui_setup_text">Gallito needs a model before he can help you. Choosing one takes about 2 minutes: a small model on this phone, Gemma, or a free online writer.</string>
-    <!-- The chip that opens the parts of a page folded on a short card, and the title of their sheet. -->
+    <string name="ui_day_nothing">%1$s, nothing yet</string>
+    <string name="ui_day_used">%1$s, used a phrase</string>
+    <string name="ui_day_checked_in">%1$s, checked in</string>
+    <string name="ui_day_today">%1$s, today</string>
+    <string name="mic_timer">%1$02d:%2$02d</string>
+
+    <!-- Words of the old app's screens, brought back with its look (the same words in the old app). -->
+    <string name="mic_tap_to_talk">Tap to talk</string>
+    <string name="mic_listening">Listening... tap to stop</string>
+    <string name="ui_terminate">Return to the main screen</string>
     <string name="ui_more">More</string>
-    <!-- The keys that turn the pages of a card or of a long list: the line between them, and what a screen reader calls each key. -->
-    <string name="ui_page_of">Page %1$d of %2$d</string>
-    <string name="ui_page_previous">Previous page</string>
-    <string name="ui_page_next">Next page</string>
+    <string name="ui_all_done">All done</string>
 </resources>

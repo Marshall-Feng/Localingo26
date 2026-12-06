@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  bg_button_danger.xml: the red key of a delete or a discard (the style Button.Danger, and the yes of a delete in a
-  dialog): a red face with a thin light rim on top, on a darker red ledge. Pressed, it moves down onto its ledge. Its
+  bg_button_danger.xml: the red key of a delete or a discard (KeyKind.DANGER in
+  ui/ClayKey.kt): a red face with a thin light rim on top, on a darker red ledge. Pressed, it moves down onto its ledge. Its
   white words reach 4.8 to 1 at the lightest top of the face. It cannot be used while disabled.
 -->
 <selector xmlns:android="http://schemas.android.com/apk/res/android">

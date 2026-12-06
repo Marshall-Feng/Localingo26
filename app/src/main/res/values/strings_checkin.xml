@@ -1,189 +1,35 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  strings_checkin.xml: the words of the check-in chat: what Gallito says, the buttons under the chat, the busy line for
-  each
-  step, and the labels of the result cards (the situation, the conversation and the translation).
+  strings_checkin.xml: the words of the check-in's first step, Tell, which Task 1 and Task 3 share (checkin/): the
+  choice between something coming up (Task 1) and a moment the learner could not say (Task 3), Gallito's question for
+  each, and typing instead of the microphone.
+  The words are the words of the old app, copied unchanged.
 -->
 <resources>
-    <!--
-      The pages of the check-in (Figma "Interface 1.3.x"): the caption over every title, the titles and the step text.
-    -->
-    <string name="checkin_caption">Daily check-in</string>
-    <string name="checkin_step_1">Step 1 of 4</string>
-    <string name="checkin_step_2">Step 2 of 4</string>
-    <string name="checkin_step_3">Step 3 of 4</string>
+    <string name="checkin_choice_coming_up">Coming up</string>
+    <string name="checkin_choice_missed">Couldn\'t say it</string>
+
+    <!-- "Coming up" (Task 1): the question and its example (old checkin_title_ask, checkin_example,
+       checkin_example_sentence). -->
     <string name="checkin_title_ask">What\'s coming up?</string>
-    <string name="checkin_title_win">What worked?</string>
-    <string name="checkin_title_focus">Did I get it right?</string>
-    <string name="checkin_title_conversation">Your talk</string>
-    <string name="checkin_title_translation">Your phrases</string>
-    <string name="checkin_title_done">Nice work!</string>
-    <string name="checkin_title_problem">That did not work</string>
-    <string name="checkin_title_finished">All done</string>
     <string name="checkin_example">For example</string>
-    <!-- The example under the question: a sentence that shows what an answer looks like (only an example, not a button). -->
     <string name="checkin_example_sentence">\"On Sunday\'s call I want to thank my partner\'s parents for the invitation, politely.\"</string>
-    <!-- The missed moment's example: Tell shows it or the one
-         above at random each time it opens. -->
-    <string name="checkin_example_missed_sentence">\"I wanted to say the driver could come earlier if you confirm tonight.\"</string>
+
+    <!-- "Couldn't say it" (Task 3): the two-line question (old diary_prompt_title and diary_prompt_body). -->
+    <string name="checkin_missed_ask_title">What did you want to say?</string>
+    <string name="checkin_missed_ask_body">But could not say correctly.</string>
+
+    <!-- Typing instead of the microphone (old checkin_type_instead, checkin_box_hint, checkin_send). -->
     <string name="checkin_type_instead">Type instead</string>
-    <string name="checkin_skip">Skip for today</string>
-    <string name="checkin_build">Yes, write my practice talk</string>
-    <string name="checkin_thinking_body">Using what you told me and the goals you set</string>
-    <string name="checkin_seconds">%1$d s</string>
-    <string name="checkin_start_over">Start over</string>
-    <string name="checkin_start_over_confirm">Delete this check-in and its new phrases and start again?</string>
-
-    <!-- What Gallito says by himself. -->
-    <string name="gallito_ask">Anything you want to say on your next conversation? Or something that did not go well today?</string>
-    <string name="gallito_nothing_today_ok">That is fine. Some days are quiet. I will be here tomorrow.</string>
-    <string name="gallito_win_ask">Nice! What did you say, and where?</string>
-    <string name="gallito_win_thanks">That is great. I added it to your week.</string>
-    <string name="gallito_translating">Great. I am making your phrases. You can leave this screen: they will be on Today.</string>
-    <string name="gallito_phrases_ready">Your phrases are ready.</string>
-    <string name="gallito_profile_saved">Done. I saved what we learned today.</string>
-
-    <!-- What the learner picked instead of typing. -->
-    <string name="checkin_chose_nothing">Nothing today</string>
-    <string name="checkin_demo_note">Demo model: only the example sentence gives a real answer. Any other text gets the default reply of the Demo model.</string>
-    <string name="checkin_chose_worked">Something that worked</string>
-
-    <!-- The box and the buttons under the chat. -->
     <string name="checkin_box_hint">What do you want to say?</string>
-    <string name="checkin_win_hint">What worked?</string>
-    <string name="checkin_reason_hint">What is different?</string>
     <string name="checkin_send">Send</string>
-    <string name="checkin_yes_conversation">Yes, make my phrases</string>
-    <string name="checkin_yes_translation">Looks good</string>
-    <string name="checkin_not_quite">Not quite</string>
-    <string name="checkin_back_to_situation">Back to your focus</string>
-    <string name="checkin_another_translation">Make another translation</string>
-    <string name="checkin_just_again">Just try again</string>
-    <string name="checkin_try_again">Try again</string>
-    <!-- After a busy free model: write with the model on the phone instead, and go on. -->
-    <string name="checkin_use_phone_model">Use the model on the phone</string>
-    <string name="checkin_change">Change what I said</string>
-    <!-- The done page's main button: the phrases of the check-in, then their practice. -->
-    <string name="checkin_see_your_phrases">See your phrases</string>
-    <string name="checkin_back_today">Back to Today</string>
-    <string name="checkin_cancel">Cancel</string>
 
-    <!-- The line while a step runs. %1$d is the seconds since it started. -->
-    <string name="checkin_busy_llm1">Gallito is working out what happened...</string>
-    <string name="checkin_busy_llm2">Gallito is writing a practice conversation...</string>
-    <string name="checkin_busy_llm3">Gallito is making your phrases...</string>
-    <string name="checkin_busy_llm4">Gallito is saving what you learned...</string>
-    <string name="checkin_busy_other">Gallito is working...</string>
-    <string name="checkin_stop">Stop</string>
-
-    <!-- The situation card. -->
-
-    <!-- The conversation card. -->
-    <string name="conversation_you_and">You and %1$s</string>
-    <string name="conversation_points">What you will practice</string>
-
-    <!-- The translation card. -->
-    <plurals name="translation_count">
-        <item quantity="one">%1$d phrase made</item>
-        <item quantity="other">%1$d phrases made</item>
-    </plurals>
-    <string name="checkin_open_setup">Set up Gallito</string>
-    <string name="checkin_check_key">Check my key</string>
-    <string name="checkin_step_4">Step 4 of 4</string>
-    <string name="checkin_name_tell">Tell</string>
-    <string name="checkin_name_focus">Focus</string>
-    <string name="checkin_name_talk">Your talk</string>
-    <string name="checkin_name_practice">Practice</string>
-    <string name="checkin_title_your_focus">Your focus</string>
-    <string name="checkin_progress_understand">Understanding what you told me</string>
-    <string name="checkin_progress_understood">Understood: %1$s</string>
-    <string name="checkin_progress_talk">Writing your practice talk</string>
-    <string name="checkin_progress_talk_done">Your talk: %1$s</string>
-    <string name="checkin_progress_phrases">Making your phrases</string>
-    <string name="checkin_progress_phrases_done">Your phrases are made</string>
-    <string name="checkin_progress_waiting">Waiting for the free model</string>
-    <string name="checkin_retry_title">The free model is busy</string>
-    <string name="checkin_retry_body">Gallito tries again by himself when the time is up. You do not need to do anything.</string>
-    <!-- The unit under the waiting countdown's number: "1 second", "18 seconds". -->
-    <plurals name="checkin_retry_seconds">
-        <item quantity="one">second</item>
-        <item quantity="other">seconds</item>
-    </plurals>
-    <string name="checkin_focus_says">Here is what I understood. Is it right?</string>
-    <string name="checkin_focus_says_again">Thanks. Is this closer?</string>
-    <string name="checkin_focus_where">Where</string>
-    <string name="checkin_focus_wanted">You want to say</string>
-    <string name="checkin_focus_hard">What makes it hard</string>
-    <string name="checkin_focus_guesses">My guesses</string>
-    <string name="checkin_changed">Changed after your note: \"%1$s\"</string>
-    <string name="checkin_turned_down">Versions you turned down: %1$d</string>
-    <string name="checkin_turned_down_item">%1$s Your note: %2$s</string>
-    <string name="checkin_reason_title">What should change?</string>
-    <string name="checkin_reason_line">Gallito will try again and will not repeat this version.</string>
-    <string name="checkin_reason_send">Try again with this</string>
-    <string name="checkin_reason_join">%1$s. %2$s</string>
-    <string name="checkin_quick_else">I meant something else</string>
-    <string name="checkin_quick_place">Wrong place or person</string>
-    <string name="checkin_quick_guess">Not right: %1$s</string>
-    <string name="checkin_title_check_phrases">Check your phrases</string>
-    <string name="checkin_translation_why">You changed something earlier, so I ask you to check this too.</string>
-    <string name="checkin_translation_why_note">I added a note to this. Please read it before we go on.</string>
-    <string name="checkin_translation_sentence">Your sentence</string>
-    <string name="checkin_translation_simple">Simple</string>
-    <string name="checkin_translation_fuller">Fuller</string>
-    <string name="checkin_translation_phrases">Key phrases</string>
-    <string name="checkin_talk_language">In your own language for now. After your yes, Gallito puts it into the language you learn.</string>
-    <string name="conversation_you">You</string>
-    <!-- What a screen reader says for a line of the talk: %1$s is who says it ("You"), %2$s the line. -->
-    <string name="conversation_line_spoken">%1$s: %2$s</string>
-    <string name="checkin_quick_formal">Too formal</string>
-    <string name="checkin_quick_casual">Too casual</string>
-    <string name="checkin_quick_person">Wrong person</string>
-    <string name="checkin_quick_long">Too long</string>
-    <string name="checkin_problem_title_stopped">Stopped</string>
-    <string name="checkin_problem_title_busy">The free model needs a short break</string>
-    <string name="checkin_problem_title_bad_reply">The answer did not come out right</string>
-    <string name="checkin_problem_title_unreachable">Gallito could not reach the model</string>
-    <string name="checkin_problem_title_key">Your key was not accepted</string>
-    <string name="checkin_problem_title_not_found">That model could not be found</string>
-    <string name="checkin_problem_title_not_ready">Gallito is not set up yet</string>
-    <string name="checkin_problem_title_unexpected">Something went wrong</string>
-    <string name="checkin_problem_title_saved">Your phrases are ready</string>
-    <string name="checkin_problem_body_stopped">You stopped Gallito. Nothing was kept from this step.</string>
-    <string name="checkin_problem_body_busy">Everything you made is kept.</string>
-    <string name="checkin_problem_body_bad_reply">Gallito asked three times and could not use the answer. Try again in a moment.</string>
-    <string name="checkin_problem_body_unreachable">This phone seems to be offline, or the model\'s server did not answer.</string>
-    <string name="checkin_problem_body_internet_off">\"<annotation mark="key">Use the internet</annotation>\" is off in <annotation mark="key">Settings</annotation>, so Gallito cannot reach the online model.</string>
-    <string name="checkin_problem_body_key">The provider did not accept the key saved on this phone. It may have been deleted on the provider\'s site.</string>
-    <string name="checkin_problem_body_not_found">The provider does not know this model any more. Choose another one when you set up Gallito.</string>
-    <string name="checkin_problem_body_not_ready">Gallito needs a model for this step. Choose one when you set up Gallito.</string>
-    <string name="checkin_problem_body_unexpected">Try again. If it happens again, start over.</string>
-    <string name="checkin_problem_body_saved">Gallito could not save what he learned today. Your phrases are ready, and you can try saving again.</string>
-    <string name="checkin_kept">Kept</string>
-    <string name="checkin_kept_words">What you said: %1$s</string>
-    <string name="checkin_kept_focus">Your focus: %1$s</string>
-    <string name="checkin_kept_talk">Your talk: %1$s</string>
-    <string name="checkin_kept_phrases">Your phrases are ready</string>
-    <string name="checkin_go_on">Go on</string>
-    <string name="checkin_open_settings">Open Settings</string>
-    <string name="checkin_try_saving">Try saving again</string>
-    <string name="checkin_back_to_talk">Back to your talk</string>
-    <string name="checkin_try_again_in">Try again in %1$d:%2$02d</string>
-    <string name="checkin_done_say_it">Now you can say it</string>
-    <string name="checkin_done_says">Your phrases are ready. Want to try them out now?</string>
-    <string name="checkin_done_remember">Gallito will remember</string>
-    <string name="checkin_done_remember_where">You can see and delete this in My data.</string>
-    <string name="checkin_done_not_kept">This check-in is not added to your profile.</string>
-    <string name="checkin_title_follow_up">One more question</string>
-    <string name="checkin_follow_number">%1$d of %2$d</string>
-    <string name="checkin_follow_guess">If you skip, Gallito goes on with: %1$s</string>
-    <string name="checkin_follow_hint">Your answer</string>
-    <string name="checkin_follow_answer">Answer</string>
-    <string name="checkin_follow_skip">Skip this question</string>
-    <!-- Sentence starters on the check-in's question page: a tap starts the sentence in the box. The quotes keep the space at the end; %1$s is one of the learner's places. -->
-    <string name="checkin_starter_say">"I want to say "</string>
-    <string name="checkin_starter_couldnt">"I couldn\'t say "</string>
-    <string name="checkin_starter_place">"At the %1$s I wanted to ask "</string>
-    <!-- Over a joke on the problem page while no model can write. -->
-    <string name="checkin_wait_joke_title">While we wait</string>
+    <!-- Words of the old app's screens, brought back with its look (the same words in the old app). -->
+    <string name="checkin_question_coming_up">Anything you want to say on your next conversation? Or something that did not go well today?</string>
+    <string name="checkin_title_moment">Save a moment</string>
+    <string name="checkin_bar_tell">Tell</string>
+    <string name="checkin_bar_focus">Focus</string>
+    <string name="checkin_bar_practice">Practice</string>
+    <!-- The example of "Couldn't say it" in the More sheet (old checkin_example_missed_sentence). -->
+    <string name="checkin_example_missed_sentence">\"I wanted to say the driver could come earlier if you confirm tonight.\"</string>
 </resources>

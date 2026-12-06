@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  dimens_stage.xml: the sizes of the living stage and of the old app's parts that came back with it (the old app's
+  dimens.xml): where the shown card's top edge is, its margins, ledge and corners, the shelf behind it, the sky keys,
+  Gallito's heights on the cards, and the corners and bands of boxes, fields and bubbles.
+-->
+<resources>
+    <!-- The shown card's top edge, under the status bar: Today's (the hero card, Gallito big) and every other page's. -->
+    <dimen name="stage_tile_top_hero">300dp</dimen>
+    <dimen name="stage_tile_top">185dp</dimen>
+    <!-- The card's room from the window's sides and bottom, its ledge, and its corners (Clay and Night). -->
+    <dimen name="stage_card_margin">12dp</dimen>
+    <dimen name="stage_card_ledge">5dp</dimen>
+    <dimen name="radius_stage_card">28dp</dimen>
+    <dimen name="radius_stage_notebook">12dp</dimen>
+    <!-- The room inside a card: at its sides, at its top, and at its bottom over the ledge. -->
+    <dimen name="stage_card_padding">20dp</dimen>
+    <dimen name="stage_card_padding_top">8dp</dimen>
+    <dimen name="stage_card_padding_bottom">16dp</dimen>
+    <!-- The shelf behind the card's top edge: its light rim, its front and its dark ledge. -->
+    <dimen name="stage_shelf_rim">6dp</dimen>
+    <dimen name="stage_shelf_front">14dp</dimen>
+    <dimen name="stage_shelf_ledge">5dp</dimen>
+    <!-- The round keys over the sky: how far under the status bar they sit (their side margin is stage_card_margin). -->
+    <dimen name="stage_sky_key_top">6dp</dimen>
+    <!-- Gallito on the card's top edge, from his feet to his comb: big on Today, smaller on every other page. -->
+    <dimen name="gallito_height_hero">268dp</dimen>
+    <dimen name="gallito_height_card">164dp</dimen>
+    <!-- Today's first slot (Gallito's bubble, or the notification in its place) at least this tall. -->
+    <dimen name="today_bubble_height">86dp</dimen>
+    <!-- A box's corners, a field's band and inner corners, a bubble tail's corner and how far its ledge is moved. -->
+    <dimen name="radius_box">14dp</dimen>
+    <dimen name="field_band">4dp</dimen>
+    <dimen name="radius_field_inner">12dp</dimen>
+    <dimen name="radius_tail">4dp</dimen>
+    <dimen name="tail_ledge_shift">2.8dp</dimen>
+    <!-- The disc of an icon row (Focus, Where you are, the notice), and the record key's face while it listens (it
+         is size_mic, 80 dp, while it waits). -->
+    <dimen name="size_disc">40dp</dimen>
+    <dimen name="size_record_key_small">51dp</dimen>
+    <!-- The heard words while the record key listens (the old app's speech box): beside the
+         top of Gallito's listening close-up, which rises from the window's bottom left (the gallito module's
+         Gallito.kt gives its box). The practices' place (Task 1's practice, "Try to say"), measured from the bottom
+         left of the card's content: in from its left side, up from its bottom (the box's bottom edge; it grows
+         upward), and the widest it grows (it stays inside the card). On the demo phone (a 24 dp navigation bar) the
+         box's left edge is 192 dp from the window's left and its bottom edge 205 dp up, clear of Gallito at that
+         height (at most 158 dp across, 181 dp in his short overshoot) and above the small stop key. -->
+    <dimen name="heard_words_start">160dp</dimen>
+    <dimen name="heard_words_bottom">148dp</dimen>
+    <dimen name="heard_words_width">184dp</dimen>
+    <!-- On Tell the box is beside the small stop key, in its row (its bottom edge level with the key's middle, up to
+         the key less a gap): in from the left of the card's content by this much, right of the "More" key above it
+         and clear of the top of Gallito's comb under it. -->
+    <dimen name="heard_words_start_beside">104dp</dimen>
+    <!-- On Check Notes the box hangs right under the note's card (it grows downward, up to the small stop key less
+         a gap): in from the left of the card's content by this much, so its left edge is at least 160 dp from the
+         window's left, right of the top of Gallito's comb (at most 158 dp across from 200 to 233 dp up). -->
+    <dimen name="heard_words_start_row">128dp</dimen>
+    <!-- The step bar's parts and the room for its labels. -->
+    <dimen name="step_bar_height">6dp</dimen>
+    <!-- Settings' tiles: their height at least. -->
+    <dimen name="settings_tile_height">82dp</dimen>
+    <!-- The talk bubble of the learner, about this wide. -->
+    <dimen name="learner_bubble_width">230dp</dimen>
+    <!-- Today's goal bar. -->
+    <dimen name="goal_bar_height">12dp</dimen>
+    <!-- Today's week strip: a day's circle. -->
+    <dimen name="day_circle">38dp</dimen>
+</resources>

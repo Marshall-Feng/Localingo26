@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  notebook_quiet.xml: Notebook's a quiet button (and Discard): a hand-drawn wavy line under its words: the usual drawable (bg_button_quiet, in Notebook's colors) sketched over by hand
-  (SketchedDrawable.kt: a wobbly ink outline drawn twice and pencil hatching where the ledge was). The Notebook theme
-  names it for its style.
+  notebook_quiet.xml: Notebook's quiet button (and Discard): the usual drawable (bg_button_quiet, in Notebook's colors)
+  with a hand-drawn wavy line under its words (SketchedDrawable.kt, its "underline" kind). The Notebook theme names it
+  for its style.
 -->
-<com.localingo.view.ui.SketchedDrawable xmlns:android="http://schemas.android.com/apk/res/android"
+<com.localingo.ui.theme.SketchedDrawable xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:drawable="@drawable/bg_button_quiet"
     app:sketch="underline"

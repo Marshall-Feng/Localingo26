@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  bg_card.xml: a card (the style Card): a white tile with a hairline around its face, on a thin sand ledge. The soft
+  bg_card.xml: a card (ui/Card.kt): a white tile with a hairline around its face, on a thin sand ledge. The soft
   warm shadow under it comes from the view's elevation; the style's bottom padding keeps the words off the ledge.
 -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">

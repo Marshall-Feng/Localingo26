@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  strings_look_sample.xml: the words of the two sample keys Gallito holds on Settings > Look, so the learner sees the
+  chosen look on real keys: the main key "Next" and the goal chip "Travel". Both are the words of the old app (its
+  first launch: onboarding_next and the fourth of onboarding_goals), copied unchanged.
+-->
+<resources>
+    <string name="look_sample_next">Next</string>
+    <string name="look_sample_travel">Travel</string>
+</resources>
