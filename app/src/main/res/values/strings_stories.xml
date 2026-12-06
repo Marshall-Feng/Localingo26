@@ -13,7 +13,7 @@
     <!-- Task 1, the check-in (Storyboard 1: a Sunday video call with a partner's parents). -->
     <!-- Task 1 Tell: the words the record key hears; Writing: the done row "What you said: ..." (es and zh: the old
       app's example sentence, strings_checkin.xml). -->
-    <string name="story1_learner_says">On Sunday\'s call I want to thank my partner\'s parents for the invitation, politely.</string>
+    <string name="story1_learner_says">On Sunday\'s call I want to thank my partner\'s parents for the invitation, and tell them politely that our December visit is not certain yet, but it looks good.</string>
     <!-- Task 1 Focus: the Where row. -->
     <string name="story1_understanding_context">On the Sunday video call with your partner\'s parents, who are from Mexico and invited you both to visit in December.</string>
     <!-- Task 1 Focus: You want to say. -->
