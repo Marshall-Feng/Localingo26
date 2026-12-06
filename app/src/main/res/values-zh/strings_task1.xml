@@ -48,7 +48,7 @@
     <string name="task1_go_on">继续</string>
 
     <string name="task1_done_title">做得好！</string>
-    <string name="task1_done_say_it">现在你可以说出来了</string>
+    <string name="task1_done_say_it">你的短语</string>
     <plurals name="task1_kept">
         <item quantity="other">已保留 %1$d 条短语</item>
     </plurals>
