@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  strings_stories.xml (Chinese): the translation of values/strings_stories.xml, with the same names.
+  Every line of this file is NEW, written for this demo.
+-->
+<resources>
+    <!-- Task 1, the check-in (Storyboard 1: a Sunday video call with a partner's parents). -->
+    <!-- Task 1 Tell: the words the record key hears; Writing: the done row "What you said: ..." (es and zh: the old
+      app's example sentence, strings_checkin.xml). -->
+    <string name="story1_learner_says">周日通话时，我想礼貌地感谢伴侣的父母邀请我。</string>
+    <!-- Task 1 Focus: the Where row. -->
+    <string name="story1_understanding_context">周日与伴侣父母的视频通话中。他们来自墨西哥，邀请你们俩十二月去看望他们。</string>
+    <!-- Task 1 Focus: You want to say. -->
+    <string name="story1_understanding_message">非常感谢你们的邀请！还没定下来，不过看起来不错。</string>
+    <!-- Task 1 Focus after Not quite: the Where row. -->
+    <string name="story1_corrected_context">还是那次周日视频通话，稍后伴侣的母亲问你们十二月是否确定会去。</string>
+    <!-- Task 1 Focus after Not quite: You want to say. -->
+    <string name="story1_corrected_message">还没定下来，不过看起来不错。我们周五就知道了。</string>
+    <!-- Task 1 Writing: the done row "Your talk: ...". -->
+    <string name="story1_talk_title">感谢十二月的邀请</string>
+    <!-- Task 1 Practice: the partner's name over her bubble (first letter made capital). -->
+    <string name="story1_talk_partner">伴侣的母亲</string>
+    <!-- Not shown (the practice talk's line 1). -->
+    <string name="story1_line1_english">非常感谢你们十二月的邀请！</string>
+    <!-- Task 1 Practice: the meaning under the partner's line. -->
+    <string name="story1_line2_english">那么，你们确定要来了吗？</string>
+    <!-- Task 1 Practice: the meaning under Try saying and in the learner's bubble. -->
+    <string name="story1_line3_english">还没定下来，不过看起来不错。</string>
+    <!-- Not shown (the practice talk's line 4). -->
+    <string name="story1_line4_english">那你什么时候能知道？</string>
+    <!-- Not shown (the practice talk's line 5). -->
+    <string name="story1_line5_english">我想是周五吧。到时告诉你们。</string>
+    <!-- Not shown (the practice talk's line 6). -->
+    <string name="story1_line6_english">太好了！希望见到你们俩。</string>
+    <!-- Task 1 phrase card 1 of 2 and Done: the meaning. -->
+    <string name="story1_phrase1_meaning">还没定下来，不过看起来不错。</string>
+    <!-- Task 1 phrase card 1 of 2: the tip under the divider. -->
+    <string name="story1_phrase1_usage">对一个计划给出诚实又带着希望的“也许”。</string>
+    <!-- Task 1 phrase card 2 of 2 and Done: the meaning. -->
+    <string name="story1_phrase2_meaning">那你什么时候能知道？</string>
+    <!-- Task 1 phrase card 2 of 2: the tip under the divider. -->
+    <string name="story1_phrase2_usage">说了“也许”之后，你很可能会听到这个问题。</string>
+    <!-- Not shown (key phrase 3). -->
+    <string name="story1_phrase3_meaning">我想是周五吧。</string>
+    <!-- Not shown (key phrase 3). -->
+    <string name="story1_phrase3_usage">说出一个可能的日子，但不作保证。</string>
+    <!-- Not shown (key phrase 4). -->
+    <string name="story1_phrase4_meaning">到时告诉你们（大家）。</string>
+    <!-- Not shown (key phrase 4). -->
+    <string name="story1_phrase4_usage">向不止一个人承诺会告诉他们消息。</string>
+
+    <!-- Task 2, phrases at a place (Storyboard 2: at the gym). Each set has a title and three phrases. -->
+    <!-- Task 2 What fits today?: a choice; the writing row "Understood: ...". -->
+    <string name="story2_chat_title">和朋友聊天</string>
+    <!-- Task 2 (Chat with friends set): a phrase's meaning on the overview, the phrase page and Done. -->
+    <string name="story2_chat_1_meaning">你还剩几组？</string>
+    <!-- Task 2 (Chat with friends set): the tip under a phrase's meaning on the phrase page. -->
+    <string name="story2_chat_1_usage">在组间休息时和朋友聊天。</string>
+    <!-- Task 2 (Chat with friends set): a phrase's meaning on the overview, the phrase page and Done. -->
+    <string name="story2_chat_2_meaning">加油，再来两个！</string>
+    <!-- Task 2 (Chat with friends set): the tip under a phrase's meaning on the phrase page. -->
+    <string name="story2_chat_2_usage">给朋友加油。</string>
+    <!-- Task 2 (Chat with friends set): a phrase's meaning on the overview, the phrase page and Done. -->
+    <string name="story2_chat_3_meaning">周四一起练吗？</string>
+    <!-- Task 2 (Chat with friends set): the tip under a phrase's meaning on the phrase page. -->
+    <string name="story2_chat_3_usage">和朋友约时间。</string>
+    <!-- Task 2 What fits today?: a choice; the writing row "Understood: ...". -->
+    <string name="story2_machines_title">询问器械</string>
+    <!-- Task 2 (Ask about machines set): a phrase's meaning on the overview, the phrase page and Done. -->
+    <string name="story2_machines_1_meaning">这台器械有人用吗？</string>
+    <!-- Task 2 (Ask about machines set): the tip under a phrase's meaning on the phrase page. -->
+    <string name="story2_machines_1_usage">使用器械之前。</string>
+    <!-- Task 2 (Ask about machines set): a phrase's meaning on the overview, the phrase page and Done. -->
+    <string name="story2_machines_2_meaning">座椅怎么调？</string>
+    <!-- Task 2 (Ask about machines set): the tip under a phrase's meaning on the phrase page. -->
+    <string name="story2_machines_2_usage">向工作人员询问器械怎么用。</string>
+    <!-- Task 2 (Ask about machines set): a phrase's meaning on the overview, the phrase page and Done. -->
+    <string name="story2_machines_3_meaning">你能教我怎么用吗？</string>
+    <!-- Task 2 (Ask about machines set): the tip under a phrase's meaning on the phrase page. -->
+    <string name="story2_machines_3_usage">请别人示范给你看。</string>
+    <!-- Not shown (the name of the first Different ones set after Chat with friends). -->
+    <string name="story2_smalltalk_title">在健身房闲聊</string>
+    <!-- Task 2 (Small talk at the gym set): a phrase's meaning on the overview, the phrase page and Done. -->
+    <string name="story2_smalltalk_1_meaning">今天练得怎么样？</string>
+    <!-- Task 2 (Small talk at the gym set): the tip under a phrase's meaning on the phrase page. -->
+    <string name="story2_smalltalk_1_usage">在健身房和朋友开始聊天。</string>
+    <!-- Task 2 (Small talk at the gym set): a phrase's meaning on the overview, the phrase page and Done. -->
+    <string name="story2_smalltalk_2_meaning">你看起来更壮了！</string>
+    <!-- Task 2 (Small talk at the gym set): the tip under a phrase's meaning on the phrase page. -->
+    <string name="story2_smalltalk_2_usage">称赞朋友。</string>
+    <!-- Task 2 (Small talk at the gym set): a phrase's meaning on the overview, the phrase page and Done. -->
+    <string name="story2_smalltalk_3_meaning">你总是早上来吗？</string>
+    <!-- Task 2 (Small talk at the gym set): the tip under a phrase's meaning on the phrase page. -->
+    <string name="story2_smalltalk_3_usage">问问朋友平时的安排。</string>
+    <!-- Not shown (the name of the second Different ones set after Chat with friends). -->
+    <string name="story2_workout_title">训练后聊天</string>
+    <!-- Task 2 (Chat after the workout set): a phrase's meaning on the overview, the phrase page and Done. -->
+    <string name="story2_workout_1_meaning">你今天练什么，腿还是手臂？</string>
+    <!-- Task 2 (Chat after the workout set): the tip under a phrase's meaning on the phrase page. -->
+    <string name="story2_workout_1_usage">问朋友今天练什么。</string>
+    <!-- Task 2 (Chat after the workout set): a phrase's meaning on the overview, the phrase page and Done. -->
+    <string name="story2_workout_2_meaning">我累坏了，不过值得。</string>
+    <!-- Task 2 (Chat after the workout set): the tip under a phrase's meaning on the phrase page. -->
+    <string name="story2_workout_2_usage">说说高强度训练后的感受。</string>
+    <!-- Task 2 (Chat after the workout set): a phrase's meaning on the overview, the phrase page and Done. -->
+    <string name="story2_workout_3_meaning">今天练得不错！周一见。</string>
+    <!-- Task 2 (Chat after the workout set): the tip under a phrase's meaning on the phrase page. -->
+    <string name="story2_workout_3_usage">训练后和朋友道别。</string>
+    <!-- Not shown (the name of the first Different ones set after Ask about machines). -->
+    <string name="story2_share_title">共用器械</string>
+    <!-- Task 2 (Share a machine set): a phrase's meaning on the overview, the phrase page and Done. -->
+    <string name="story2_share_1_meaning">你还要用这台器械很久吗？</string>
+    <!-- Task 2 (Share a machine set): the tip under a phrase's meaning on the phrase page. -->
+    <string name="story2_share_1_usage">问器械什么时候空出来。</string>
+    <!-- Task 2 (Share a machine set): a phrase's meaning on the overview, the phrase page and Done. -->
+    <string name="story2_share_2_meaning">你休息的时候我能做一组吗？</string>
+    <!-- Task 2 (Share a machine set): the tip under a phrase's meaning on the phrase page. -->
+    <string name="story2_share_2_usage">请求在组间休息时共用器械。</string>
+    <!-- Task 2 (Share a machine set): a phrase's meaning on the overview, the phrase page and Done. -->
+    <string name="story2_share_3_meaning">当然，我们轮流用吧。</string>
+    <!-- Task 2 (Share a machine set): the tip under a phrase's meaning on the phrase page. -->
+    <string name="story2_share_3_usage">别人想共用时答应对方。</string>
+    <!-- Not shown (the name of the second Different ones set after Ask about machines). -->
+    <string name="story2_more_title">更多器械问题</string>
+    <!-- Task 2 (More about machines set): a phrase's meaning on the overview, the phrase page and Done. -->
+    <string name="story2_more_1_meaning">我该放多重？</string>
+    <!-- Task 2 (More about machines set): the tip under a phrase's meaning on the phrase page. -->
+    <string name="story2_more_1_usage">问器械该调多重。</string>
+    <!-- Task 2 (More about machines set): a phrase's meaning on the overview, the phrase page and Done. -->
+    <string name="story2_more_2_meaning">打扰一下，这台器械能用吗？</string>
+    <!-- Task 2 (More about machines set): the tip under a phrase's meaning on the phrase page. -->
+    <string name="story2_more_2_usage">向工作人员询问一台好像坏了的器械。</string>
+    <!-- Task 2 (More about machines set): a phrase's meaning on the overview, the phrase page and Done. -->
+    <string name="story2_more_3_meaning">我用完了，你用吧。</string>
+    <!-- Task 2 (More about machines set): the tip under a phrase's meaning on the phrase page. -->
+    <string name="story2_more_3_usage">告诉别人器械空出来了。</string>
+
+    <!-- Task 3, a missed moment (Storyboard 3: a hotel front desk). -->
+    <!-- Task 3: what the record key first hears on Tell, with one word misheard (Check Notes shows it). -->
+    <string name="story3_heard_words">我想说：如果您金碗确认，司机可以早点来。</string>
+    <!-- Task 3 Check Notes: the words the record key hears when the learner says them again (then the note's words) (es
+      and zh: the old app's example sentence, strings_checkin.xml). -->
+    <string name="story3_learner_says">我想说：如果您今晚确认，司机可以早点来。</string>
+    <!-- Task 3 Past notes: the note's title. -->
+    <string name="story3_note_title">预约司机</string>
+    <!-- Not shown (the talk's line 1). -->
+    <string name="story3_line1_english">下午好，有什么可以帮您？</string>
+    <!-- Not shown (the talk's line 2). -->
+    <string name="story3_line2_english">明天司机能早点来吗？</string>
+    <!-- Task 3 Try to say and Done: the meaning. -->
+    <string name="story3_line3_english">可以，只要您今晚确认。</string>
+    <!-- Not shown (the talk's line 4). -->
+    <string name="story3_line4_english">好的，那我现在就确认。请七点来。</string>
+    <!-- Not shown (the talk's line 5). -->
+    <string name="story3_line5_english">好的。司机七点会到这里。</string>
+    <!-- Not shown (the talk's line 6). -->
+    <string name="story3_line6_english">非常感谢。</string>
+    <!-- Not shown (Task 3's key phrase 1). -->
+    <string name="story3_phrase1_meaning">可以，只要您今晚确认。</string>
+    <!-- Not shown (Task 3's key phrase 1). -->
+    <string name="story3_phrase1_usage">礼貌地答应，但附带一个条件。</string>
+    <!-- Not shown (Task 3's key phrase 2). -->
+    <string name="story3_phrase2_meaning">明天司机能早点来吗？</string>
+    <!-- Not shown (Task 3's key phrase 2). -->
+    <string name="story3_phrase2_usage">客人的请求，下次再听到时你就能听懂。</string>
+    <!-- Not shown (Task 3's key phrase 3). -->
+    <string name="story3_phrase3_meaning">有什么可以帮您？</string>
+    <!-- Not shown (Task 3's key phrase 3). -->
+    <string name="story3_phrase3_usage">在前台招呼客人。</string>
+    <!-- Not shown (Task 3's key phrase 4). -->
+    <string name="story3_phrase4_meaning">七点会到这里</string>
+    <!-- Not shown (Task 3's key phrase 4). -->
+    <string name="story3_phrase4_usage">确认接人的时间。</string>
+</resources>

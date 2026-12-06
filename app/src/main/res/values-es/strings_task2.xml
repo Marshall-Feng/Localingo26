@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  strings_task2.xml (Spanish): the translation of values/strings_task2.xml. The same names and the same placeholders
+  as the English file; plurals have the quantities of the language.
+  Most words are the translations of the old app, copied unchanged. The words marked NEW are new for this demo.
+-->
+<resources>
+    <string name="place_gym">gimnasio</string>
+
+    <!-- NEW -->
+    <string name="notice_new_card">1 tarjeta nueva</string>
+    <!-- NEW -->
+    <string name="notice_place_cards">Frases para los lugares a los que vas</string>
+    <!-- NEW -->
+    <string name="notice_dismiss">Cerrar</string>
+
+    <string name="place_at">¿Estás en %1$s?</string>
+    <string name="place_fits">¿Qué te sirve hoy?</string>
+    <string name="place_not_today">Hoy no</string>
+
+    <string name="place_busy_title">Gallito está escribiendo frases para %1$s</string>
+    <plurals name="place_overview_title">
+        <item quantity="one">Aquí tienes %1$d frase para %2$s. ¿La practicas?</item>
+        <item quantity="many">Aquí tienes %1$d frases para %2$s. ¿Las practicas?</item>
+        <item quantity="other">Aquí tienes %1$d frases para %2$s. ¿Las practicas?</item>
+    </plurals>
+    <string name="place_practice_these">Practicar estas</string>
+    <string name="place_different">Otras distintas</string>
+
+    <string name="place_position">%1$d de %2$d</string>
+    <string name="place_practice_label">Práctica</string>
+    <string name="place_translation">Traducción</string>
+    <string name="place_pronunciation">Cómo se dice: %1$s</string>
+    <string name="place_keep_it">Guardarla</string>
+    <string name="place_keep_finish">Guardarla y terminar</string>
+    <string name="place_skip">Omitir</string>
+
+    <string name="place_tone_casual">Casual</string>
+    <string name="place_tone_neutral">Neutral</string>
+    <string name="place_tone_polite">Cortés</string>
+    <string name="place_tone_formal">Formal</string>
+
+    <plurals name="place_end_kept">
+        <item quantity="one">Se conservó %1$d frase</item>
+        <item quantity="many">Se conservaron %1$d frases</item>
+        <item quantity="other">Se conservaron %1$d frases</item>
+    </plurals>
+    <string name="place_end_none">No se conservó ninguna frase.</string>
+    <string name="place_done">Listo</string>
+
+    <!-- Words of the old app's screens, brought back with its look (the same words in the old app). -->
+    <string name="place_practice_caption">Conjunto de práctica</string>
+    <!-- Gallito writes the set: the working page's soft line and its two rows (old checkin_thinking_body,
+         checkin_progress_understood, checkin_progress_phrases). -->
+    <string name="place_busy_line">Con lo que me contaste y las metas que fijaste</string>
+    <string name="place_progress_choice">Entendido: %1$s</string>
+    <string name="place_progress_phrases">Creando tus frases</string>
+</resources>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  bg_chip_add.xml: the chip that adds one (the style Chip.Add): an empty slot with a dashed terracotta edge, 40 dp drawn
+  bg_chip_add.xml: the chip that adds one (AddChip in ui/Chip.kt): an empty slot with a dashed terracotta edge, 40 dp drawn
   inside its 48 dp to touch, see-through so the page shows. Pressed, the slot fills with the pale pressed color.
 -->
 <inset xmlns:android="http://schemas.android.com/apk/res/android"

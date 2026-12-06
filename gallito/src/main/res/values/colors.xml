@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  colors.xml: the gallito module's own colors.
+  gallito_scrim is the color the page dims with behind Gallito's close-up while the learner speaks
+  (player/CloseUpMove.kt draws it at 7 percent). It is the app's Clay scrim; at 7 percent the five themes' scrims
+  (all near black) look the same, so one color serves every theme.
+-->
+<resources>
+    <color name="gallito_scrim">#1A1411</color>
+</resources>

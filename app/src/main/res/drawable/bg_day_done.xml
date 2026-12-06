@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   bg_day_done.xml: a day with a check-in: a pale terracotta disc in the week strip of Today (WeekStrip.kt).
-  It is a flat disc, not a key: the days only show the week and open nothing. The
-  face keeps the key's colors, so a theme colors it the same way.
+  It is a flat disc, not a key: the days only show the week and open nothing. The face keeps the key's colors, so a
+  theme colors it the same way.
 -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android"
     android:shape="oval">

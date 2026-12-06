@@ -1,29 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  themes.xml: the base of the five learner themes, and the themes of the dialogs and the sheet, with the few framework
-  widgets they restyle (the buttons and the title of a dialog, the time picker). The base starts from the framework's
-  own Material theme (android:Theme.Material.Light.NoActionBar, not DeviceDefault: a phone maker's DeviceDefault theme
-  changes the framework's widgets, the AOSP Material one looks the same on every phone). It names colors only by name:
-  each theme (theme_clay.xml, the default Theme.Localingo, and theme_night, galaxy, comic, notebook) gives the values,
-  its fonts and its system bar icons. A dialog's theme is laid over the window's theme, so it takes the same colors.
+  themes.xml: the base of the five learner themes. The base starts from the framework's own Material theme
+  (android:Theme.Material.Light.NoActionBar, not DeviceDefault: a phone maker's DeviceDefault theme changes the
+  framework's parts, the AOSP Material one looks the same on every phone). It names colors only by name: each theme
+  (theme_clay.xml, the default Theme.Localingo, and theme_night, galaxy, comic, notebook) gives the values, its fonts,
+  its shapes and its system bar icons. The pages are drawn by Compose, which reads all of it from the theme
+  (ui/theme/AppTheme.kt).
 -->
 <resources>
     <style name="Theme.Localingo.Base" parent="android:Theme.Material.Light.NoActionBar">
         <!--
-          The window's background (the cream page with its warm wash at the top, bg_window.xml) and the default
-          background of anything that asks the theme for one.
+          The window's background (the cream page with its warm wash at the top, bg_window.xml), shown while the app
+          starts, and the default background of anything that asks the theme for one.
         -->
         <item name="android:windowBackground">@drawable/bg_window</item>
+        <!-- How dark the page gets behind a question or a sheet (a dialog window): the old app's light dim. -->
+        <item name="android:backgroundDimAmount">0.32</item>
         <item name="android:colorBackground">@color/screen</item>
         <!--
-          How dark the soft shadows under keys and cards are, at most (each part tints its shadow with a warm color,
-          widgets.xml).
-        -->
-        <item name="android:spotShadowAlpha">0.24</item>
-        <item name="android:ambientShadowAlpha">0.05</item>
-        <!--
-          The accent: the terracotta, in the controls the framework draws (a text cursor, a selection handle, a progress
-          bar).
+          The accent: the terracotta, in the controls the framework draws (a text cursor, a selection handle).
         -->
         <item name="android:colorPrimary">@color/accent</item>
         <item name="android:colorAccent">@color/accent</item>
@@ -31,21 +26,14 @@
         <item name="android:colorControlNormal">@color/text_soft</item>
         <item name="android:colorControlActivated">@color/accent</item>
         <item name="android:colorControlHighlight">@color/ripple</item>
-        <item name="android:colorBackgroundFloating">@color/card</item>
         <!--
           Text: the text color, the quiet color for hints and secondary text, and the pale terracotta behind selected
           text.
         -->
         <item name="android:textColorPrimary">@color/text</item>
         <item name="android:textColorSecondary">@color/text_soft</item>
-        <item name="android:textColorTertiary">@color/text_soft</item>
         <item name="android:textColorHint">@color/text_soft</item>
-        <item name="android:textColorLink">@color/accent_strong</item>
         <item name="android:textColorHighlight">@color/accent_soft</item>
-        <!-- The questions and the time picker take their own looks, below. -->
-        <item name="android:alertDialogTheme">@style/Theme.Localingo.Dialog</item>
-        <item name="android:timePickerDialogTheme">@style/Theme.Localingo.Dialog</item>
-        <item name="android:timePickerStyle">@style/TimePicker</item>
         <!--
           The system's splash screen (Android 12 and later, no library): the beige of the launch animation with
           Gallito's icon in the middle.
@@ -53,90 +41,17 @@
         <item name="android:windowSplashScreenBackground">@color/splash</item>
         <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_splash_icon</item>
         <!--
-          The system bars are transparent (the app is drawn behind them). These two ask for dark icons on them, which is
-          right on a light theme; a dark theme asks for light icons (theme_*.xml).
+          The system bars are see-through: the app is drawn behind them (MainActivity), so the theme's page shows under
+          the clock and the navigation keys. Android 15 and later do this by themselves; these two items are for
+          Android 12 to 14.
+        -->
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <!--
+          Dark icons on the system bars, which is right on a light theme; a dark theme asks for light icons
+          (theme_*.xml). ui/theme/SystemBarIcons.kt applies the chosen theme's wish when the learner changes the theme.
         -->
         <item name="android:windowLightStatusBar">true</item>
         <item name="android:windowLightNavigationBar">true</item>
-    </style>
-
-    <!--
-      A question or a choice in a dialog: a white tile on a sand ledge, a card title, the body text and keys at the end:
-      the yes is the main key, the no a white key. The yes of a delete is the red key (Dialogs.kt).
-    -->
-    <style name="Theme.Localingo.Dialog" parent="android:Theme.Material.Light.Dialog.Alert">
-        <item name="android:windowBackground">@drawable/dialog_background</item>
-        <item name="android:colorBackground">@color/card</item>
-        <item name="android:colorBackgroundFloating">@color/card</item>
-        <item name="android:colorPrimary">@color/accent</item>
-        <item name="android:colorAccent">@color/accent</item>
-        <item name="android:colorControlNormal">@color/text_soft</item>
-        <item name="android:colorControlActivated">@color/accent</item>
-        <item name="android:colorControlHighlight">@color/ripple</item>
-        <item name="android:textColorPrimary">@color/text</item>
-        <item name="android:textColorSecondary">@color/text_soft</item>
-        <item name="android:textColorAlertDialogListItem">@color/text</item>
-        <item name="android:textColorHint">@color/text_soft</item>
-        <item name="android:textColorHighlight">@color/accent_soft</item>
-        <item name="android:windowTitleStyle">@style/DialogTitle</item>
-        <item name="android:timePickerStyle">@style/TimePicker</item>
-        <item name="android:buttonBarButtonStyle">@style/DialogButton</item>
-        <item name="android:buttonBarPositiveButtonStyle">@style/DialogButton.Yes</item>
-        <item name="android:buttonBarNegativeButtonStyle">@style/DialogButton</item>
-        <item name="android:buttonBarNeutralButtonStyle">@style/DialogButton</item>
-        <item name="android:backgroundDimAmount">0.32</item>
-    </style>
-
-    <!--
-      The sheet that the "At a place" shortcut opens: a dialog with no frame of its own, dimmed behind, fixed to the
-      bottom of the window by AddSheet.kt.
-    -->
-    <style name="Theme.Localingo.Sheet" parent="android:Theme.Material.Light.Dialog.NoActionBar">
-        <item name="android:windowBackground">@android:color/transparent</item>
-        <item name="android:windowIsFloating">true</item>
-        <item name="android:backgroundDimAmount">0.32</item>
-    </style>
-
-    <!-- The title of a dialog: the card title. -->
-    <style name="DialogTitle" parent="Text.CardTitle">
-        <item name="android:paddingBottom">@dimen/gap_s</item>
-    </style>
-
-    <!--
-      A button at the end of a dialog: a key like the buttons of a page, 8 dp from the one before it. The no (and a
-      lone Cancel) is the white key; the yes is the main key (DialogButton.Yes), or the red key for a delete
-      (Dialogs.kt).
-    -->
-    <style name="DialogButton" parent="Button.Outline">
-        <item name="android:layout_marginStart">@dimen/gap_s</item>
-        <item name="android:paddingStart">@dimen/gap_l</item>
-        <item name="android:paddingEnd">@dimen/gap_l</item>
-    </style>
-    <style name="DialogButton.Yes" parent="Button.Main">
-        <item name="android:layout_marginStart">@dimen/gap_s</item>
-        <item name="android:paddingStart">@dimen/gap_l</item>
-        <item name="android:paddingEnd">@dimen/gap_l</item>
-    </style>
-
-    <!--
-      The framework's time picker (the daily reminder): the header and the dial on the card, the time in the strong
-      terracotta, the dial's selector in the terracotta.
-    -->
-    <style name="TimePicker" parent="android:Widget.Material.TimePicker">
-        <item name="android:headerBackground">@color/card</item>
-        <item name="android:headerTimeTextAppearance">@style/TimePickerTime</item>
-        <item name="android:headerAmPmTextAppearance">@style/TimePickerAmPm</item>
-        <item name="android:numbersBackgroundColor">@color/quote</item>
-        <item name="android:numbersTextColor">@color/time_picker_numbers</item>
-        <item name="android:numbersInnerTextColor">@color/time_picker_numbers</item>
-        <item name="android:numbersSelectorColor">@color/accent</item>
-        <item name="android:amPmTextColor">@color/time_picker_am_pm</item>
-        <item name="android:amPmBackgroundColor">@color/card</item>
-    </style>
-    <style name="TimePickerTime" parent="Text.Big">
-        <item name="android:textColor">@color/time_picker_header</item>
-    </style>
-    <style name="TimePickerAmPm" parent="Text.CardTitle">
-        <item name="android:textColor">@color/time_picker_am_pm</item>
     </style>
 </resources>

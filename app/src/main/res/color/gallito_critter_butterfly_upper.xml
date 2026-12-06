@@ -1,5 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!-- gallito_critter_butterfly_upper: this color in the learner's theme (its job: attrs_colors.xml; its value: each theme_*.xml). -->
-<selector xmlns:android="http://schemas.android.com/apk/res/android">
-    <item android:color="?attr/gallito_critter_butterfly_upper" />
-</selector>

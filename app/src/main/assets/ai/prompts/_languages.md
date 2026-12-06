@@ -1,1 +1,0 @@
-Languages for this reply: write every text field in {write_in}, the learner's own language. Use {target_language} only in the fields that the instructions say are in the target language (a translation, its pronunciation, or a phrase the learner practices). Never write in any other language.

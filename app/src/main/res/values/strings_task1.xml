@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  strings_task1.xml: the words of Task 1, the daily check-in to get ready for a conversation (task1/). Its first step,
+  Tell, which the check-in shares with Task 3, has its words in strings_checkin.xml.
+  The words are the words of the old app, copied unchanged (their old names are in the comments), except
+  task1_for_sunday, which is new. The ids start with task1_ so that they never clash with the other tasks' words.
+-->
+<resources>
+    <!-- The page's title (checkin_caption). -->
+    <string name="task1_caption">Daily check-in</string>
+
+    <!-- Gallito thinks: checkin_progress_understand, checkin_thinking_body, checkin_kept_words. -->
+    <string name="task1_understanding">Understanding what you told me</string>
+    <string name="task1_thinking_body">Using what you told me and the goals you set</string>
+    <string name="task1_what_you_said">What you said: %1$s</string>
+
+    <!-- Focus: checkin_title_focus, checkin_focus_says, checkin_focus_says_again, checkin_focus_wanted,
+         checkin_focus_where, checkin_yes_conversation, checkin_not_quite, checkin_changed. -->
+    <string name="task1_focus_title">Did I get it right?</string>
+    <string name="task1_focus_says">Here is what I understood. Is it right?</string>
+    <string name="task1_focus_says_again">Thanks. Is this closer?</string>
+    <string name="task1_focus_wanted">You want to say</string>
+    <string name="task1_focus_where">Where</string>
+    <string name="task1_yes_phrases">Yes, make my phrases</string>
+    <string name="task1_not_quite">Not quite</string>
+    <string name="task1_changed">Changed after your note: \"%1$s\"</string>
+
+    <!-- Not quite: checkin_reason_title, checkin_reason_line, checkin_quick_else, checkin_quick_place,
+         checkin_reason_hint, checkin_reason_send, checkin_reason_join. -->
+    <string name="task1_reason_title">What should change?</string>
+    <string name="task1_reason_line">Gallito will try again and will not repeat this version.</string>
+    <string name="task1_quick_else">I meant something else</string>
+    <string name="task1_quick_place">Wrong place or person</string>
+    <string name="task1_reason_hint">What is different?</string>
+    <string name="task1_reason_send">Try again with this</string>
+    <string name="task1_reason_join">%1$s. %2$s</string>
+
+    <!-- Gallito writes: checkin_title_translation, checkin_progress_talk, checkin_progress_talk_done,
+         checkin_progress_phrases, checkin_progress_phrases_done. -->
+    <string name="task1_phrases_title">Your phrases</string>
+    <string name="task1_progress_talk">Writing your practice talk</string>
+    <string name="task1_progress_talk_done">Your talk: %1$s</string>
+    <string name="task1_progress_phrases">Making your phrases</string>
+    <string name="task1_progress_phrases_done">Your phrases are made</string>
+
+    <!-- The phrase cards: the title is new (TA4 "For Sunday's call"); checkin_follow_number, place_keep_it,
+         place_skip. -->
+    <string name="task1_for_sunday">For Sunday\'s call</string>
+    <string name="task1_card_number">%1$d of %2$d</string>
+    <string name="task1_keep_it">Keep it</string>
+    <string name="task1_skip">Skip</string>
+
+    <!-- The practice talk: practice_try_saying, conversation_you, practice_skip, practice_over, practice_tip_same,
+         checkin_go_on. -->
+    <string name="task1_try_saying">Try saying</string>
+    <string name="task1_you">You</string>
+    <string name="task1_skip_practice">Skip practice</string>
+    <string name="task1_well_done">Well done.</string>
+    <string name="task1_tip_same">That says it.</string>
+    <string name="task1_go_on">Go on</string>
+
+    <!-- Done: checkin_title_done, checkin_done_say_it, place_end_kept, place_end_none, checkin_back_today. -->
+    <string name="task1_done_title">Nice work!</string>
+    <string name="task1_done_say_it">Now you can say it</string>
+    <plurals name="task1_kept">
+        <item quantity="one">Kept %1$d phrase</item>
+        <item quantity="other">Kept %1$d phrases</item>
+    </plurals>
+    <string name="task1_kept_none">No phrases were kept.</string>
+    <string name="task1_back_today">Back to Today</string>
+
+    <!-- Words of the old app's screens, brought back with its look (the same words in the old app). -->
+    <string name="task1_title_your_focus">Your focus</string>
+    <string name="task1_busy_understanding">Gallito is working out what happened...</string>
+    <string name="task1_busy_talk">Gallito is writing a practice conversation...</string>
+    <string name="task1_busy_phrases">Gallito is making your phrases...</string>
+    <string name="task1_practice_title">Practice with Gallito</string>
+    <!-- A sentence in quotes (old practice_quoted). -->
+    <string name="task1_quoted">\"%1$s\"</string>
+</resources>

@@ -4,7 +4,7 @@
   (SketchedDrawable.kt: a wobbly ink outline drawn twice and pencil hatching where the ledge was). The Notebook theme
   names it for its style.
 -->
-<com.localingo.view.ui.SketchedDrawable xmlns:android="http://schemas.android.com/apk/res/android"
+<com.localingo.ui.theme.SketchedDrawable xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:drawable="@drawable/bg_card"
     app:sketch="outline"

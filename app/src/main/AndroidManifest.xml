@@ -1,71 +1,51 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  AndroidManifest.xml: what Android must know about the app before it runs any of its code: the permissions it asks
-  for, its icon, its name and its theme, and which screen opens when the learner taps the icon.
+  AndroidManifest.xml: what Android must know about the app before it runs any of its code: its icon, its name and its
+  theme, and which window opens when the learner taps the icon. The app asks for no permission at all: the demo's
+  microphone only pretends to record, and nothing goes over the network.
   Class names that start with a dot are relative to the namespace "com.localingo" (see app/build.gradle.kts).
 -->
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- The microphone, for voice notes. It is asked on the first hold of the mic button (after the app says what it is for),
-         never at first launch. The voice is turned into text on the phone; no audio is kept. -->
-    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <!-- AndroidX Core, which Compose brings, adds a permission of its own that guards its receivers on older Android
+         versions. The app registers no such receiver and asks for no permission, so the build removes the entry and its
+         declaration from the merged manifest (tools:node="remove"). -->
+    <uses-permission
+        android:name="${applicationId}.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+        tools:node="remove" />
+    <permission
+        android:name="${applicationId}.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+        tools:node="remove" />
 
-    <!-- Notifications: "Practice ready" when the learner is at a place they chose, and the daily reminder. Asked on Android 13
-         and later when the learner turns on the place profile or sets a reminder, after the screen said why. -->
-    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
-
-    <!-- Android forgets alarms when the phone restarts; this lets the app put the daily reminder back (BootReceiver). -->
-    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
-
-    <!-- Short vibrations as feedback to the learner's own actions (a tap, a right answer, a wrong one, a finished round). A normal permission, granted when the app is
-         installed: there is no question to the learner and no data. It sends nothing anywhere. A vibration is played only as the answer to a tap on a screen that is shown,
-         never from the background or a notification, and the Settings switch "Vibration" and the phone's own touch feedback setting turn it off. -->
-    <uses-permission android:name="android.permission.VIBRATE" />
-
-    <!-- The internet, and nothing else on the network. It is used only while the Settings switch "Use the internet" is on (off
-         by default in a release build): a download the learner asks for (a model file from huggingface.co, and the phone's speech
-         pack) through the phone's download service, the one question to a provider when the learner connects their own key, and,
-         with an online writer the learner chose, one request per writing step to that provider. The setup's own download of the
-         models the learner chose on its first page is the one exception to the switch. The app's own code has no network class: the
-         network is the phone's download service and the AI module's UrlTransport, each limited to the hosts of its table
-         (Catalog.kt, Providers.kt). There is no local-network permission and no plain http in any build. -->
-    <uses-permission android:name="android.permission.INTERNET" />
-
-    <!-- Android 11 and later hide other apps from this one unless it says what it looks for. Text-to-speech needs to see the
-         phone's speech engine (Google's or the maker's), and the speech recognizer needs to see the phone's recognition service
-         (to know which languages it has, and to ask it for a speech pack). -->
-    <queries>
-        <intent>
-            <action android:name="android.intent.action.TTS_SERVICE" />
-        </intent>
-        <intent>
-            <action android:name="android.speech.RecognitionService" />
-        </intent>
-    </queries>
-
-    <!-- allowBackup is off because Android's cloud backup would copy the learner's profile and check-ins off the
-         phone, and the app's privacy rule is that nothing the learner wrote or said leaves it.
-         usesCleartextTraffic is off in every build: nothing the app does uses plain http (a download and an online provider are https). -->
+    <!-- allowBackup is off: the demo keeps nothing, so there is nothing to back up. -->
     <application
-        android:name=".view.core.App"
         android:allowBackup="false"
         android:enableOnBackInvokedCallback="true"
         android:icon="@drawable/ic_launcher"
         android:label="@string/app_name"
         android:supportsRtl="true"
-        android:theme="@style/Theme.Localingo"
-        android:usesCleartextTraffic="false">
+        android:theme="@style/Theme.Localingo">
 
-        <!-- The language model runs on the phone's GPU when it has one that works (LiteRT-LM asks for these two libraries of the phone; they are not part of
-             the app). They are optional: a phone without them runs the model on the CPU, and the app installs on every phone. -->
-        <uses-native-library android:name="libvndksupport.so" android:required="false" />
-        <uses-native-library android:name="libOpenCL.so" android:required="false" />
+        <!-- AndroidX Startup runs small setup steps of the libraries when the app starts. One of them, the emoji library's
+             font loader, would ask the phone's font provider for an emoji font; the app asks nothing, so that step is
+             removed (tools:node="remove"). The other steps stay (tools:node="merge"). -->
+        <provider
+            android:name="androidx.startup.InitializationProvider"
+            android:authorities="${applicationId}.androidx-startup"
+            android:exported="false"
+            tools:node="merge">
+            <meta-data
+                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+                tools:node="remove" />
+        </provider>
 
-        <!-- The one screen container of the app. exported = true is required for the launcher to start it.
-             singleTask keeps one window: a link or a notification that arrives while the app runs goes to the window
-             that exists (onNewIntent) instead of opening a second one. -->
+        <!-- The app's one window. exported = true is required for the launcher to start it. configChanges lists the
+             changes of the phone the window handles itself (rotation, dark mode, the language, the text size, ...):
+             Compose redraws the pages, so the window is never made again and the demo keeps its page and its theme. -->
         <activity
-            android:name=".view.core.MainActivity"
+            android:name=".MainActivity"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|density|uiMode|fontScale|fontWeightAdjustment|locale|layoutDirection|keyboard|keyboardHidden|navigation"
             android:exported="true"
             android:launchMode="singleTask">
             <intent-filter>
@@ -73,31 +53,5 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-
-        <!-- The entry that the app's own notifications start. It is not exported, so no other app can start it; the window opens a screen
-             from the "route" extra only for an intent that came through it (a debug build also accepts the extra from any intent, which is
-             the debug link). The name must be the same as NOTIFICATION_ENTRY in MainActivity.kt. -->
-        <activity-alias
-            android:name=".view.core.NotificationEntry"
-            android:exported="false"
-            android:targetActivity=".view.core.MainActivity" />
-
-        <!-- The daily reminder's alarm (inexact, so no exact-alarm permission). Only the system can start it: it is not exported. -->
-        <receiver
-            android:name=".view.platform.ReminderReceiver"
-            android:exported="false" />
-
-        <!-- Puts the alarm back after a restart of the phone, an update of the app, a change of time zone and a change of the clock. All four
-             are sent by the system, and Android still delivers them to a receiver declared here. -->
-        <receiver
-            android:name=".view.platform.BootReceiver"
-            android:exported="false">
-            <intent-filter>
-                <action android:name="android.intent.action.BOOT_COMPLETED" />
-                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
-                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
-                <action android:name="android.intent.action.TIME_SET" />
-            </intent-filter>
-        </receiver>
     </application>
 </manifest>

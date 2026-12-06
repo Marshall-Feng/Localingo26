@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  ic_launcher_background.xml: the background layer of the app's adaptive icon: the cream of the team's icon (#FAF7EF) over the whole 108 dp canvas. Its color is written
+  ic_launcher_background.xml: the background layer of the app's adaptive icon: the cream of the icon artwork (#FAF7EF) over the whole 108 dp canvas. Its color is written
   out, not taken from colors.xml, because a launcher icon is not themed by the app.
 -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"

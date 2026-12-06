@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  strings_task2.xml: the words of phrases at a place (Task 2): the in-app notification "1 new card", and a visit to
+  the gym: "What fits today?", Gallito writing, the set of three phrases, the phrases one at a time, and the end.
+  Most words are the words of the old app, copied unchanged. The words marked NEW are new for this demo.
+-->
+<resources>
+    <!-- The demo's place, the gym. Today's chip says "At the gym". -->
+    <string name="place_gym">gym</string>
+
+    <!-- The in-app notification over Today (drawn by the app: no permission). -->
+    <!-- NEW: the notification's title. -->
+    <string name="notice_new_card">1 new card</string>
+    <!-- NEW: its line before the learner has a place (it opens Settings, Place profile). -->
+    <string name="notice_place_cards">Phrases for the places you go</string>
+    <!-- NEW: what a screen reader says for the key that puts the notification away. -->
+    <string name="notice_dismiss">Dismiss</string>
+
+    <!-- A visit to the place: the question and its way out. -->
+    <string name="place_at">At the %1$s?</string>
+    <string name="place_fits">What fits today?</string>
+    <string name="place_not_today">Not today</string>
+
+    <!-- Gallito writes, then the set waits on its overview. -->
+    <string name="place_busy_title">Gallito is writing phrases for the %1$s</string>
+    <plurals name="place_overview_title">
+        <item quantity="one">Here is %1$d phrase for the %2$s. Practice it?</item>
+        <item quantity="other">Here are %1$d phrases for the %2$s. Practice these?</item>
+    </plurals>
+    <string name="place_practice_these">Practice these</string>
+    <string name="place_different">Different ones</string>
+
+    <!-- The phrases one at a time. -->
+    <string name="place_position">%1$d of %2$d</string>
+    <string name="place_practice_label">Practice</string>
+    <string name="place_translation">Translation</string>
+    <string name="place_pronunciation">How to say it: %1$s</string>
+    <string name="place_keep_it">Keep it</string>
+    <string name="place_keep_finish">Keep it and finish</string>
+    <string name="place_skip">Skip</string>
+
+    <!-- A phrase's tone, as a tag. -->
+    <string name="place_tone_casual">Casual</string>
+    <string name="place_tone_neutral">Neutral</string>
+    <string name="place_tone_polite">Polite</string>
+    <string name="place_tone_formal">Formal</string>
+
+    <!-- The end of the visit. -->
+    <plurals name="place_end_kept">
+        <item quantity="one">Kept %1$d phrase</item>
+        <item quantity="other">Kept %1$d phrases</item>
+    </plurals>
+    <string name="place_end_none">No phrases were kept.</string>
+    <string name="place_done">Done</string>
+
+    <!-- Words of the old app's screens, brought back with its look (the same words in the old app). -->
+    <string name="place_practice_caption">Practice set</string>
+    <!-- Gallito writes the set: the working page's soft line and its two rows (old checkin_thinking_body,
+         checkin_progress_understood, checkin_progress_phrases). -->
+    <string name="place_busy_line">Using what you told me and the goals you set</string>
+    <string name="place_progress_choice">Understood: %1$s</string>
+    <string name="place_progress_phrases">Making your phrases</string>
+</resources>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  bg_button_main.xml: the main key of a screen (the style Button.Main): a terracotta face with a thin light rim on
+  bg_button_main.xml: the main key of a screen (KeyKind.MAIN in ui/ClayKey.kt): a terracotta face with a thin light rim on
   top, on a darker ledge, 52 dp in all (a 48 dp face on a 4 dp ledge). Pressed, it moves down onto its ledge. Its
   white words reach 4.7 to 1 at the lightest top of the face. It cannot be used while disabled.
 -->

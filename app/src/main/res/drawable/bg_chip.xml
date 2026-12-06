@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  bg_chip.xml: a chip the learner can choose (the style Chip): a small white key on a 3 dp sand ledge, 40 dp drawn
+  bg_chip.xml: a chip the learner can choose (ui/Chip.kt): a small white key on a 3 dp sand ledge, 40 dp drawn
   inside its 48 dp to touch. Chosen, it stays pressed in: pale terracotta with a terracotta edge, on a 1 dp ledge (and
   ChipRow adds a check mark, so color is not the only sign). Pressed and not chosen, it is pressed in and white.
 -->

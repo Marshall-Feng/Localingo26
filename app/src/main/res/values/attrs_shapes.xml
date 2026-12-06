@@ -15,18 +15,17 @@
     <attr name="keyOutline" format="dimension" />
     <!-- The hairline of a white key, a round key, a chip and an option (key_edge): 1 dp in Clay, thicker in Comic. -->
     <attr name="keyEdge" format="dimension" />
-    <!-- The hairline of a card, the screen card and a dialog (card_edge). -->
+    <!-- The hairline of a card (card_edge). -->
     <attr name="cardOutline" format="dimension" />
-    <!-- The corners of a card, a dialog and a sheet; of the screen card on the living stage; of a chip, a tag and the tab key. -->
+    <!-- The corners of a card, and of a chip. -->
     <attr name="cornerCard" format="dimension" />
-    <attr name="cornerStage" format="dimension" />
     <attr name="cornerChip" format="dimension" />
     <!-- The corners of an option card (a choice of a page, Settings' Look rows): a key's in Clay, a card's in the others. -->
     <attr name="cornerOption" format="dimension" />
 
     <!--
       The drawables of the keys, by role: the usual key drawables (bg_button_*) in four themes, Comic's slanted keys
-      (comic_key_*, SlantedDrawable around the same drawables) in Comic. The button styles of widgets.xml use them.
+      (comic_key_*, SlantedDrawable around the same drawables) in Comic. ui/ClayKey.kt draws them.
     -->
     <attr name="keyMainBackground" format="reference" />
     <attr name="keySecondBackground" format="reference" />
@@ -34,36 +33,18 @@
     <attr name="keyFinishBackground" format="reference" />
     <attr name="keyDangerBackground" format="reference" />
     <!--
-      The drawables of the other parts, by part: the usual ones in four themes (bg_button_quiet, bg_card, bg_stage_card,
-      bg_chip, bg_round_button, bg_option), Notebook's sketched ones (notebook_*, SketchedDrawable around the same).
+      The drawables of the other parts, by part: the usual ones in four themes (bg_card, bg_chip, bg_round_button,
+      bg_option), Notebook's sketched ones (notebook_*, SketchedDrawable around the same).
     -->
-    <attr name="keyQuietBackground" format="reference" />
     <attr name="cardBackground" format="reference" />
-    <attr name="stageCardBackground" format="reference" />
     <attr name="chipBackground" format="reference" />
     <attr name="roundButtonBackground" format="reference" />
     <attr name="optionBackground" format="reference" />
-    <!-- The check marks (ic_check and ic_check_circle_filled show the theme's): clean in four themes, hand-drawn in Notebook. -->
-    <attr name="iconCheck" format="reference" />
+    <!-- The check mark (ic_check_circle_filled shows the theme's): clean in four themes, hand-drawn in Notebook. -->
     <attr name="iconCheckCircle" format="reference" />
-    <!-- How high the main key floats: its shadow, tinted by shadow_accent, is Galaxy's violet glow. -->
-    <attr name="mainKeyElevation" format="dimension" />
 
     <!--
-      The kind of scene the living stage paints (StageSceneDrawable.kt): Clay's clay sun and clouds; Night's moon and
-      stars; Galaxy's ringed planet, stars and a soft glow; Comic's starburst sun, black outlines and halftone dots;
-      Notebook's lined paper, a doodled sun and a ruler for a shelf. The colors stay the theme's (stage_*).
-    -->
-    <attr name="sceneKind" format="enum">
-        <enum name="clay" value="0" />
-        <enum name="night" value="1" />
-        <enum name="galaxy" value="2" />
-        <enum name="comic" value="3" />
-        <enum name="notebook" value="4" />
-    </attr>
-
-    <!--
-      The values of a SketchedDrawable (view/ui/SketchedDrawable.kt): the drawable it sketches over, what it sketches (an
+      The values of a SketchedDrawable (ui/theme/SketchedDrawable.kt): the drawable it sketches over, what it sketches (an
       outline with hatching, or an underline), the outline's corner, and the height of the band at the bottom that is
       hatched (the part's ledge in the other themes).
     -->
@@ -77,10 +58,31 @@
         <attr name="sketchBand" format="dimension" />
     </declare-styleable>
 
-    <!-- The two values of a SlantedDrawable (view/ui/SlantedDrawable.kt): the drawable it leans, and its lean. -->
+    <!-- The two values of a SlantedDrawable (ui/theme/SlantedDrawable.kt): the drawable it leans, and its lean. -->
     <declare-styleable name="SlantedDrawable">
         <attr name="android:drawable" />
         <!-- How far the top edge leans to the right of the bottom edge, as a share of the height (0.18 in Comic). -->
         <attr name="slant" format="float" />
     </declare-styleable>
+
+    <attr name="cornerStage" format="dimension" />
+
+    <attr name="keyQuietBackground" format="reference" />
+
+    <attr name="stageCardBackground" format="reference" />
+
+    <attr name="iconCheck" format="reference" />
+
+    <!--
+      The kind of scene the living stage paints (ui/StageScene.kt): Clay's clay sun and clouds; Night's moon and
+      stars; Galaxy's ringed planet, stars and a soft glow; Comic's starburst sun, black outlines and halftone dots;
+      Notebook's lined paper, a doodled sun and a ruler for a shelf. The colors stay the theme's (stage_*).
+    -->
+    <attr name="sceneKind" format="enum">
+        <enum name="clay" value="0" />
+        <enum name="night" value="1" />
+        <enum name="galaxy" value="2" />
+        <enum name="comic" value="3" />
+        <enum name="notebook" value="4" />
+    </attr>
 </resources>

@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  bg_round_button.xml: a round key with an icon (the style RoundButton: the back button of a header, the close button,
-  the delete button of a row): a white 42 dp face with a hairline on a 3 dp sand ledge, inside its 48 dp to touch.
-  Pressed, the key moves down onto its ledge (key_press.xml), so only the face shows.
+  bg_round_button.xml: a round key with an icon (ui/RoundKey.kt: the back key of a
+  header, the settings key of Today): a white 42 dp face with a hairline on a 3 dp sand ledge, inside its 48 dp to touch.
+  Pressed, the key moves down onto its ledge (animation/KeyPress.kt), so only the face shows.
 -->
 <inset xmlns:android="http://schemas.android.com/apk/res/android"
     android:insetBottom="@dimen/round_inset_end"

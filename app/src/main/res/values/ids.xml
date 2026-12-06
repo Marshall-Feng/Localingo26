@@ -1,54 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  ids.xml: view ids that are made in code and looked up by another class: the picture and the veil behind a tab page
-  (TabBackground.kt), found by TabHeader to know whether the page has a picture; and the marks of the parts that fold
-  on a short card (FoldingParts.kt).
+  ids.xml: the names of the layers of a key's drawable (the keys, the round key, a chip, an option, a day disc, the
+  microphone): its face, the light rim on the face, the ledge, and the darker line under the ledge. A later part can
+  find a layer by its name (LayerDrawable.findDrawableByLayerId) and change its color while the app runs, without a
+  new drawable.
 -->
 <resources>
-    <!--
-      The named layers of a key's drawable (the buttons, the round button, a chip, an option, a day, the microphone): its face, the light rim on the face, the ledge, and the darker line under the ledge. A later
-      feature can find a layer by its id (LayerDrawable.findDrawableByLayerId) and change its color or its insets while
-      the app runs, without a new drawable (docs/DESIGN.md, "How a part can move and change").
-    -->
     <item name="key_face" type="id" />
     <item name="key_rim" type="id" />
     <item name="key_ledge" type="id" />
     <item name="key_ledge_line" type="id" />
-    <item name="tab_picture" type="id" />
-    <item name="tab_veil" type="id" />
-    <!--
-      The marks of the parts of a screen that fold when its card is too short.
-      A layout puts one on a view as a child element: tag with the id fold_hide or fold_more and, as its value, the order
-      in which the part folds (1 folds first). A fold_hide part only hides (it is an extra, such as Today's shortcuts);
-      a fold_more part hides from the card and shows in the "More" sheet.
-    -->
-    <item name="fold_hide" type="id" />
-    <item name="fold_more" type="id" />
-    <!--
-      The mark of a one-line text that must be shown whole, such as a theme's name on the Look page (row_theme_tile.xml):
-      a layout puts it on the text as a child element (tag with the id keep_whole). CardZoom then draws the screen
-      larger than 100 % only while every marked text fits whole at that size.
-    -->
-    <item name="keep_whole" type="id" />
-    <!-- The chip "More" of a page (ui_more_key.xml), shown while a fold_more part is folded. -->
-    <item name="fold_more_key" type="id" />
-    <!--
-      A part of a PagedColumn that stays at the bottom of every page while the column turns pages: the page's main
-      control (Today's main key, the check-in's box and Send or microphone). A tag element with this id, value 1.
-    -->
-    <item name="page_pin" type="id" />
-    <!--
-      A part of a PagedColumn that leads into what follows it (Gallito's ask, such as "Here is what I understood. Is it
-      right?"): it never ends a page; it goes on to the next page with what it asks about. A title marked as a heading
-      (android:accessibilityHeading) leads in the same way without the mark. A tag element with this id, value 1. Value
-      2: the same, and when it cannot share a page with what it leads into, it is left out instead of standing alone
-      (an ask the screen's title asks too, as on "Did I get it right?").
-    -->
-    <item name="page_lead" type="id" />
-    <!--
-      A part of a PagedColumn that starts a new page while the column turns pages: what it shows comes after what the
-      page before it is about (the busy page's ready card, after what happened and what is kept; each of its phrases
-      after the first, one per page). A tag element with this id, value 1, or a tag set by the screen.
-    -->
-    <item name="page_start" type="id" />
 </resources>

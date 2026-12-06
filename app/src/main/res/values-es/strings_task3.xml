@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  strings_task3.xml: the words of a missed moment (Task 3), step by step: the header's caption, Check Notes,
+  the practice ("Try to say"), Done and the past notes. Its first step, Tell, is the check-in's (its words are
+  in strings_checkin.xml).
+  The words are the translations of the old app, copied unchanged; the new words are marked "New".
+-->
+<resources>
+    <string name="moment_caption">Registro diario</string>
+    <string name="moment_check_title">Revisa la nota</string>
+    <string name="moment_no_audio">No se guardó ningún audio.</string>
+    <string name="moment_edit">Editar</string>
+    <string name="moment_save">Guardar y practicar</string>
+    <string name="moment_discard">Descartar</string>
+    <string name="moment_discard_question">¿Descartar esta nota?</string>
+    <string name="moment_keep">Conservar</string>
+
+    <string name="moment_practice_title">Practica con Gallito</string>
+    <string name="moment_working">Gallito está trabajando...</string>
+    <!-- New. -->
+    <string name="moment_try_to_say">Intenta decir</string>
+    <string name="moment_how_to_say">Cómo se dice: %1$s</string>
+
+    <string name="moment_done_title">¡Buen trabajo!</string>
+    <string name="moment_done">Listo</string>
+    <!-- New. -->
+    <string name="moment_done_practiced">Ya lo practicaste. La próxima vez, podrás decirlo.</string>
+    <string name="moment_now_you_can_say">Ahora puedes decirlo</string>
+
+    <!-- New. -->
+    <string name="moment_past_notes">Notas anteriores</string>
+    <string name="moment_said_for_real">Lo dije de verdad</string>
+    <string name="moment_completed">Completada</string>
+    <string name="moment_back_today">Volver a Hoy</string>
+</resources>

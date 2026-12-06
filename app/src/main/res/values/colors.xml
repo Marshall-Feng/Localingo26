@@ -1,15 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  colors.xml: the few colors that are the same in every theme, because the system draws them outside the app's window
-  and does not know the learner's theme: the splash screen while the app starts, and the notification icons. Every other
+  colors.xml: the one color that is the same in every theme, because the system draws it outside the app's window
+  and does not know the learner's theme: the splash screen while the app starts. Every other
   color is a theme color: its name and job are in attrs_colors.xml, its value is in each theme (theme_*.xml), and
   res/color/<name>.xml gives the chosen theme's value to anything that says @color/<name>.
 -->
 <resources>
     <!-- The system splash screen shows while the app starts: the beige of the launch animation. -->
     <color name="splash">#E7E2D6</color>
-
-    <!-- The notification icons: the small icon's shape (the system tints it), and the disc behind Gallito's picture. -->
-    <color name="notification_ink">#1A1411</color>
-    <color name="notification_disc">#E4F0FE</color>
 </resources>

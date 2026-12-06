@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  strings_task1.xml: the words of Task 1, the daily check-in to get ready for a conversation (task1/). Its first step,
+  Tell, which the check-in shares with Task 3, has its words in strings_checkin.xml.
+  The words are the translations of the old app, copied unchanged, except task1_for_sunday, which is new.
+-->
+<resources>
+    <string name="task1_caption">每日打卡</string>
+
+    <string name="task1_understanding">正在理解你说的话</string>
+    <string name="task1_thinking_body">根据你告诉我的内容和你设定的目标</string>
+    <string name="task1_what_you_said">你说的话：%1$s</string>
+
+    <string name="task1_focus_title">我理解得对吗？</string>
+    <string name="task1_focus_says">这是我理解的内容。对吗？</string>
+    <string name="task1_focus_says_again">谢谢。这样更接近了吗？</string>
+    <string name="task1_focus_wanted">你想说</string>
+    <string name="task1_focus_where">在哪里</string>
+    <string name="task1_yes_phrases">好，生成我的短语</string>
+    <string name="task1_not_quite">不太对</string>
+    <string name="task1_changed">已按你的说明修改：“%1$s”</string>
+
+    <string name="task1_reason_title">哪里需要改？</string>
+    <string name="task1_reason_line">Gallito 会再试一次，不会重复这个版本。</string>
+    <string name="task1_quick_else">我想说的是别的</string>
+    <string name="task1_quick_place">地点或人物不对</string>
+    <string name="task1_reason_hint">有什么不同？</string>
+    <string name="task1_reason_send">按这个再试一次</string>
+    <string name="task1_reason_join">%1$s；%2$s</string>
+
+    <string name="task1_phrases_title">你的短语</string>
+    <string name="task1_progress_talk">正在写你的练习对话</string>
+    <string name="task1_progress_talk_done">你的对话：%1$s</string>
+    <string name="task1_progress_phrases">正在生成你的短语</string>
+    <string name="task1_progress_phrases_done">你的短语已生成</string>
+
+    <!-- New: the title over the phrase cards. -->
+    <string name="task1_for_sunday">为周日的通话准备</string>
+    <string name="task1_card_number">第 %1$d 个，共 %2$d 个</string>
+    <string name="task1_keep_it">保留</string>
+    <string name="task1_skip">跳过</string>
+
+    <string name="task1_try_saying">试着说</string>
+    <string name="task1_you">你</string>
+    <string name="task1_skip_practice">跳过练习</string>
+    <string name="task1_well_done">做得好。</string>
+    <string name="task1_tip_same">这样说就对了。</string>
+    <string name="task1_go_on">继续</string>
+
+    <string name="task1_done_title">做得好！</string>
+    <string name="task1_done_say_it">现在你可以说出来了</string>
+    <plurals name="task1_kept">
+        <item quantity="other">已保留 %1$d 条短语</item>
+    </plurals>
+    <string name="task1_kept_none">没有保留任何短语。</string>
+    <string name="task1_back_today">返回“今天”</string>
+
+    <!-- Words of the old app's screens, brought back with its look (the same words in the old app). -->
+    <string name="task1_title_your_focus">你的重点</string>
+    <string name="task1_busy_understanding">Gallito 正在弄清发生了什么……</string>
+    <string name="task1_busy_talk">Gallito 正在编写练习对话……</string>
+    <string name="task1_busy_phrases">Gallito 正在制作你的短语……</string>
+    <string name="task1_practice_title">和 Gallito 练习</string>
+    <!-- A sentence in quotes (old practice_quoted). -->
+    <string name="task1_quoted">\"%1$s\"</string>
+</resources>

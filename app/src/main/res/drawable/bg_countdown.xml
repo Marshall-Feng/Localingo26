@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!--
-  bg_countdown.xml: the terracotta ring around the seconds left while the free model is busy (the thinking page).
--->
-<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="oval">
-    <stroke android:width="@dimen/border_ring" android:color="@color/accent" />
-</shape>
