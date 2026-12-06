@@ -48,7 +48,7 @@
     <string name="task1_go_on">Seguir</string>
 
     <string name="task1_done_title">¡Buen trabajo!</string>
-    <string name="task1_done_say_it">Ahora puedes decirlo</string>
+    <string name="task1_done_say_it">Tus frases</string>
     <plurals name="task1_kept">
         <item quantity="one">Se conservó %1$d frase</item>
         <item quantity="many">Se conservaron %1$d frases</item>
