@@ -7,7 +7,7 @@
     <!-- Task 1, the check-in (Storyboard 1: a Sunday video call with a partner's parents). -->
     <!-- Task 1 Tell: the words the record key hears; Writing: the done row "What you said: ..." (es and zh: the old
       app's example sentence, strings_checkin.xml). -->
-    <string name="story1_learner_says">周日通话时，我想礼貌地感谢伴侣的父母邀请我。</string>
+    <string name="story1_learner_says">周日通话时，我想感谢伴侣的父母的邀请，并礼貌地告诉他们，我们十二月的拜访还不确定，但看起来不错。</string>
     <!-- Task 1 Focus: the Where row. -->
     <string name="story1_understanding_context">周日与伴侣父母的视频通话中。他们来自墨西哥，邀请你们俩十二月去看望他们。</string>
     <!-- Task 1 Focus: You want to say. -->
