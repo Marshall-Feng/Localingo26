@@ -7,7 +7,7 @@ package com.localingo.task2
 //  1. he is glad for a short moment (JOY) on the end, the visit done (the phrase page shows its own joy on "Keep it");
 //  2. he says the step's line (TALKING) for about the time it takes to say it;
 //  3. he is calm on his perch (IDLE);
-//  4. after a quiet while (4 seconds the first time the visit shows the step, 10 seconds on a later visit) he flies to
+//  4. after a quiet while (20 seconds, the first time the visit shows the step and on a later visit alike) he flies to
 //     the step's main key and peeks out from behind it (HINT), and stays there until the learner taps.
 //
 // How it fits: ChooseStep, OverviewStep, PhraseStep and DoneStep ask for their mood here and write it into the
@@ -27,7 +27,8 @@ import kotlinx.coroutines.delay
 
 /**
  * Takes what Gallito does when a step appears: [joyFirst] (true on the end, Done: he is glad first), the [line]
- * he says ("" for none) and [laterVisit] (true when the visit has shown this step before: his hint waits longer).
+ * he says ("" for none) and [laterVisit] (true when the visit has shown this step before: his hint waits
+ * HINT_LATER_MS).
  * Gives back his mood now, which moves on by itself (see the top of this file).
  */
 @Composable

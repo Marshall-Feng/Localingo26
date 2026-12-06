@@ -5,18 +5,23 @@ package com.localingo.gallito.player
 // What this file does: it decides what Gallito does on the living stage while nothing else asks for him: when he does
 // one of his small idles (a look to one side, a peck, a preen, a short stroll along his card's top edge), when one of
 // his perch shows comes in place of a small idle (a yawn and stretch, a shake, a one-leg balance, nodding off, a
-// sneeze, humming), when an idle move of another kind may start (a flight, a play on a card, the worm snack: each one
-// has its own file in the app), and when he dozes off. It keeps the rules in one place: one thing at a time; a small
-// idle every 5 to 10 seconds while the app is calm (nothing being typed, said, heard or worked on, no result being
-// read); a perch show at most every 40 seconds and only after 20 seconds without a touch, never the same one twice in
-// a row, and late at night every other one is the yawn; an idle move only after 20 seconds without a touch, at least 2
-// minutes between two idle moves, and each move's own gap; never the same idle move twice in a row when another is
-// ready; a move that may run once a day runs once a day; after 3 idle moves with no touch, or 3 minutes with no
-// touch, he dozes off. A touch wakes him and starts the count again.
+// sneeze, humming, a mind-blown "wow", pondering with a thought cloud), when an idle
+// move of another kind may start (a flight, a play on a card, the worm snack: each one has its own file in the app),
+// and when he dozes off. It keeps the rules in one place: one thing at a time; a small idle every 2 to 4 seconds
+// while the app is calm (nothing being typed, said, heard or worked on, no result being read), each one as likely as
+// the others but never the same twice in a row, and a stroll only in the first 7 seconds without a touch (so it ends
+// before a hint, which waits at least 20 seconds, and a hint never cuts a stroll short); a perch show at most every
+// 12 seconds and only after 3 seconds without a touch, never the same one twice in a row, and late at night every
+// other one is the yawn; an
+// idle move only after 20 seconds without a touch, at least 2 minutes between two idle moves, and each move's own
+// gap; never the same idle move twice in a row when another is ready; a move that may run once a day runs once a
+// day; after 3 idle moves with no touch, or 3 minutes with no touch, he dozes off. A touch wakes him and starts the
+// count again.
 //
 // How it fits: GallitoActor asks it at every frame while he stands in his idle loop, tells it of every touch (and of
 // every new mood), and does what it says; this module has no idle moves of other kinds, so it never gets Next.Move.
-// It is plain Kotlin with no Android in it: the app's old GallitoDirector.kt, unchanged but for its package. It is not
+// It is plain Kotlin with no Android in it: the app's old GallitoDirector.kt, with quicker small idles, more perch
+// shows and an even pick of the small idles. It is not
 // part of the engine: it decides when he does things, not how a clip is drawn, so a new rig keeps it.
 
 import kotlin.random.Random
@@ -37,14 +42,22 @@ internal const val QUIET_FOR_DOZE_MS: Long = 180_000L
 internal const val DROWSY_BEFORE_DOZE_MS: Long = 30_000L
 
 /** The shortest and longest wait between two small idles, in milliseconds (a new wait is drawn each time). */
-internal const val SMALL_IDLE_SHORTEST_MS: Long = 5_000L
-internal const val SMALL_IDLE_LONGEST_MS: Long = 10_000L
+internal const val SMALL_IDLE_SHORTEST_MS: Long = 2_000L
+internal const val SMALL_IDLE_LONGEST_MS: Long = 4_000L
 
 /** The least time between two perch shows, in milliseconds (a perch show comes in place of a small idle). */
-internal const val PERCH_SHOW_GAP_MS: Long = 40_000L
+internal const val PERCH_SHOW_GAP_MS: Long = 12_000L
 
 /** How long the window must have gone without a touch before a perch show may come, in milliseconds. */
-internal const val QUIET_FOR_PERCH_SHOW_MS: Long = 20_000L
+internal const val QUIET_FOR_PERCH_SHOW_MS: Long = 3_000L
+
+/**
+ * The longest time the window may have gone without a touch for a stroll to come, in milliseconds. A stroll lasts at
+ * most about 7.5 seconds and may wait about 4 seconds for the idle loop's rest pose, so it ends before a hint, which
+ * comes after 20 seconds without a touch at the soonest (the app's HINT_FIRST_MS): a hint never cuts a stroll short and
+ * snaps him back to his perch.
+ */
+internal const val STROLL_LATEST_QUIET_MS: Long = 7_000L
 
 /** A day, in milliseconds (for the moves that run once a day). */
 private const val DAY_MS: Long = 86_400_000L
@@ -59,9 +72,10 @@ internal enum class SmallIdle {
 }
 
 /**
- * Gallito's perch shows: short moves on his perch, each about one or two seconds, that come in place of a small idle
+ * Gallito's perch shows: short moves on his perch, each about two to four seconds, that come in place of a small idle
  * now and then. YAWN is the yawn and stretch, SHAKE_OFF the feather shake, ONE_LEG the one-leg balance, NOD_OFF the
- * nodding off and jolting awake, SNEEZE the sneeze, HUM the humming.
+ * nodding off and jolting awake, SNEEZE the sneeze, HUM the humming, WOW the mind-blown take, PONDER the thinking's
+ * start and end (a thought cloud comes and goes).
  */
 internal enum class PerchShow {
     YAWN,
@@ -70,6 +84,8 @@ internal enum class PerchShow {
     NOD_OFF,
     SNEEZE,
     HUM,
+    WOW,
+    PONDER,
 }
 
 /**
@@ -172,7 +188,7 @@ internal class GallitoDirector(private val random: Random = Random.Default) {
                 lastShowAt = now
                 return Next.Show(pickShow(lateNight))
             }
-            return Next.Small(pickSmall())
+            return Next.Small(pickSmall(quiet))
         }
         return Next.Stay
     }
@@ -229,13 +245,20 @@ internal class GallitoDirector(private val random: Random = Random.Default) {
         return allowed[random.nextInt(allowed.size)]
     }
 
-    // A small idle drawn at random, never the same as the last one.
-    private fun pickSmall(): SmallIdle {
-        val all = SmallIdle.values()
-        var picked = all[random.nextInt(all.size)]
-        if (picked == lastSmall) {
-            picked = all[(picked.ordinal + 1) % all.size]
+    // A small idle drawn at random, each one as likely as the others, never the same as the last one; a stroll only
+    // when the window has gone [quiet] milliseconds without a touch, at most STROLL_LATEST_QUIET_MS.
+    private fun pickSmall(quiet: Long): SmallIdle {
+        val allowed: MutableList<SmallIdle> = ArrayList()
+        for (idle in SmallIdle.values()) {
+            if (idle == lastSmall) {
+                continue
+            }
+            if (idle == SmallIdle.STROLL && quiet > STROLL_LATEST_QUIET_MS) {
+                continue
+            }
+            allowed.add(idle)
         }
+        val picked = allowed[random.nextInt(allowed.size)]
         lastSmall = picked
         return picked
     }

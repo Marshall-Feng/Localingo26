@@ -136,7 +136,8 @@ fun Task1Page(
     val recording: MutableState<Boolean> = remember { mutableStateOf(false) }
 
     // Gallito: whether he is glad for a moment (the learner just kept a phrase or answered), how long the quiet while
-    // before his hint is now, the steps the learner has seen (a later visit waits longer), and the touches on the card.
+    // before his hint is now, the steps the learner has seen (a later visit waits HINT_LATER_MS), and the touches on
+    // the card.
     val cheering: MutableState<Boolean> = remember { mutableStateOf(false) }
     // The phrase card's next step while Gallito is glad about "Keep it" on the card first (null: none waits).
     val nextAfterKeep: MutableState<Task1Step?> = remember { mutableStateOf(null) }
@@ -157,7 +158,8 @@ fun Task1Page(
     val talkAi: FakeAi = remember(language) { FakeAi(listOf(Task1Story.conversation)) }
     val phrasesAi: FakeAi = remember(language) { FakeAi(listOf(Task1Story.translation)) }
 
-    // The quiet while before Gallito's hint on [shown]: short the first time the learner sees the step, longer later.
+    // The quiet while before Gallito's hint on [shown]: HINT_FIRST_MS the first time the learner sees the step,
+    // HINT_LATER_MS later.
     fun startQuietWait(shown: Task1Step) {
         if (seenSteps.contains(shown)) {
             quietWait.value = Motion.HINT_LATER_MS
