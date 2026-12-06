@@ -13,8 +13,8 @@ package com.localingo.today
 //
 // Gallito on Today: when the page appears he says his line (he talks), then he is calm with a little life of his own,
 // and after a quiet while (HINT_FIRST_MS on the first visit, HINT_LATER_MS later) he peeks out over the main key. When
-// the notification comes, he announces it (he talks). After a check-in today he is glad all the time (he dances on his
-// perch).
+// the notification comes, he announces it (he talks). After a check-in today he is first glad for a short moment
+// (JOY_MS) each time Today appears, then goes on as on any day.
 //
 // How it fits: MainActivity shows it first, inside the window's living stage (the Settings key over the sky is the
 // stage's), gives it the window's Gallito (his stage and his mood holder) and tells it what each tap does: the main
@@ -60,6 +60,7 @@ import com.localingo.task2.rememberNoticeArrived
 import com.localingo.ui.AddChip
 import com.localingo.ui.Chip
 import com.localingo.ui.ClayKey
+import com.localingo.ui.JOY_MS
 import com.localingo.ui.KeyKind
 import com.localingo.ui.StageCard
 import com.localingo.ui.talkTimeOf
@@ -144,9 +145,17 @@ fun TodayPage(
         hinting.value = true
     }
 
-    // His mood: glad all day after a check-in; else talking, then his hint, and calm in between.
+    // After a check-in today he is glad for a short moment as the page appears. A LaunchedEffect, because the moment is
+    // timed: it runs once each time Today appears.
+    val glad: MutableState<Boolean> = remember { mutableStateOf(checkedInToday) }
+    LaunchedEffect(Unit) {
+        delay(JOY_MS)
+        glad.value = false
+    }
+
+    // His mood: glad for that moment after a check-in; else talking, then his hint, and calm in between.
     var mood: GallitoMood = GallitoMood.IDLE
-    if (checkedInToday) {
+    if (glad.value) {
         mood = GallitoMood.JOY
     } else if (talking.value) {
         mood = GallitoMood.TALKING

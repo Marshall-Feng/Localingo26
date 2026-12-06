@@ -58,9 +58,11 @@ object Motion {
     // The record key's glide to the right edge (and back) and its change of size, when it starts and stops listening.
     const val RECORD_KEY_MS: Int = 300
 
-    // Gallito's hint: how long a step waits before he shows its key; on a later visit of the same step he waits longer.
-    const val HINT_FIRST_MS: Long = 4000L
-    const val HINT_LATER_MS: Long = 10000L
+    // Gallito's hint: how long a step waits before he shows its key, the first time and on a later visit of the same
+    // step alike. Long enough to read and think first, so he shows the key only when the learner seems stuck (and his
+    // idle life has time to show).
+    const val HINT_FIRST_MS: Long = 20000L
+    const val HINT_LATER_MS: Long = 20000L
 
     // The heard words while the learner speaks: one more word every HEARD_WORD_MS; after the second tap, the words stay
     // HEARD_WORDS_STAY_MS in the field before the step goes on.

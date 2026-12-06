@@ -7,7 +7,8 @@ package com.localingo.gallito.player
 // end part when he goes back to calm. A new mood with a start part begins at once, from the pose he has (the engine
 // blends the cut). While the page is calm (the IDLE mood) he has a life of his own: now and then he looks to one side,
 // pecks, preens or strolls a little along his edge and back, and once in a while does one of his perch shows (a yawn
-// and stretch, a shake, a one-leg balance, nodding off, a sneeze, humming); after a long quiet time he dozes off and
+// and stretch, a shake, a one-leg balance, nodding off, a sneeze, humming, a mind-blown "wow", pondering with a
+// thought cloud); after a long quiet time he dozes off and
 // sleeps until a touch or a new mood wakes him with a wave. His face blinks by itself. When his perch moves to a new
 // place (another page), he hops there; once he has landed, a mood other than calm begins without the hop's last wobbles
 // (GALLITO_HOP_MS). On the way he takes his new size early when he shrinks (from Today's big perch onto a task card),
@@ -33,11 +34,12 @@ package com.localingo.gallito.player
 // His clips are large files (Gallito v2), so he never plays a clip before it is read: when he first appears he has
 // every mood's clips and the hint's read in the background (the wanted mood's first), and he shows nothing until the
 // wanted mood's clips are read; a new mood waits, in the mood he shows, until its clips are read (only in his first
-// moments); what the director says next is read while the idle loop comes round, and waits another round if it must.
+// moments); what the director says next is read while the idle loop comes to its next rest pose (at its start or its
+// middle), and waits for another if it must.
 //
-// The rules of his life are the app's old StageGallito.kt, kept: the director (GallitoDirector) says when anything
-// starts, the clips and their frames come from the 3D pipeline (gallito3d/clips/cube_life.py and cube_life_group.py,
-// which keep the v1 clip names). Left out, with
+// The rules of his life are the app's old StageGallito.kt, kept (only his idle life comes quicker): the director
+// (GallitoDirector) says when anything starts, the clips and their frames come from the 3D pipeline
+// (gallito3d/clips/cube_life.py and cube_life_group.py, which keep the v1 clip names). Left out, with
 // the screens they served: the flights, the plays with the cards, the worm snack, the critters, the celebrations and
 // reactions, the big moment's face to face close-up, the morning crow and the nightcap, the falling feathers and the
 // music notes, and sitting on a small perch.
@@ -98,6 +100,10 @@ private const val MOVE_QUIET_MS: Long = 100L
 // The face expressions he plays: the heavy lids before he dozes off, and his look when he cannot peek in a hint.
 private const val SLEEPY_FACE: String = "sleepy"
 private const val CURIOUS_FACE: String = "curious"
+
+// The idle loop's second rest pose, a frame (of 480) in its middle where he stands as still as at its start: what the
+// director said may start there too, so it need not wait for the whole 8 second loop to come round.
+private const val IDLE_LOOP_MIDDLE_REST: Double = 232.0
 
 // A close-up leaves from where he was drawn last when that was at most this long ago (milliseconds): from a peek or a
 // stroll as it was; else from his perch.
@@ -177,7 +183,7 @@ internal class GallitoActor(context: Context) {
     private var hintKeyNumber: Int = 0
 
     // What he does, the clip that plays, whether it plays again and again, when it started, what happens when it ends
-    // (a clip that plays once), and how many times a repeating clip has come round.
+    // (a clip that plays once), and how many rest poses of the idle loop have passed (two each round).
     private var doing: Doing = Doing.GONE
     private var clip: Int = R.raw.gallito_avatar_idle_loop
     private var repeat: Boolean = true
@@ -186,7 +192,7 @@ internal class GallitoActor(context: Context) {
     private var loopsDone: Long = 0L
 
     // The mood as he plays it now (null before the first), and what the director said while the idle loop played,
-    // waiting for the loop to come round to its rest pose.
+    // waiting for the loop to come to its next rest pose (its start or its middle).
     private var mood: GallitoMood? = null
     private var waitingNext: Next? = null
 
@@ -458,19 +464,26 @@ internal class GallitoActor(context: Context) {
         if (endClipWhenDone(now)) {
             return placedFrame(spot, now)
         }
-        // In the idle loop he asks the director what comes next; its answer starts when the loop comes round to its
-        // rest pose.
+        // In the idle loop he asks the director what comes next; its answer starts when the loop comes to one of its
+        // two rest poses: its start (each round) and its middle (IDLE_LOOP_MIDDLE_REST).
         if (doing == Doing.PERCHED && repeat && clip == R.raw.gallito_avatar_idle_loop) {
             // The last half minute before he dozes off, his lids grow heavy (until a touch or a new mood).
             if (director.drowsy(now) && painter.expression == null) {
                 painter.playExpression(SLEEPY_FACE, now, true)
             }
             askDirector(now)
-            val rounds = (framesSince(now) / painter.frames(clip)).toLong()
-            if (rounds > loopsDone) {
-                loopsDone = rounds
-                // What the director said starts now, at the loop's rest pose, when its clips are read; else it waits
-                // for the next round.
+            // How many rest poses have passed: two for each whole round, and one more past the middle of this one.
+            val framesPlayed: Double = framesSince(now)
+            val loopFrames: Double = painter.frames(clip)
+            val rounds: Long = (framesPlayed / loopFrames).toLong()
+            var restsPassed: Long = rounds * 2
+            if (framesPlayed - rounds * loopFrames >= IDLE_LOOP_MIDDLE_REST) {
+                restsPassed = restsPassed + 1
+            }
+            if (restsPassed > loopsDone) {
+                loopsDone = restsPassed
+                // What the director said starts now, at a rest pose of the loop, when its clips are read; else it
+                // waits for the next rest pose.
                 val waiting = waitingNext
                 if (waiting != null && painter.isReady(clipsOfNext(waiting))) {
                     waitingNext = null
@@ -875,8 +888,8 @@ internal class GallitoActor(context: Context) {
         return stillFrame(spot, now)
     }
 
-    // Asks the director what he does next, while he stands calmly in his idle loop; its answer waits for the loop's
-    // rest pose (act). He is calm in the IDLE mood, and after a surprise has settled into the idle loop.
+    // Asks the director what he does next, while he stands calmly in his idle loop; its answer waits for one of the
+    // loop's two rest poses (act). He is calm in the IDLE mood, and after a surprise has settled into the idle loop.
     private fun askDirector(now: Long) {
         if (waitingNext != null) {
             return
@@ -886,12 +899,13 @@ internal class GallitoActor(context: Context) {
         val next = director.next(now, calm, emptyList(), false)
         if (next !is Next.Stay) {
             waitingNext = next
-            // Its clips are read while the idle loop comes round (they are passing clips: only the last few are kept).
+            // Its clips are read while the idle loop comes to its next rest pose (they are passing clips: only the last
+            // few are kept).
             painter.readAhead(clipsOfNext(next), false)
         }
     }
 
-    // Does what the director said, at the idle loop's rest pose.
+    // Does what the director said, at a rest pose of the idle loop (its start or its middle).
     private fun act(next: Next, now: Long) {
         if (next is Next.Small) {
             small(next.idle, now)
@@ -933,7 +947,14 @@ internal class GallitoActor(context: Context) {
     private fun perchShow(chosen: PerchShow, now: Long) {
         painter.stopExpression(now)
         doing = Doing.SMALL
-        play(clipOfShow(chosen), false, now, { endedAt -> beginMood(endedAt, true) })
+        if (chosen == PerchShow.PONDER) {
+            // Pondering is two clips: the thinking's start part (the thought cloud comes), then its end part (it goes).
+            play(R.raw.gallito_loading_thinking_start, false, now, { endedAt ->
+                play(R.raw.gallito_loading_thinking_end, false, endedAt, { endedAgain -> beginMood(endedAgain, true) })
+            })
+        } else {
+            play(clipOfShow(chosen), false, now, { endedAt -> beginMood(endedAt, true) })
+        }
         showPlaying = true
     }
 
@@ -1278,6 +1299,9 @@ internal class GallitoActor(context: Context) {
             return intArrayOf(clipOfSmall(next.idle))
         }
         if (next is Next.Show) {
+            if (next.show == PerchShow.PONDER) {
+                return intArrayOf(R.raw.gallito_loading_thinking_start, R.raw.gallito_loading_thinking_end)
+            }
             return intArrayOf(clipOfShow(next.show))
         }
         if (next is Next.Doze) {
@@ -1310,8 +1334,9 @@ internal class GallitoActor(context: Context) {
         }
     }
 
-    // The clip (R.raw.gallito_idle_...) that the perch show [show] plays. The sneeze plays without its loose feather
-    // and the humming without its music notes (their painters stayed with the old app).
+    // The clip (R.raw.gallito_idle_... and two of his moods' clips) that the perch show [show] plays. The sneeze plays
+    // without its loose feather and the humming without its music notes (their painters stayed with the old app).
+    // Pondering plays two clips (perchShow); its first one is given here.
     private fun clipOfShow(show: PerchShow): Int {
         when (show) {
             PerchShow.YAWN -> return R.raw.gallito_idle_yawn
@@ -1320,6 +1345,8 @@ internal class GallitoActor(context: Context) {
             PerchShow.NOD_OFF -> return R.raw.gallito_idle_nod
             PerchShow.SNEEZE -> return R.raw.gallito_idle_sneeze
             PerchShow.HUM -> return R.raw.gallito_idle_hum
+            PerchShow.WOW -> return R.raw.gallito_emotion_mindblown
+            PerchShow.PONDER -> return R.raw.gallito_loading_thinking_start
         }
     }
 }
