@@ -33,6 +33,9 @@ import com.localingo.ui.cardZoom
 import com.localingo.ui.theme.AppTextStyles
 import com.localingo.ui.theme.rememberAppText
 import java.util.Calendar
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.width
+import com.localingo.ui.ChoiceChip
 
 // How much larger the step is drawn when the card has room.
 private const val NOTIFICATIONS_ZOOM: Float = 1.2f
@@ -93,22 +96,18 @@ fun NotificationsStep(
 
         // Once the reminder is on: the time, which opens the phone's time picker.
         if (on) {
+            Spacer(modifier = Modifier.height(dimensionResource(R.dimen.gap_l)))
+            BasicText(text = stringResource(R.string.notif_time_title), style = text.cardTitle)
             Spacer(modifier = Modifier.height(dimensionResource(R.dimen.gap_s)))
-            SettingsTile(
-                icon = R.drawable.ic_schedule,
-                name = stringResource(R.string.notif_time_title),
-                line = formatTime(context, hour, minute),
-                onTap = { showTimePicker(context, hour, minute, onPickTime) },
-                modifier = Modifier.fillMaxWidth(),
-            )
+            TimeChoices(context = context, hour = hour, minute = minute, onPickTime = onPickTime)
         }
     }
 }
 
-// Opens the phone's time picker on [hour]:[minute]; the chosen time runs [onPicked].
 private fun showTimePicker(context: Context, hour: Int, minute: Int, onPicked: (Int, Int) -> Unit) {
     TimePickerDialog(
         context,
+        android.R.style.Theme_Holo_Light_Dialog_NoActionBar,
         TimePickerDialog.OnTimeSetListener { _, pickedHour: Int, pickedMinute: Int -> onPicked(pickedHour, pickedMinute) },
         hour,
         minute,
@@ -122,4 +121,57 @@ private fun formatTime(context: Context, hour: Int, minute: Int): String {
     calendar.set(Calendar.HOUR_OF_DAY, hour)
     calendar.set(Calendar.MINUTE, minute)
     return DateFormat.getTimeFormat(context).format(calendar.time)
+}
+
+
+// Four ready-made times in two rows, and "Other time", which opens the spinner. The chosen one has its chip checked.
+@Composable
+private fun TimeChoices(context: Context, hour: Int, minute: Int, onPickTime: (Int, Int) -> Unit) {
+    val presets: List<Pair<Int, Int>> = listOf(8 to 0, 12 to 0, 18 to 0, 21 to 0)
+    var isPreset: Boolean = false
+    for (preset in presets) {
+        if (preset.first == hour && preset.second == minute) {
+            isPreset = true
+        }
+    }
+
+    var otherWords: String = stringResource(R.string.notif_other_time)
+    if (!isPreset) {
+        otherWords = formatTime(context, hour, minute)
+    }
+
+    Column {
+        Row {
+            PresetChip(context, presets[0], hour, minute, onPickTime)
+            Spacer(modifier = Modifier.width(dimensionResource(R.dimen.gap_s)))
+            PresetChip(context, presets[1], hour, minute, onPickTime)
+        }
+        Spacer(modifier = Modifier.height(dimensionResource(R.dimen.gap_s)))
+        Row {
+            PresetChip(context, presets[2], hour, minute, onPickTime)
+            Spacer(modifier = Modifier.width(dimensionResource(R.dimen.gap_s)))
+            PresetChip(context, presets[3], hour, minute, onPickTime)
+        }
+        Spacer(modifier = Modifier.height(dimensionResource(R.dimen.gap_s)))
+        ChoiceChip(
+            words = otherWords,
+            chosen = !isPreset,
+            onTap = { showTimePicker(context, hour, minute, onPickTime) },
+        )
+    }
+}
+
+@Composable
+private fun PresetChip(
+    context: Context,
+    time: Pair<Int, Int>,
+    hour: Int,
+    minute: Int,
+    onPickTime: (Int, Int) -> Unit,
+) {
+    ChoiceChip(
+        words = formatTime(context, time.first, time.second),
+        chosen = time.first == hour && time.second == minute,
+        onTap = { onPickTime(time.first, time.second) },
+    )
 }
