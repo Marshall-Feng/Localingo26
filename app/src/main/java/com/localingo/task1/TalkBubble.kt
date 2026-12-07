@@ -24,6 +24,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.semantics.semantics
 import com.localingo.R
+import com.localingo.ui.SpanishText
 import com.localingo.ui.theme.AppTextStyles
 import com.localingo.ui.theme.drawableBehind
 import com.localingo.ui.theme.rememberAppText
@@ -66,7 +67,7 @@ fun TalkBubble(speaker: String, spanish: String, english: String, mine: Boolean)
                 .drawableBehind(bubble)
                 .padding(dimensionResource(R.dimen.gap_m)),
         ) {
-            BasicText(text = spanish, style = text.bodyBold)
+            SpanishText(words = spanish, style = text.bodyBold)
             Spacer(modifier = Modifier.height(dimensionResource(R.dimen.gap_xs)))
             BasicText(text = english, style = text.smallSoft)
         }

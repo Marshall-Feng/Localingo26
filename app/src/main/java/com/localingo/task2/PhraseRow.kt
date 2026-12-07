@@ -19,6 +19,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.dimensionResource
 import com.localingo.R
 import com.localingo.stories.Phrase
+import com.localingo.ui.SpanishText
 import com.localingo.ui.ToneTag
 import com.localingo.ui.theme.AppTextStyles
 import com.localingo.ui.theme.rememberAppText
@@ -35,7 +36,7 @@ fun PhraseRow(phrase: Phrase, modifier: Modifier = Modifier) {
     ) {
         // The words, taking the width the tag leaves, and the tag.
         Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            BasicText(text = phrase.spanish, style = text.bodyBold, modifier = Modifier.weight(1f))
+            SpanishText(words = phrase.spanish, style = text.bodyBold, modifier = Modifier.weight(1f))
             ToneTag(tone = phrase.tone, modifier = Modifier.padding(start = dimensionResource(R.dimen.gap_s)))
         }
         // The meaning, under the words.

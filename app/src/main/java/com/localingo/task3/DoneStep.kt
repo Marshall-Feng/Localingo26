@@ -25,6 +25,7 @@ import com.localingo.ui.Card
 import com.localingo.ui.ClayKey
 import com.localingo.ui.GallitoSays
 import com.localingo.ui.KeyKind
+import com.localingo.ui.SpanishText
 import com.localingo.ui.SunkBox
 import com.localingo.ui.theme.AppTextStyles
 import com.localingo.ui.theme.rememberAppText
@@ -47,7 +48,7 @@ fun DoneStep(line: PracticeLine?, onDone: () -> Unit) {
                 BasicText(text = stringResource(R.string.moment_now_you_can_say), style = text.cardTitle)
                 Spacer(modifier = Modifier.height(dimensionResource(R.dimen.gap_m)))
                 SunkBox(modifier = Modifier.fillMaxWidth()) {
-                    BasicText(text = line.spanish, style = text.phrase)
+                    SpanishText(words = line.spanish, style = text.phrase)
                 }
                 if (line.english.isNotEmpty()) {
                     Spacer(modifier = Modifier.height(dimensionResource(R.dimen.gap_m)))

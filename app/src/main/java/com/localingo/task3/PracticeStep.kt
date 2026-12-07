@@ -28,7 +28,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontStyle
 import com.localingo.R
 import com.localingo.gallito.GallitoStage
+import com.localingo.ui.HighlightLegend
 import com.localingo.ui.MicDock
+import com.localingo.ui.SpanishText
 import com.localingo.ui.SunkBox
 import com.localingo.ui.theme.AppTextStyles
 import com.localingo.ui.theme.rememberAppText
@@ -74,7 +76,9 @@ private fun LineToSay(line: PracticeLine, text: AppTextStyles) {
     SunkBox(modifier = Modifier.fillMaxWidth()) {
         BasicText(text = stringResource(R.string.moment_try_to_say), style = text.captionBold)
         Spacer(modifier = Modifier.height(dimensionResource(R.dimen.gap_s)))
-        BasicText(text = line.spanish, style = text.question)
+        SpanishText(words = line.spanish, style = text.question)
+        Spacer(modifier = Modifier.height(dimensionResource(R.dimen.gap_xs)))
+        HighlightLegend(words = line.spanish)
         Spacer(modifier = Modifier.height(dimensionResource(R.dimen.gap_xs)))
         BasicText(
             text = stringResource(R.string.moment_how_to_say, line.pronunciation),
