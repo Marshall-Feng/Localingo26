@@ -54,6 +54,8 @@ enum class SettingsStep {
     LOOK,
     PLACE_PROFILE,
     WHERE_YOU_ARE,
+
+    NOTIFICATIONS,
 }
 
 /**
@@ -76,6 +78,13 @@ fun SettingsPage(
     placeSaved: Boolean,
     onPlaceCardsChange: (Boolean) -> Unit,
     onPlaceSaved: () -> Unit,
+    notificationsOn: Boolean,
+    notificationsBlocked: Boolean,
+    reminderHour: Int,
+    reminderMinute: Int,
+    onNotificationsChange: (Boolean) -> Unit,
+    onReminderTime: (Int, Int) -> Unit,
+    onOpenPhoneSettings: () -> Unit,
     onBack: () -> Unit,
     onLeave: () -> Unit,
 ) {
@@ -220,8 +229,10 @@ fun SettingsPage(
                 SettingsStep.MAIN -> SettingsMainStep(
                     chosen = chosen,
                     placeCardsOn = placeCardsOn,
+                    notificationsOn = notificationsOn,
                     onOpenLook = { goTo(SettingsStep.LOOK) },
                     onOpenPlaceProfile = { goTo(SettingsStep.PLACE_PROFILE) },
+                    onOpenNotifications = { goTo(SettingsStep.NOTIFICATIONS) },
                     onBack = onBack,
                 )
                 SettingsStep.LOOK -> LookStep(
@@ -262,6 +273,16 @@ fun SettingsPage(
                     gallito = stepStage,
                     placeName = placeName,
                     onSave = onPlaceSaved,
+                    onBack = onBack,
+                )
+                SettingsStep.NOTIFICATIONS -> NotificationsStep(
+                    on = notificationsOn,
+                    blocked = notificationsBlocked,
+                    hour = reminderHour,
+                    minute = reminderMinute,
+                    onSwitch = onNotificationsChange,
+                    onPickTime = onReminderTime,
+                    onOpenPhoneSettings = onOpenPhoneSettings,
                     onBack = onBack,
                 )
             }

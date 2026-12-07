@@ -17,6 +17,8 @@
     <permission
         android:name="${applicationId}.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
         tools:node="remove" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
 
     <!-- allowBackup is off: the demo keeps nothing, so there is nothing to back up. -->
     <application
@@ -39,6 +41,8 @@
                 android:name="androidx.emoji2.text.EmojiCompatInitializer"
                 tools:node="remove" />
         </provider>
+
+
 
         <!-- The app's one window. exported = true is required for the launcher to start it. configChanges lists the
              changes of the phone the window handles itself (rotation, dark mode, the language, the text size, ...):

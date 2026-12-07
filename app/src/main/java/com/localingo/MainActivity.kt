@@ -45,6 +45,7 @@ import com.localingo.gallito.readGallitoAhead
 import com.localingo.gallito.rememberGallitoStage
 import com.localingo.settings.SettingsPage
 import com.localingo.stories.useStoryResources
+import com.localingo.scheduleDailyCheckIn
 import com.localingo.task1.Task1Page
 import com.localingo.task2.Task2Page
 import com.localingo.task3.Task3Page
@@ -55,9 +56,16 @@ import com.localingo.ui.theme.AppTheme
 import com.localingo.ui.theme.SystemBarIcons
 import com.localingo.ui.theme.ThemeChoice
 import com.localingo.ui.theme.WindowBackground
+import android.Manifest
+import android.content.Context
+import android.content.Intent
+import android.content.SharedPreferences
+import android.content.pm.PackageManager
+import android.provider.Settings
 
 // Android 13, the first version with the back callback (OnBackInvokedCallback).
 private const val ANDROID_13: Int = 33
+private const val REQUEST_NOTIFICATIONS: Int = 1
 
 // The longest time the window's first frame waits for Gallito's calm clip, in milliseconds (see holdFirstFrame).
 private const val GALLITO_WAIT_MS: Long = 1000L
@@ -121,10 +129,28 @@ class MainActivity : Activity() {
     // The back callback that is registered now (Android 13 and later), or null while Today is shown.
     private var backCallback: OnBackInvokedCallback? = null
 
+    // Whether the daily reminder is on (saved), whether the phone refused the permission, and the reminder time.
+    private val notificationsOn: MutableState<Boolean> = mutableStateOf(false)
+    private val notificationsBlocked: MutableState<Boolean> = mutableStateOf(false)
+    private val reminderHour: MutableState<Int> = mutableStateOf(9)
+    private val reminderMinute: MutableState<Int> = mutableStateOf(0)
+
+    private val reminderPrefs: SharedPreferences by lazy {
+        getSharedPreferences("reminder", Context.MODE_PRIVATE)
+    }
+
     // Runs once when the window is made. The manifest says the window handles rotation, dark mode and the other
     // changes of the phone itself, so it is never made again while the app runs and the demo keeps its place.
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        if (Build.VERSION.SDK_INT >= ANDROID_13) {
+            requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 1)
+        }
+        scheduleDailyCheckIn(this)
+        // this is for testing
+        androidx.work.WorkManager.getInstance(this)
+            .enqueue(androidx.work.OneTimeWorkRequestBuilder<CheckInWorker>().build())
+
         // Gallito's calm clip starts being read at once, in the background, while the window gets ready.
         readGallitoAhead(this)
         // The stories read the lines they show from the app's words, in the phone's language (stories/StoryWords.kt).
@@ -434,7 +460,73 @@ class MainActivity : Activity() {
         }
         return null
     }
+    private fun hasNotificationPermission(): Boolean {
+        if (Build.VERSION.SDK_INT < ANDROID_13) {
+            return true
+        }
+        return checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
+    }
 
+    // Reads the saved reminder. It counts as on only while the phone allows notifications.
+    private fun loadReminder() {
+        reminderHour.value = reminderPrefs.getInt("hour", 9)
+        reminderMinute.value = reminderPrefs.getInt("minute", 0)
+        notificationsOn.value = reminderPrefs.getBoolean("on", false) && hasNotificationPermission()
+        if (notificationsOn.value) {
+            notificationsBlocked.value = false
+        }
+    }
+
+    // The switch: turning on asks for the permission when it is missing; turning off cancels the reminder.
+    private fun setNotifications(on: Boolean) {
+        if (!on) {
+            notificationsOn.value = false
+            reminderPrefs.edit().putBoolean("on", false).apply()
+            cancelDailyCheckIn(this)
+        } else if (hasNotificationPermission()) {
+            enableReminder()
+        } else {
+            requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), REQUEST_NOTIFICATIONS)
+        }
+    }
+
+    private fun enableReminder() {
+        notificationsOn.value = true
+        notificationsBlocked.value = false
+        reminderPrefs.edit().putBoolean("on", true).apply()
+        scheduleDailyCheckIn(this, reminderHour.value, reminderMinute.value)
+    }
+
+    private fun setReminderTime(hour: Int, minute: Int) {
+        reminderHour.value = hour
+        reminderMinute.value = minute
+        reminderPrefs.edit().putInt("hour", hour).putInt("minute", minute).apply()
+        if (notificationsOn.value) {
+            scheduleDailyCheckIn(this, hour, minute)
+        }
+    }
+
+    private fun openPhoneNotificationSettings() {
+        val intent: Intent = Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+            .putExtra(Settings.EXTRA_APP_PACKAGE, packageName)
+        startActivity(intent)
+    }
+
+    override fun onRequestPermissionsResult(
+        requestCode: Int,
+        permissions: Array<out String>,
+        grantResults: IntArray,
+    ) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (requestCode != REQUEST_NOTIFICATIONS) {
+            return
+        }
+        if (grantResults.firstOrNull() == PackageManager.PERMISSION_GRANTED) {
+            enableReminder()
+        } else {
+            notificationsBlocked.value = true
+        }
+    }
     // The page switch: one `when` over the pages. Each page gets what it shows and what its taps do, Gallito's stage
     // ([gallito]) and his mood holder ([mood]). A task page also gets the PageBack (Back inside the page), onBack
     // (Back, as the back gesture) and onLeave (straight to Today, for the key that finishes the task); Task 2 also gets
@@ -468,6 +560,13 @@ class MainActivity : Activity() {
                 onPlaceSaved = { arriveAtGym() },
                 onBack = { goBack() },
                 onLeave = { goToTodayWithCard() },
+                notificationsOn = notificationsOn.value,
+                notificationsBlocked = notificationsBlocked.value,
+                reminderHour = reminderHour.value,
+                reminderMinute = reminderMinute.value,
+                onNotificationsChange = { on: Boolean -> setNotifications(on) },
+                onReminderTime = { hour: Int, minute: Int -> setReminderTime(hour, minute) },
+                onOpenPhoneSettings = { openPhoneNotificationSettings() },
             )
             Page.TASK1 -> Task1Page(
                 gallito = gallito,

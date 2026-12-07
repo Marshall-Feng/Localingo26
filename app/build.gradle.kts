@@ -76,4 +76,7 @@ dependencies {
     }
     // Gallito, the app's animated rooster: his own module (gallito/), used through com.localingo.gallito.Gallito.kt.
     implementation(project(":gallito"))
+    // WorkManager dependency
+    implementation("androidx.work:work-runtime-ktx:2.9.1")
+    implementation(libs.core)
 }
