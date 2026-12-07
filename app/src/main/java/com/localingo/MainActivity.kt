@@ -45,6 +45,7 @@ import com.localingo.gallito.readGallitoAhead
 import com.localingo.gallito.rememberGallitoStage
 import com.localingo.settings.SettingsPage
 import com.localingo.stories.useStoryResources
+import com.localingo.scheduleDailyCheckIn
 import com.localingo.task1.Task1Page
 import com.localingo.task2.Task2Page
 import com.localingo.task3.Task3Page
@@ -55,6 +56,7 @@ import com.localingo.ui.theme.AppTheme
 import com.localingo.ui.theme.SystemBarIcons
 import com.localingo.ui.theme.ThemeChoice
 import com.localingo.ui.theme.WindowBackground
+import android.Manifest
 
 // Android 13, the first version with the back callback (OnBackInvokedCallback).
 private const val ANDROID_13: Int = 33
@@ -125,6 +127,14 @@ class MainActivity : Activity() {
     // changes of the phone itself, so it is never made again while the app runs and the demo keeps its place.
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        if (Build.VERSION.SDK_INT >= ANDROID_13) {
+            requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 1)
+        }
+        scheduleDailyCheckIn(this)
+        // this is for testing
+        androidx.work.WorkManager.getInstance(this)
+            .enqueue(androidx.work.OneTimeWorkRequestBuilder<CheckInWorker>().build())
+
         // Gallito's calm clip starts being read at once, in the background, while the window gets ready.
         readGallitoAhead(this)
         // The stories read the lines they show from the app's words, in the phone's language (stories/StoryWords.kt).
@@ -434,6 +444,7 @@ class MainActivity : Activity() {
         }
         return null
     }
+
 
     // The page switch: one `when` over the pages. Each page gets what it shows and what its taps do, Gallito's stage
     // ([gallito]) and his mood holder ([mood]). A task page also gets the PageBack (Back inside the page), onBack

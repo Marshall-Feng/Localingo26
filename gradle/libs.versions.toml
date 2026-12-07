@@ -28,6 +28,7 @@ compose = "1.12.1"
 # computer's offline Gradle cache, so an offline build finds every file. Not a new library: the same one at a newer
 # version (app/build.gradle.kts, constraints).
 coroutines = "1.11.0"
+core = "1.19.1"
 
 [libraries]
 # Jetpack Compose's foundation (the only library): BasicText, Row, Column, Box, Canvas and the
@@ -40,6 +41,7 @@ compose-foundation = { module = "androidx.compose.foundation:foundation", versio
 # Not a library of its own: the version kotlinx-coroutines is raised to (see coroutines above). Compose already brings
 # kotlinx-coroutines; app/build.gradle.kts names this entry only as a constraint.
 kotlinx-coroutines-android = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-android", version.ref = "coroutines" }
+core = { group = "androidx.core", name = "core", version.ref = "core" }
 
 [plugins]
 # The Android application plugin (":app"). Kotlin support is built into it since version 9.
