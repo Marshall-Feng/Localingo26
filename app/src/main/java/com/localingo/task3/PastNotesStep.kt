@@ -32,6 +32,7 @@ import com.localingo.ui.CardDivider
 import com.localingo.ui.ClayKey
 import com.localingo.ui.CompletedTag
 import com.localingo.ui.KeyKind
+import com.localingo.ui.SpanishText
 import com.localingo.ui.theme.AppTextStyles
 import com.localingo.ui.theme.rememberAppText
 
@@ -70,7 +71,7 @@ fun PastNotesStep(
         Card(modifier = Modifier.fillMaxWidth()) {
             // The line to say in Spanish, then the learner's own words, then that no audio was kept.
             if (practiceSpanish.isNotEmpty()) {
-                BasicText(text = practiceSpanish, style = text.bodyBold)
+                SpanishText(words = practiceSpanish, style = text.bodyBold)
             }
             BasicText(text = words, style = text.smallSoft)
             Spacer(modifier = Modifier.height(dimensionResource(R.dimen.gap_xs)))

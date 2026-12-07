@@ -32,7 +32,9 @@ import com.localingo.stories.KeyPhrase
 import com.localingo.ui.Card
 import com.localingo.ui.CardDivider
 import com.localingo.ui.ClayKey
+import com.localingo.ui.HighlightLegend
 import com.localingo.ui.KeyKind
+import com.localingo.ui.SpanishText
 import com.localingo.ui.ToneTag
 import com.localingo.ui.theme.AppTextStyles
 import com.localingo.ui.theme.rememberAppText
@@ -57,7 +59,9 @@ fun PhraseCardStep(phrase: KeyPhrase, gallito: GallitoStage, onKeep: () -> Unit,
                 ToneTag(tone = phrase.tone, modifier = Modifier.padding(start = dimensionResource(R.dimen.gap_s)))
             }
             Spacer(modifier = Modifier.height(dimensionResource(R.dimen.gap_s)))
-            BasicText(text = phrase.spanish, style = text.phrase)
+            SpanishText(words = phrase.spanish, style = text.phrase)
+            Spacer(modifier = Modifier.height(dimensionResource(R.dimen.gap_xs)))
+            HighlightLegend(words = phrase.spanish)
             Spacer(modifier = Modifier.height(dimensionResource(R.dimen.gap_xs)))
             BasicText(text = phrase.meaning, style = text.bodySoft)
             Spacer(modifier = Modifier.height(dimensionResource(R.dimen.gap_m)))

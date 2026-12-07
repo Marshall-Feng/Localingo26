@@ -168,6 +168,9 @@ Gallito is a module of his own, `gallito/`, treated as a black box (his rig engi
   `stories/StoryParts.kt` gives the shapes of the answers.
 - **A word on screen**: `res/values/strings_<feature>.xml`, and the same key in `values-es/` and `values-zh/`. The
   Kotlin code never holds the learner's words.
+- **The highlight of a Spanish line** (its verbs in the accent color and underlined, its question words in green,
+  and the legend under a phrase): `ui/SpanishText.kt`. The words of each kind are listed there; a new verb in a
+  story goes into its list.
 - **A key's look**: `ui/ClayKey.kt` (its kinds: MAIN, SECOND, SOFT, FINISH, DANGER, QUIET, DISCARD), `ui/Chip.kt`, `ui/RoundKey.kt`;
   the faces come from the theme (`res/drawable/`, `ui/theme/`).
 - **How long and how far things move**: `animation/Motion.kt`. How long Gallito thinks: `fakeai/FakeAi.kt`. How long

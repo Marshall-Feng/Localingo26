@@ -18,4 +18,8 @@
     <string name="ui_terminate">Volver a la pantalla principal</string>
     <string name="ui_more">Más</string>
     <string name="ui_all_done">Todo listo</string>
+
+    <!-- The legend under a highlighted Spanish line: its verbs, its question words (ui/SpanishText.kt; new). -->
+    <string name="ui_legend_verb">verbo</string>
+    <string name="ui_legend_question">palabra interrogativa</string>
 </resources>

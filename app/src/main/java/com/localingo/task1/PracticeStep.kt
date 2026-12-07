@@ -38,6 +38,7 @@ import com.localingo.ui.ClayKey
 import com.localingo.ui.GallitoSays
 import com.localingo.ui.KeyKind
 import com.localingo.ui.MicDock
+import com.localingo.ui.SpanishText
 import com.localingo.ui.SunkBox
 import com.localingo.ui.theme.AppTextStyles
 import com.localingo.ui.theme.rememberAppText
@@ -105,7 +106,7 @@ fun PracticeStep(
                 SunkBox(modifier = Modifier.fillMaxWidth()) {
                     BasicText(text = stringResource(R.string.task1_try_saying), style = text.caption)
                     Spacer(modifier = Modifier.height(dimensionResource(R.dimen.gap_xs)))
-                    BasicText(text = stringResource(R.string.task1_quoted, answer.spanish), style = text.phrase)
+                    SpanishText(words = stringResource(R.string.task1_quoted, answer.spanish), style = text.phrase)
                     Spacer(modifier = Modifier.height(dimensionResource(R.dimen.gap_xs)))
                     BasicText(text = answer.english, style = text.bodySoft)
                 }

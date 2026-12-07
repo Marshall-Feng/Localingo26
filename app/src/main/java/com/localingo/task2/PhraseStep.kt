@@ -40,8 +40,10 @@ import com.localingo.stories.Phrase
 import com.localingo.ui.Card
 import com.localingo.ui.CardDivider
 import com.localingo.ui.ClayKey
+import com.localingo.ui.HighlightLegend
 import com.localingo.ui.JOY_MS
 import com.localingo.ui.KeyKind
+import com.localingo.ui.SpanishText
 import com.localingo.ui.StepBar
 import com.localingo.ui.ToneTag
 import com.localingo.ui.cardZoom
@@ -158,7 +160,9 @@ fun PhraseStep(
             Spacer(modifier = Modifier.height(dimensionResource(R.dimen.gap_s)))
 
             // The phrase, large, and how to say it.
-            BasicText(text = phrase.spanish, style = text.question)
+            SpanishText(words = phrase.spanish, style = text.question)
+            Spacer(modifier = Modifier.height(dimensionResource(R.dimen.gap_xs)))
+            HighlightLegend(words = phrase.spanish)
             Spacer(modifier = Modifier.height(dimensionResource(R.dimen.gap_xs)))
             BasicText(
                 text = stringResource(R.string.place_pronunciation, phrase.pronunciation),
