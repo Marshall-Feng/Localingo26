@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_notifications_title">Notifications</string>
+    <string name="notif_switch_title">Daily reminder</string>
+    <string name="notif_switch_line">A nudge to check in each day</string>
+    <string name="notif_time_title">Reminder time</string>
+    <string name="notif_blocked_line">Notifications are blocked for Localingo. Turn them on in your phone\'s settings.</string>
+    <string name="notif_open_settings">Open phone settings</string>
+</resources>

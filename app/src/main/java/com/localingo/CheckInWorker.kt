@@ -66,6 +66,11 @@ fun scheduleDailyCheckIn(context: Context, hour: Int = 9, minute: Int = 0) {
         .build()
 
     WorkManager.getInstance(context).enqueueUniquePeriodicWork(
-        "daily_checkin", ExistingPeriodicWorkPolicy.UPDATE, request
+        "daily_checkin", ExistingPeriodicWorkPolicy.CANCEL_AND_REENQUEUE, request
     )
+
+}
+
+fun cancelDailyCheckIn(context: Context) {
+    WorkManager.getInstance(context).cancelUniqueWork("daily_checkin")
 }
