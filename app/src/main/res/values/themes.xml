@@ -54,4 +54,13 @@
         <item name="android:windowLightStatusBar">true</item>
         <item name="android:windowLightNavigationBar">true</item>
     </style>
+
+    <!--
+      The phone's time picker (settings/NotificationStep.kt). It is a framework dialog, not Compose, so it does not read
+      the text styles of type.xml. It keeps the framework's Holo spinner look, but writes its labels in the learner's
+      theme font (?attr/fontBody, resolved in the learner's theme the dialog is opened from) instead of the phone's own.
+    -->
+    <style name="Theme.Localingo.TimePicker" parent="android:Theme.Holo.Light.Dialog.NoActionBar">
+        <item name="android:fontFamily">?attr/fontBody</item>
+    </style>
 </resources>

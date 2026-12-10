@@ -21,9 +21,9 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
 import com.localingo.R
 import com.localingo.animation.Motion
 import com.localingo.gallito.GallitoStage
@@ -64,7 +64,7 @@ fun PastNotesStep(
 
     Column(modifier = Modifier.fillMaxSize()) {
         // The note's title, a small gray caption over its card.
-        BasicText(text = title, style = text.smallSoft.copy(fontWeight = FontWeight.Bold))
+        BasicText(text = title, style = text.smallBold.copy(color = colorResource(R.color.text_soft)))
         Spacer(modifier = Modifier.height(dimensionResource(R.dimen.gap_s)))
 
         // The note's card.

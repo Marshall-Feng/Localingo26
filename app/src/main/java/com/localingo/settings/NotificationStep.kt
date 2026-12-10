@@ -107,7 +107,7 @@ fun NotificationsStep(
 private fun showTimePicker(context: Context, hour: Int, minute: Int, onPicked: (Int, Int) -> Unit) {
     TimePickerDialog(
         context,
-        android.R.style.Theme_Holo_Light_Dialog_NoActionBar,
+        R.style.Theme_Localingo_TimePicker,
         TimePickerDialog.OnTimeSetListener { _, pickedHour: Int, pickedMinute: Int -> onPicked(pickedHour, pickedMinute) },
         hour,
         minute,
