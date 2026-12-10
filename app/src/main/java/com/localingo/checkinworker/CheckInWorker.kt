@@ -1,4 +1,5 @@
-package com.localingo
+package com.localingo.checkinworker
+
 import android.Manifest
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -13,6 +14,8 @@ import androidx.work.WorkerParameters
 import androidx.work.ExistingPeriodicWorkPolicy
 import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
+import com.localingo.MainActivity
+import com.localingo.R
 import java.util.Calendar
 import java.util.concurrent.TimeUnit
 

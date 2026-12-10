@@ -37,6 +37,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.Lifecycle
 import com.localingo.animation.ScreenChange
+import com.localingo.checkinworker.CheckInWorker
+import com.localingo.checkinworker.cancelDailyCheckIn
+import com.localingo.checkinworker.scheduleDailyCheckIn
 import com.localingo.gallito.GallitoMood
 import com.localingo.gallito.GallitoPage
 import com.localingo.gallito.GallitoStage
@@ -45,7 +48,6 @@ import com.localingo.gallito.readGallitoAhead
 import com.localingo.gallito.rememberGallitoStage
 import com.localingo.settings.SettingsPage
 import com.localingo.stories.useStoryResources
-import com.localingo.scheduleDailyCheckIn
 import com.localingo.task1.Task1Page
 import com.localingo.task2.Task2Page
 import com.localingo.task3.Task3Page
