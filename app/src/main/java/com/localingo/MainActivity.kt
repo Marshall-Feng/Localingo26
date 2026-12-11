@@ -342,6 +342,11 @@ class MainActivity : Activity() {
         openPage(Page.TASK3)
     }
 
+    private fun finishCheckIn() {
+        checkedInToday.value = true
+        phraseUses.value = phraseUses.value + 1
+    }
+
     /** Back from Task 3's page to the check-in's Tell, with "Couldn't say it" still chosen. */
     private fun backToTell() {
         tellOnMissedMoment.value = true
@@ -576,7 +581,7 @@ class MainActivity : Activity() {
                 pageBack = pageBack,
                 startOnMissedMoment = tellOnMissedMoment.value,
                 onMomentTold = { words: String, seconds: Int -> tellMoment(words, seconds) },
-                onCheckedIn = { checkedInToday.value = true },
+                onCheckedIn = { finishCheckIn() },
                 onBack = { goBack() },
                 onLeave = { goToToday() },
             )
@@ -598,8 +603,8 @@ class MainActivity : Activity() {
                 toldWords = momentWords.value,
                 toldSeconds = momentSeconds.value,
                 onBackToTell = { backToTell() },
-                onCheckedIn = { checkedInToday.value = true },
-                onPhraseUsed = { phraseUses.value = phraseUses.value + 1 },
+                onCheckedIn = { finishCheckIn() },
+                onPhraseUsed = { },
                 onBack = { goBack() },
                 onLeave = { goToToday() },
             )
