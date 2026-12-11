@@ -19,8 +19,9 @@ a moment the learner could not say. Gallito, a small animated rooster, is the ap
 
 **Figma prototype:** https://www.figma.com/design/locallingo
 
-Video link: added by the team.
+Video link: https://youtu.be/4yzE0esIg4I
 
+Early Documents : 
 ## Run it
 
 You need Android Studio (a version that supports Android Gradle Plugin 9.4.0 and Kotlin 2.4.20) with SDK Platform 37,
