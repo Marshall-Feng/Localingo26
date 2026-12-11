@@ -7,4 +7,6 @@
     <string name="notif_blocked_line">Notifications are blocked for Localingo. Turn them on in your phone\'s settings.</string>
     <string name="notif_open_settings">Open phone settings</string>
     <string name="notif_other_time">Other time</string>
+    <string name="ui_week_previous">Previous week</string>
+    <string name="ui_week_next">Next week</string>
 </resources>

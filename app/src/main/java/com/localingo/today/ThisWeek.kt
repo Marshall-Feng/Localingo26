@@ -33,18 +33,19 @@ fun mondayOf(day: LocalDate): LocalDate {
  * The seven days of the week that [today] is in, Monday first. [checkInDays] are the days with a check-in and
  * [useDays] the days with a real use of a phrase.
  */
-fun weekOf(today: LocalDate, checkInDays: Set<LocalDate>, useDays: Set<LocalDate>): List<DayMark> {
-    val monday: LocalDate = mondayOf(today)
+fun weekOf(shown: LocalDate, today: LocalDate, checkInDays: Set<LocalDate>, useDays: Set<LocalDate>): List<DayMark> {
+    val monday: LocalDate = mondayOf(shown)
     val days: ArrayList<DayMark> = ArrayList()
     for (offset in 0L..6L) {
         val day: LocalDate = monday.plusDays(offset)
-        val mark: DayMark = DayMark(
-            date = day,
-            checkedIn = checkInDays.contains(day),
-            used = useDays.contains(day),
-            today = day == today,
+        days.add(
+            DayMark(
+                date = day,
+                checkedIn = checkInDays.contains(day),
+                used = useDays.contains(day),
+                today = day == today,
+            )
         )
-        days.add(mark)
     }
     return days
 }
