@@ -6,8 +6,8 @@
   The words are the words of the old app, copied unchanged.
 -->
 <resources>
-    <string name="checkin_choice_coming_up">Coming up</string>
-    <string name="checkin_choice_missed">Couldn\'t say it</string>
+    <string name="checkin_choice_coming_up">Next Goal</string>
+    <string name="checkin_choice_missed"> Got Stuck? </string>
 
     <!-- "Coming up" (Task 1): the question and its example (old checkin_title_ask, checkin_example,
        checkin_example_sentence). -->
