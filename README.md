@@ -21,7 +21,7 @@ a moment the learner could not say. Gallito, a small animated rooster, is the ap
 
 Video link: https://youtu.be/4yzE0esIg4I
 
-Early Documents : 
+Early Documents : https://drive.google.com/drive/folders/1PXm58K89-oxmvIHSS1i2IMcQbOxrkX5G?usp=sharing 
 ## Run it
 
 You need Android Studio (a version that supports Android Gradle Plugin 9.4.0 and Kotlin 2.4.20) with SDK Platform 37,
