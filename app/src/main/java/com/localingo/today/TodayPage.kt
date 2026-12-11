@@ -42,6 +42,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -71,6 +72,8 @@ import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 import java.util.Locale
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 
 // How many real uses of a phrase a week the goal asks for (the old app's default).
 private const val WEEKLY_USE_GOAL: Int = 3
@@ -104,16 +107,12 @@ fun TodayPage(
     val text: AppTextStyles = rememberAppText()
 
     // This week. Nothing is saved, so only today can hold a check-in or a real use: the ones of this run of the demo.
+
     val today: LocalDate = LocalDate.now()
-    val checkInDays: HashSet<LocalDate> = HashSet()
-    if (checkedInToday) {
-        checkInDays.add(today)
-    }
-    val useDays: HashSet<LocalDate> = HashSet()
-    if (phraseUses > 0) {
-        useDays.add(today)
-    }
-    val week: List<DayMark> = weekOf(today, checkInDays, useDays)
+    var weekOffset: Int by remember { mutableIntStateOf(0) }
+    val checkInDays: Set<LocalDate> = if (checkedInToday) setOf(today) else emptySet()
+    val useDays: Set<LocalDate> = if (phraseUses > 0) setOf(today) else emptySet()
+    val week: List<DayMark> = weekOf(today.plusWeeks(weekOffset.toLong()), today, checkInDays, useDays)
 
     // Gallito's line in his bubble, and whether the notification has come (a moment after a card starts waiting).
     val bubble: TodayLine = todayLineOf(placeAdded, placePracticed, checkedInToday, phraseUses)
@@ -192,7 +191,12 @@ fun TodayPage(
                 GallitoBubble(title = bubbleTitle, line = bubbleLine)
             }
         }
-        Spacer(modifier = Modifier.height(dimensionResource(R.dimen.gap_s)))
+        WeekStrip(
+            days = week,
+            onPreviousWeek = { weekOffset -= 1 },
+            onNextWeek = { weekOffset += 1 },
+        )
+        Spacer(modifier = Modifier.height(dimensionResource(R.dimen.gap_m)))
 
         // The weekday over the date, in the phone's own language and form.
         BasicText(
@@ -205,9 +209,7 @@ fun TodayPage(
         )
         Spacer(modifier = Modifier.height(dimensionResource(R.dimen.gap_m)))
 
-        // The seven days of this week.
-        WeekStrip(days = week)
-        Spacer(modifier = Modifier.height(dimensionResource(R.dimen.gap_m)))
+
 
         // The real-use goal: its words, then its bar.
         Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
