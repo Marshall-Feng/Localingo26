@@ -52,7 +52,7 @@ keyboard is open, the phone's Back first closes the keyboard; the next Back goes
 
 ### Task 1: a daily check-in (Sunday's video call)
 
-1. On Today, tap **Start check-in**. The check-in opens on Tell ("What's coming up?") with **Coming up** chosen; Gallito
+1. On Today, tap **Start check-in**. The check-in opens on Tell ("What's coming up?") with **Next Up** chosen; Gallito
    asks "Anything you want to say on your next conversation? Or something that did not go well today?". **More** shows
    an example sentence.
 2. **Tap** the record key (right under **More**, with faint rings around it when the card has room for them), then
@@ -105,7 +105,7 @@ again.
 
 ### Task 3: save a missed moment (the hotel front desk)
 
-1. On Today, tap **Start check-in**, then the chip **Couldn't say it**. Gallito's question changes to "What did you
+1. On Today, tap **Start check-in**, then the chip **Got Stuck**. Gallito's question changes to "What did you
    want to say? But could not say correctly.".
 2. Tap the record key, then tap it again. The page fades to **Check Notes**: how long you spoke (for example "00:03")
    and the words heard, with one word misheard: "...if you confirm **to fight**." (each language of the app has its
@@ -146,6 +146,7 @@ The app's code is in `app/src/main/java/com/localingo/`:
 | `ui/` | Shared parts: the living stage (sky, shelf, stage card), card, keys, chips, record key, typing box, header, step bar, questions and sheets, Gallito's mood timing |
 | `ui/theme/` | Theme plumbing (treated as a black box): the five themes, the text styles and the themed drawables |
 | `animation/` | Motion: the numbers (`Motion.kt`), the screen change (a card rises or lowers), the step change and the key press |
+| `checkinWorker/` | Handles calendar notification |
 
 The resources are in `app/src/main/res/`:
 
